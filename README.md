@@ -1,0 +1,71 @@
+# HOTELZERO Modding Documentation & API Reference
+
+Welcome to the official **HOTELZERO Modding Guide and API Documentation**.
+
+HOTELZERO features a modular, secure, and extensible modding architecture designed for Godot 4.x (.NET 8 C#). This framework empowers creators to build everything from subtle visual overhauls to deep gameplay mechanics, custom enemies, procedural generation hooks, and unique weapons—all without requiring access to the game's internal source code or proprietary cryptographic assets.
+
+---
+
+## Key Features of the Modding System
+
+1. **Zero-Configuration `.zip` Packages**: Players install mods simply by placing `.zip` archives into `user://Mods/`. The engine handles inspection, validation, extraction, and loading automatically.
+2. **Deep Extensibility**: Extend or replace mechanics through typed hook interfaces (`IStaminaHook`, `IJumpHook`, `IMovementHook`, `ICombatHook`, `IEnemyHook`, `ILevelGenHook`, `IGameEventHook`).
+3. **Asset & Resource Loading**: Load textures, audio (OGG/MP3/WAV), and 3D models (GLTF/GLB) at runtime into game scenes safely.
+4. **Achievement Integrity Protection**: Protects game accomplishments using an automated 5-tier classification algorithm (`Cosmetic`, `CompatibleContent`, `GameplayImpact`, `CheatOrTamper`, `Unverifiable`). Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator (`DangerIcon`) with clear explanatory tooltips.
+5. **Session-Level Integrity**: Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements.
+6. **Native Menu Integration**: Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips.
+
+---
+
+## Directory Layout for Players
+
+Mods are stored in the user data directory:
+- **Windows**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\`
+- **Linux**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/`
+- **macOS**: `~/Library/Application Support/Godot/app_userdata/HOTELZERO/Mods/`
+
+```text
+user://Mods/
+├── RetroHotel_Cosmetic.zip
+├── SuperStamina_Cheat.zip
+├── Installed/
+│   ├── retro_hotel_cosmetic/
+│   └── superstamina_cheat/
+├── metadata/
+│   ├── installed_cache.json
+│   ├── enabled_mods.json
+│   └── session_integrity.json
+└── logs/
+    └── modding.log
+```
+
+---
+
+## Documentation Roadmap
+
+| Guide | Description |
+|---|---|
+| [Getting Started](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GETTING_STARTED.md) | Step-by-step tutorial to create and package your first mod |
+| [Mod Structure](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_STRUCTURE.md) | `.zip` archive layout, `mod.json` schema, and SemVer specifications |
+| [API Reference](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/API_REFERENCE.md) | Full C# public API specifications, namespaces, and types |
+| [Gameplay Modding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GAMEPLAY_MODDING.md) | Player locomotion, jumping, stamina modifiers, and combat logic |
+| [Enemies & AI](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ENEMIES_AND_AI.md) | Custom enemy behavior, boss attacks, and stat multipliers |
+| [Items & Abilities](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ITEMS_AND_ABILITIES.md) | Custom weapons, equipment stats, and item drops |
+| [Maps & Procedural Gen](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MAPS_AND_PROCEDURAL_GENERATION.md) | Room generation interception, floor themes, and corridor layouts |
+| [Story & Events](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STORY_AND_EVENTS.md) | Game lifecycle events, triggers, and quest narratives |
+| [Assets & Resources](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ASSETS_AND_RESOURCES.md) | Importing textures, 3D models, sound effects, and shaders safely |
+| [UI & Input](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/UI_AND_INPUT.md) | HUD elements, controller device glyphs, and menu transitions |
+| [Hooks & Overrides](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/HOOKS_AND_OVERRIDES.md) | Interception points, priority ordering, and replacing vanilla mechanics |
+| [Load Order & Dependencies](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/LOAD_ORDER_AND_DEPENDENCIES.md) | Declaring dependencies, version constraints, and conflict resolution |
+| [Security Model](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/SECURITY.md) | Path traversal protection, Zip Bomb safeguards, and sandboxing rules |
+| [Achievements & Compatibility](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ACHIEVEMENTS_AND_MOD_COMPATIBILITY.md) | How the engine classifies mods and rules for preserving achievements |
+| [Compatibility](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/COMPATIBILITY.md) | Engine API versioning, deprecation policies, and migration notes |
+| [Troubleshooting](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/TROUBLESHOOTING.md) | Common errors, log inspections, and debugging workflows |
+| [Changelog](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHANGELOG.md) | Historical version tracking of the Modding API |
+| [License](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/LICENSE) | MIT Documentation & Sample License terms |
+
+---
+
+## Official Remote Repository
+This documentation and sample code is maintained independently at:
+`https://github.com/Dollengo/HOTELZERO-Modding.git`
