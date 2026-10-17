@@ -295,57 +295,97 @@ function generatePaginationHtml(activeId) {
 }
 
 // Custom Content Generators
+function getSdkVersion() {
+  if (process.env.SDK_VERSION) return process.env.SDK_VERSION.replace(/^v/, '');
+  try {
+    const changelogPath = path.join(ROOT_DIR, 'CHANGELOG.md');
+    let content = '';
+    if (fs.existsSync(changelogPath)) {
+      content = fs.readFileSync(changelogPath, 'utf8');
+    } else {
+      const { execSync } = require('child_process');
+      content = execSync('git show main:CHANGELOG.md', { encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+    }
+    const match = content.match(/##\s*\[v?([0-9]+\.[0-9]+\.[0-9]+)\]/);
+    if (match) return match[1];
+  } catch (e) {}
+  return '1.1.0';
+}
+
 function getDownloadPageContent() {
-  return `To start creating mods for HOTELZERO, you only need the official development kit, which includes the C# SDK contracts, the \`hzmod\` CLI toolkit, and reference examples. **You do not need to download the documentation website source code or web dependencies.**
+  const version = getSdkVersion();
+  const versionedZip = `HOTELZERO_Modding_SDK_v${version}.zip`;
 
-## Option 1: Quick Download Bundle (Standalone ZIP)
-
-Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides:
+  return `Welcome to the official developer distribution portal for HOTELZERO. The developer kit contains the C# SDK contracts, the \`hzmod\` CLI toolkit, reference sample mods, and offline specifications.
 
 > [!TIP]
-> **Official Developer Bundle**
+> **No Git Clone Required**
 > 
-> Download **HOTELZERO_Modding_SDK.zip** containing:
-> - \`lib/HotelZero.ModAPI.dll\` & \`lib/GodotSharp.dll\`
-> - \`tools/HOTELZERO-Modding-Toolkit/\` (hzmod CLI)
-> - \`examples/\` (ModdingShowcase, DevToolsDemo, RetroHotel)
-> - Offline Markdown Documentation Guides
-> 
-> [Download Official Repository ZIP (main)](https://github.com/Dollengo/HOTELZERO_Modding/archive/refs/heads/main.zip)
+> You do **not** need to install Git or clone this repository. The standalone \`.zip\` distribution package below contains everything required to develop, compile, test, and package mods for HOTELZERO.
 
-## Option 2: Clone via Git (Recommended for Modders)
+<div class="download-hero-card">
+  <div class="download-hero-header">
+    <div>
+      <h3 class="download-hero-title">HOTELZERO Modding Developer SDK</h3>
+      <p style="margin: 4px 0 0 0; color: var(--text-muted); font-size: 0.9rem;">Standalone development suite &middot; Version ${version} &middot; Offline Reference &amp; Tooling</p>
+    </div>
+    <span class="download-hero-badge">v${version} STABLE</span>
+  </div>
 
-If you have Git installed, clone the official repository directly:
+  <div class="download-hero-actions">
+    <a href="${BASE_PATH}/downloads/${versionedZip}" class="download-hero-btn" download="${versionedZip}">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Download Developer SDK (.ZIP)
+    </a>
+    <a href="https://github.com/Dollengo/HOTELZERO-Modding/releases" target="_blank" rel="noopener" class="nav-action-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      View GitHub Releases
+    </a>
+  </div>
 
-\`\`\`bash
-git clone https://github.com/Dollengo/HOTELZERO_Modding.git
-\`\`\`
+  <div class="download-meta-info">
+    <span><strong>Package:</strong> <code>${versionedZip}</code></span>
+    <span><strong>Size:</strong> ~5.0 MB</span>
+    <span><strong>Target:</strong> .NET 8.0 &amp; Godot 4.3+</span>
+    <span><strong>License:</strong> HZML v1.0</span>
+  </div>
+</div>
 
-## Directory Layout for Modders
+## Package Contents
 
-Once cloned or unzipped, your development folder is organized as follows:
+The downloaded package is clean of any website source or git tracking files, and is organized into:
 
-\`\`\`text
-HOTELZERO_Modding/
-├── lib/                     # Reference DLLs (HotelZero.ModAPI.dll, GodotSharp.dll)
-├── sdk/                     # HotelZero.ModAPI C# project source
-├── tools/                   # HOTELZERO-Modding-Toolkit (hzmod command-line tool)
-├── examples/                # Fully functional sample mods (Showcase, DevTools, RetroHotel)
-├── LICENSE_HZML.txt         # Official HOTELZERO Modding License v1.0
-└── *.md                     # Complete offline technical documentation
-\`\`\`
+| Component | Path | Description |
+| :--- | :--- | :--- |
+| **Reference Assemblies** | \`lib/\` | \`HotelZero.ModAPI.dll\`, \`GodotSharp.dll\` for building C# mods. |
+| **ModAPI Source** | \`sdk/\` | \`HotelZero.ModAPI.csproj\` and interface definitions for IDE intellisense. |
+| **CLI Toolkit** | \`tools/\` | \`HOTELZERO-Modding-Toolkit\` (\`hzmod\`) for scaffolding and packaging. |
+| **Sample Mods** | \`examples/\` | 3 complete working mods (Showcase, DevTools Demo, RetroHotel Cosmetic). |
+| **Offline Guides** | \`*.md\` | Full technical documentation and API reference for offline use. |
+| **License** | \`LICENSE_HZML.txt\` | Official HOTELZERO Modding License agreements and guidelines. |
 
-## Setting the Environment Variable
+## Quick Setup Guide
 
-To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the \`HOTELZERO_MOD_SDK\` environment variable to your cloned folder:
+### 1. Extract the Archive
+Extract \`${versionedZip}\` to a permanent folder on your computer, for example:
+- **Windows:** \`C:\\HOTELZERO_Modding\` or \`D:\\Modding\\HOTELZERO_Modding\`
+- **Linux/macOS:** \`~/HOTELZERO_Modding\`
 
+### 2. Configure Environment Variable
+To ensure automated build scripts and your IDE always find the HotelZero ModAPI DLLs, set the \`HOTELZERO_MOD_SDK\` environment variable to your extracted folder:
+
+**Windows PowerShell:**
 \`\`\`powershell
-[Environment]::SetEnvironmentVariable("HOTELZERO_MOD_SDK", "C:\\\\Projetos\\\\HOTELZERO_Modding", "User")
+[Environment]::SetEnvironmentVariable("HOTELZERO_MOD_SDK", "C:\\HOTELZERO_Modding", "User")
 \`\`\`
 
-## Next Steps
+**Linux / macOS (Bash / Zsh):**
+\`\`\`bash
+echo 'export HOTELZERO_MOD_SDK="$HOME/HOTELZERO_Modding"' >> ~/.bashrc
+\`\`\`
 
-Follow the [Getting Started Guide](${BASE_PATH}/getting-started/) to create and test your very first mod in less than 5 minutes!
+### 3. Start Modding
+Navigate to the [Getting Started Guide](${BASE_PATH}/getting-started/) to build your first mod in minutes!
 `;
 }
 

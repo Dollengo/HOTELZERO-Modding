@@ -1,0 +1,93 @@
+name: Release HOTELZERO Modding SDK
+
+on:
+  release:
+    types: [published, created]
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag name (e.g. v1.1.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-attach:
+    name: Package and Attach SDK ZIP to Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-repo
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate Clean Developer SDK ZIP
+        id: packager
+        working-directory: main-repo
+        run: |
+          python -c "
+          import subprocess, os, re, io, tarfile, zipfile, hashlib
+
+          ref_name = '${{ github.ref_name }}'
+          tag_input = '${{ github.event.inputs.tag_name }}'
+          version = ''
+          if tag_input:
+              version = tag_input.lstrip('v')
+          elif ref_name and ref_name.startswith('v'):
+              version = ref_name.lstrip('v')
+          else:
+              try:
+                  with open('CHANGELOG.md', 'r', encoding='utf-8') as f:
+                      m = re.search(r'##\s*\[v?([0-9]+\.[0-9]+\.[0-9]+)\]', f.read())
+                      if m: version = m.group(1)
+              except Exception:
+                  pass
+          if not version:
+              version = '1.1.0'
+
+          zip_name = f'HOTELZERO_Modding_SDK_v{version}.zip'
+          print(f'Packaging {zip_name}...')
+
+          tar_bytes = subprocess.check_output(['git', 'archive', '--format=tar', 'HEAD'])
+          tar = tarfile.open(fileobj=io.BytesIO(tar_bytes))
+
+          def exclude(name):
+              parts = name.replace('\\\\', '/').split('/')
+              return any(p.startswith('.github') or p == '.gitignore' or p == '.git' for p in parts)
+
+          with zipfile.ZipFile(zip_name, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for m in tar.getmembers():
+                  if exclude(m.name) or m.isdir():
+                      continue
+                  f = tar.extractfile(m)
+                  if f is not None:
+                      zf.writestr(m.name, f.read())
+          tar.close()
+
+          size_mb = os.path.getsize(zip_name) / (1024 * 1024)
+          print(f'Created {zip_name} ({size_mb:.2f} MB)')
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f'zip_name={zip_name}\n')
+              out.write(f'version=v{version}\n')
+          "
+
+      - name: Upload SDK to Release Assets
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
+        with:
+          files: main-repo/${{ steps.packager.outputs.zip_name }}
+          tag_name: ${{ steps.packager.outputs.version }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

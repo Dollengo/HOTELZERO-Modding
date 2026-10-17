@@ -89,6 +89,12 @@ jobs:
           fi
           echo "Documentation build verified successfully!"
 
+      - name: Upload SDK Bundle to GitHub Actions Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: HOTELZERO_Modding_SDK_Package
+          path: site/dist/downloads/HOTELZERO_Modding_SDK*.zip
+
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
