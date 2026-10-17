@@ -5,8 +5,8 @@ on:
   push:
     branches:
       - main
+      - website
     paths:
-      - 'website/**'
       - '*.md'
       - 'LICENSE*'
       - 'lib/**'
@@ -21,14 +21,11 @@ on:
         required: false
         default: ''
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow deployments to complete.
 concurrency:
   group: 'pages'
   cancel-in-progress: false
@@ -38,17 +35,24 @@ jobs:
     name: Build Documentation & Developer Package
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
+      - name: Checkout website branch (Website code & builder)
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: website
+          path: site
+
+      - name: Checkout main branch (Official documentation source of truth)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-docs
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: 'npm'
-          cache-dependency-path: 'website/package-lock.json'
+          cache-dependency-path: 'site/package-lock.json'
 
       - name: Set up Python (for cross-platform SDK packaging)
         uses: actions/setup-python@v5
@@ -56,7 +60,7 @@ jobs:
           python-version: '3.x'
 
       - name: Install Website Dependencies
-        working-directory: website
+        working-directory: site
         run: |
           if [ -f package-lock.json ]; then
             npm ci
@@ -65,26 +69,29 @@ jobs:
           fi
 
       - name: Package Developer SDK Bundle
-        working-directory: website
+        working-directory: site
+        env:
+          DOCS_DIR: ${{ github.workspace }}/main-docs
         run: node scripts/package-sdk.js
 
       - name: Build Static Documentation Site
-        working-directory: website
+        working-directory: site
         env:
+          DOCS_DIR: ${{ github.workspace }}/main-docs
           BASE_PATH: ${{ github.event.inputs.base_path || '' }}
         run: node src/build.js
 
       - name: Verify Build Integrity
         run: |
-          if [ ! -f website/dist/index.html ]; then
-            echo "Error: website/dist/index.html is missing!"
+          if [ ! -f site/dist/index.html ]; then
+            echo "Error: site/dist/index.html is missing!"
             exit 1
           fi
-          if [ ! -f website/dist/search-index.json ]; then
+          if [ ! -f site/dist/search-index.json ]; then
             echo "Error: search-index.json was not generated!"
             exit 1
           fi
-          if [ ! -f website/dist/downloads/HOTELZERO_Modding_SDK.zip ]; then
+          if [ ! -f site/dist/downloads/HOTELZERO_Modding_SDK.zip ]; then
             echo "Error: HOTELZERO_Modding_SDK.zip was not generated in downloads!"
             exit 1
           fi
@@ -93,7 +100,7 @@ jobs:
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'website/dist'
+          path: 'site/dist'
 
   deploy:
     name: Deploy to GitHub Pages
