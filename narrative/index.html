@@ -181,7 +181,77 @@
 <li>Load the audio stream at runtime using <code>ModAssetLoader.LoadAudio()</code>.</li>
 <li>Play it via Godot&#39;s <code>AudioStreamPlayer3D</code> or <code>AudioStreamPlayer</code>.</li>
 </ol>
+<hr>
 
+    <h2 id="3-interactable-scenes-npcs-text-panels-amp-mission-boards">
+      3. Interactable Scenes (NPCs, Text Panels &amp; Mission Boards)
+      <a href="#3-interactable-scenes-npcs-text-panels-amp-mission-boards" class="header-anchor" aria-label="Link to 3. Interactable Scenes (NPCs, Text Panels &amp; Mission Boards)">#</a>
+    </h2>
+  <div class="callout note">
+  <div class="callout-title">Note</div>
+  <p>In HOTELZERO, <strong>NPCs are lightweight interactable scenes</strong> (a Godot scene containing a character, prop, or terminal visual with an interactable prompt icon), rather than complex AI agent classes. When the player presses <strong>E</strong> near the scene, it opens customizable text panels, branching dialogue trees, or mission boards.</p>
+
+</div>
+
+
+    <h3 id="simple-text-panel-npc">
+      Simple Text Panel NPC
+      <a href="#simple-text-panel-npc" class="header-anchor" aria-label="Link to Simple Text Panel NPC">#</a>
+    </h3>
+  <p>To quickly create an interactable scene that displays text when clicked:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// Register an interactable scene that opens a narrative text panel</span>
+<span class="hljs-keyword">var</span> npc = context.Npcs.RegisterSimpleTextNpc(
+    npcId: <span class="hljs-string">&quot;front_desk_bellhop&quot;</span>,
+    displayName: <span class="hljs-string">&quot;Front Desk Concierge&quot;</span>,
+    text: <span class="hljs-string">&quot;Welcome to HOTELZERO. Please mind the shadows after midnight.&quot;</span>,
+    visualScene: GD.Load&lt;PackedScene&gt;(<span class="hljs-string">&quot;res://Scenes/concierge_prop.tscn&quot;</span>),
+    promptText: <span class="hljs-string">&quot;Talk&quot;</span>
+);
+
+<span class="hljs-comment">// Spawn the interactable scene in the hotel lobby</span>
+context.Npcs.SpawnNpc(<span class="hljs-string">&quot;front_desk_bellhop&quot;</span>, <span class="hljs-keyword">new</span> Vector3(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">-5</span>));</code></pre>
+    </div>
+  
+    <h3 id="full-dialogue-amp-quest-board">
+      Full Dialogue &amp; Quest Board
+      <a href="#full-dialogue-amp-quest-board" class="header-anchor" aria-label="Link to Full Dialogue &amp; Quest Board">#</a>
+    </h3>
+  <p>For branching narratives or quests:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> dialogue = <span class="hljs-keyword">new</span> ModDialogueTree { InitialNodeId = <span class="hljs-string">&quot;start&quot;</span> };
+dialogue.AddNode(<span class="hljs-keyword">new</span> ModDialogueNode
+{
+    NodeId = <span class="hljs-string">&quot;start&quot;</span>,
+    SpeakerName = <span class="hljs-string">&quot;Room 302 Inhabitant&quot;</span>,
+    MessageText = <span class="hljs-string">&quot;Did you find the bronze key down the hall?&quot;</span>,
+    Choices = <span class="hljs-keyword">new</span> List&lt;ModDialogueChoice&gt;
+    {
+        <span class="hljs-keyword">new</span> ModDialogueChoice { Text = <span class="hljs-string">&quot;Yes, here it is.&quot;</span>, OnSelected = (player) =&gt; GiveReward(player) },
+        <span class="hljs-keyword">new</span> ModDialogueChoice { Text = <span class="hljs-string">&quot;Still searching.&quot;</span>, ClosesDialogue = <span class="hljs-literal">true</span> }
+    }
+});
+
+context.Npcs.RegisterNpc(<span class="hljs-keyword">new</span> ModNpcDefinition
+{
+    NpcId = <span class="hljs-string">&quot;room_302_guest&quot;</span>,
+    DisplayName = <span class="hljs-string">&quot;Mysterious Guest&quot;</span>,
+    PromptText = <span class="hljs-string">&quot;Converse&quot;</span>,
+    DialogueTree = dialogue,
+    InteractionRadius = <span class="hljs-number">2.5f</span>
+});</code></pre>
+    </div>
+  
         </div>
 
         <!-- Next / Previous Page Navigation -->
@@ -205,7 +275,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-subscribing-to-game-lifecycle-events" class="toc-link ">1. Subscribing to Game Lifecycle Events</a></li><li><a href="#2-audio-broadcasts-and-radio-static" class="toc-link ">2. Audio Broadcasts and Radio Static</a></li>
+        <li><a href="#1-subscribing-to-game-lifecycle-events" class="toc-link ">1. Subscribing to Game Lifecycle Events</a></li><li><a href="#2-audio-broadcasts-and-radio-static" class="toc-link ">2. Audio Broadcasts and Radio Static</a></li><li><a href="#3-interactable-scenes-npcs-text-panels-mission-boards" class="toc-link ">3. Interactable Scenes (NPCs, Text Panels & Mission Boards)</a></li><li><a href="#simple-text-panel-npc" class="toc-link subheading">Simple Text Panel NPC</a></li><li><a href="#full-dialogue-quest-board" class="toc-link subheading">Full Dialogue & Quest Board</a></li>
       </ul>
     </aside>
   </div>

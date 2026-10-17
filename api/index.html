@@ -503,11 +503,14 @@ Node3D? anyModel = ModAssetLoader.Load3DModel(absoluteModelPath);</code></pre>
     </div>
   <hr>
 
-    <h2 id="8-npcs-dialogue-amp-mission-boards-imodnpcservice">
-      8. NPCs, Dialogue &amp; Mission Boards (<code>IModNpcService</code>)
-      <a href="#8-npcs-dialogue-amp-mission-boards-imodnpcservice" class="header-anchor" aria-label="Link to 8. NPCs, Dialogue &amp; Mission Boards (IModNpcService)">#</a>
+    <h2 id="8-interactable-scenes-npcs-amp-text-panels-imodnpcservice">
+      8. Interactable Scenes, NPCs &amp; Text Panels (<code>IModNpcService</code>)
+      <a href="#8-interactable-scenes-npcs-amp-text-panels-imodnpcservice" class="header-anchor" aria-label="Link to 8. Interactable Scenes, NPCs &amp; Text Panels (IModNpcService)">#</a>
     </h2>
-  <p>Provides full support for spawning animated NPCs with dialogue trees, branching choices, and functional quest boards:</p>
+  <blockquote>
+<p><strong>Architecture Note:</strong>
+In HOTELZERO, <strong>NPCs are lightweight interactable scenes</strong> (a 3D model/prop or character scene coupled with an interactable trigger/icon) that open text panels, dialogue trees, or mission boards upon player interaction (<code>E</code>), rather than heavy autonomous AI classes.</p>
+</blockquote>
 
     <div class="code-block-wrapper">
       <div class="code-header">
@@ -517,15 +520,17 @@ Node3D? anyModel = ModAssetLoader.Load3DModel(absoluteModelPath);</code></pre>
       <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModNpcService</span>
 {
     <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterNpc</span>(<span class="hljs-params">ModNpcDefinition npc</span>)</span>;
+    <span class="hljs-function">ModNpcDefinition <span class="hljs-title">RegisterSimpleTextNpc</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> npcId, <span class="hljs-built_in">string</span> displayName, <span class="hljs-built_in">string</span> text, PackedScene visualScene = <span class="hljs-literal">null</span>, <span class="hljs-built_in">string</span> promptText = <span class="hljs-string">&quot;Talk&quot;</span></span>)</span>;
     <span class="hljs-function">Node3D <span class="hljs-title">SpawnNpc</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> npcId, Vector3 globalPosition, Transform3D? transform = <span class="hljs-literal">null</span></span>)</span>;
     <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OpenDialogue</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> npcId, Node3D player</span>)</span>;
     <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OpenMissionBoard</span>(<span class="hljs-params">ModMissionPanelDefinition board, Node3D player</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">CloseActiveUiPanels</span>()</span>;
 }</code></pre>
     </div>
   
-    <h3 id="example-quest-giver-npc-with-dialogue-amp-buttons">
-      Example: Quest Giver NPC with Dialogue &amp; Buttons
-      <a href="#example-quest-giver-npc-with-dialogue-amp-buttons" class="header-anchor" aria-label="Link to Example: Quest Giver NPC with Dialogue &amp; Buttons">#</a>
+    <h3 id="example-interactable-scene-dialogue-npc">
+      Example: Interactable Scene / Dialogue NPC
+      <a href="#example-interactable-scene-dialogue-npc" class="header-anchor" aria-label="Link to Example: Interactable Scene / Dialogue NPC">#</a>
     </h3>
   
     <div class="code-block-wrapper">
@@ -679,7 +684,7 @@ context.Npcs.RegisterNpc(<span class="hljs-keyword">new</span> ModNpcDefinition
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li><li><a href="#7-interaction-system-imodinteractionservice" class="toc-link ">7. Interaction System (IModInteractionService)</a></li><li><a href="#example-interactive-secret-console" class="toc-link subheading">Example: Interactive Secret Console</a></li><li><a href="#8-npcs-dialogue-mission-boards-imodnpcservice" class="toc-link ">8. NPCs, Dialogue & Mission Boards (IModNpcService)</a></li><li><a href="#example-quest-giver-npc-with-dialogue-buttons" class="toc-link subheading">Example: Quest Giver NPC with Dialogue & Buttons</a></li><li><a href="#9-scenes-transitions-secret-rooms-imodsceneservice" class="toc-link ">9. Scenes, Transitions & Secret Rooms (IModSceneService)</a></li><li><a href="#10-3d-entity-node-factory-imodentityservice" class="toc-link ">10. 3D Entity & Node Factory (IModEntityService)</a></li><li><a href="#11-custom-weapons-combat-mechanics-imodweaponservice" class="toc-link ">11. Custom Weapons & Combat Mechanics (IModWeaponService)</a></li><li><a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="toc-link ">12. Multiplayer Modding Architecture (IModMultiplayerService)</a></li>
+        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li><li><a href="#7-interaction-system-imodinteractionservice" class="toc-link ">7. Interaction System (IModInteractionService)</a></li><li><a href="#example-interactive-secret-console" class="toc-link subheading">Example: Interactive Secret Console</a></li><li><a href="#8-interactable-scenes-npcs-text-panels-imodnpcservice" class="toc-link ">8. Interactable Scenes, NPCs & Text Panels (IModNpcService)</a></li><li><a href="#example-interactable-scene-dialogue-npc" class="toc-link subheading">Example: Interactable Scene / Dialogue NPC</a></li><li><a href="#9-scenes-transitions-secret-rooms-imodsceneservice" class="toc-link ">9. Scenes, Transitions & Secret Rooms (IModSceneService)</a></li><li><a href="#10-3d-entity-node-factory-imodentityservice" class="toc-link ">10. 3D Entity & Node Factory (IModEntityService)</a></li><li><a href="#11-custom-weapons-combat-mechanics-imodweaponservice" class="toc-link ">11. Custom Weapons & Combat Mechanics (IModWeaponService)</a></li><li><a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="toc-link ">12. Multiplayer Modding Architecture (IModMultiplayerService)</a></li>
       </ul>
     </aside>
   </div>

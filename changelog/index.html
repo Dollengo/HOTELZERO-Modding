@@ -129,15 +129,16 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
       <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
     </h3>
   <ul>
+<li><strong>Interactable Scenes, Text Panels &amp; Dialogue Systems (<code>IModNpcService</code>)</strong>:<ul>
+<li>Clarified architectural model: In HOTELZERO, NPCs are lightweight interactable scenes (a Godot scene containing a character, prop, or terminal visual paired with an interactable trigger/icon) that open text panels, dialogue trees, or mission boards upon interaction, rather than heavyweight autonomous AI classes.</li>
+<li>Added <code>RegisterSimpleTextNpc</code> for rapid one-line registration of interactable scenes with text dialog panels.</li>
+<li>Full branching dialogue trees (<code>ModDialogueTree</code>) with interactive choice buttons (<code>ModDialogueChoice</code>) that execute real C# actions (accept quests, give items, open panels).</li>
+<li>Mission and Quest Board panels (<code>ModMissionPanelDefinition</code>) with objective tracking and interactive accept/turn-in buttons.</li>
+</ul>
+</li>
 <li><strong>Interactive World &amp; Trigger System (<code>IModInteractionService</code>)</strong>:<ul>
 <li>Dynamic registration of 3D interactable objects, prompt texts, interaction radii, hold duration, and callbacks.</li>
 <li>Utility factory to create and attach interactive <code>Area3D</code> nodes with collision shapes to any 3D node.</li>
-</ul>
-</li>
-<li><strong>NPC, Dialogue Trees &amp; Functional Mission Boards (<code>IModNpcService</code>)</strong>:<ul>
-<li>Complete NPC definitions (<code>ModNpcDefinition</code>) supporting 3D visual models, skeletons, and procedural characters.</li>
-<li>Branching dialogue trees (<code>ModDialogueTree</code>) with interactive choice buttons (<code>ModDialogueChoice</code>) that execute real C# actions (accept quests, give items, open panels).</li>
-<li>Mission and Quest Board panels (<code>ModMissionPanelDefinition</code>) with objective tracking and interactive accept/turn-in buttons.</li>
 </ul>
 </li>
 <li><strong>Scene Management, Transitions &amp; Secret Rooms (<code>IModSceneService</code>)</strong>:<ul>
@@ -163,6 +164,11 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li><strong>High-Precision Achievement Integrity &amp; Anti-Cheat Auditor</strong>:<ul>
 <li>High-precision balance analysis: automatically detects and flags gameplay-breaking cheats (speedhacks, noclip/flight, infinite money, free shop items, free weapons, enemy slowdowns, one-hit kills, anti-tamper spoofing).</li>
 <li>Preserves 100% achievement eligibility (<code>CompatibleContent</code> / <code>Cosmetic</code>) for custom 3D decor, narrative NPCs, interactive dialogues, quest boards, and decorative secret scenes.</li>
+</ul>
+</li>
+<li><strong>Engine &amp; UI Polish</strong>:<ul>
+<li>Main Menu Mods Panel: Transparent glassmorphism background (<code>Mods/Panel</code>) preserves the live 3D hotel scene background.</li>
+<li>Configurable sample mod auto-deployment in Godot debug/editor mode (<code>ModLoader.AutoDeployEditorSampleMods</code>, <code>HOTELZERO_ENABLE_SAMPLE_MODS</code>), disabled by default for clean Steam Workshop testing.</li>
 </ul>
 </li>
 </ul>
