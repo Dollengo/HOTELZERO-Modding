@@ -802,24 +802,35 @@ tr:nth-child(even) td {
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-brand-link:hover {
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
 .footer-hz-logo {
-  height: 28px;
+  height: 36px;
   width: auto;
+  display: block;
   object-fit: contain;
 }
 
 .footer-dollengo-logo {
-  height: 22px;
+  height: 42px;
   width: auto;
+  display: block;
   object-fit: contain;
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
-}
-.footer-dollengo-logo:hover {
-  opacity: 1;
+  opacity: 0.9;
 }
 
 .footer-bottom {
