@@ -1,0 +1,36 @@
+{
+  "id": "modding_showcase",
+  "name": "HOTELZERO Modding Showcase",
+  "version": "1.0.0",
+  "min_api_version": "1.0.0",
+  "game_version": "0.1.*",
+  "description": "Demonstrates programmable C# gameplay: Kinetic Double-Jump mechanic, custom usable item, 3D room decoration prop, narrative quest, and world save persistence.",
+  "author": "HOTELZERO Official Team",
+  "icon": "icon.png",
+  "entry_dll": "assemblies/ModdingShowcase.dll",
+  "entry_class": "ModdingShowcase.ShowcaseEntry",
+  "achievement_category": "GameplayImpact",
+  "achievement_restriction_reason": "este mod adiciona mecânicas cinéticas e pulo duplo que alteram o balanceamento de sobrevivência.",
+  "permissions": [
+    "gameplay.movement",
+    "gameplay.jump",
+    "gameplay.combat",
+    "content.items",
+    "scenario.inject",
+    "scenario.room",
+    "narrative.story"
+  ],
+  "gameplay_systems": [
+    "movement",
+    "jump",
+    "combat",
+    "inventory"
+  ],
+  "extension_points": [
+    "gameplay.jump",
+    "gameplay.combat",
+    "content.items",
+    "scenario.room",
+    "narrative.story"
+  ]
+}

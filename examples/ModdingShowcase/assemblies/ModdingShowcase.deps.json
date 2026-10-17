@@ -6,15 +6,15 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v8.0": {
-      "SuperStaminaMod/1.0.0": {
+      "ModdingShowcase/1.0.0": {
         "runtime": {
-          "SuperStaminaMod.dll": {}
+          "ModdingShowcase.dll": {}
         }
       }
     }
   },
   "libraries": {
-    "SuperStaminaMod/1.0.0": {
+    "ModdingShowcase/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

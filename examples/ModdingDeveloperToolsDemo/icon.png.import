@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp6aoh8he87qu"
-path="res://.godot/imported/icon.png-5690cd617b32c85dff0110534e0a96fb.ctex"
+uid="uid://s82ia1mwl86u"
+path="res://.godot/imported/icon.png-366a980fb3436b638a3a81920411e11a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://HOTELZERO_Modding/examples/RetroHotel_Cosmetic/icon.png"
-dest_files=["res://.godot/imported/icon.png-5690cd617b32c85dff0110534e0a96fb.ctex"]
+source_file="res://HOTELZERO_Modding/examples/ModdingDeveloperToolsDemo/icon.png"
+dest_files=["res://.godot/imported/icon.png-366a980fb3436b638a3a81920411e11a.ctex"]
 
 [params]
 

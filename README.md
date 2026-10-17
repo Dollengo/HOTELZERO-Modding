@@ -26,15 +26,16 @@ Mods are stored in the user data directory:
 
 ```text
 user://Mods/
-├── RetroHotel_Cosmetic.zip
-├── SuperStamina_Cheat.zip
+├── ModdingShowcase.zip
+├── ModdingDeveloperToolsDemo.zip
 ├── Installed/
-│   ├── retro_hotel_cosmetic/
-│   └── superstamina_cheat/
+│   ├── modding_showcase/
+│   └── modding_devtools_demo/
 ├── metadata/
 │   ├── installed_cache.json
 │   ├── enabled_mods.json
-│   └── session_integrity.json
+│   ├── input_bindings.json
+│   └── session_world_snapshot.json
 └── logs/
     └── modding.log
 ```
@@ -45,6 +46,7 @@ user://Mods/
 
 | Guide | Description |
 |---|---|
+| [Modding Toolkit CLI](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/TOOLKIT.md) | Official developer CLI tool (`hzmod`): creation, validation, build, pack, and in-game diagnostics |
 | [Getting Started](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GETTING_STARTED.md) | Step-by-step tutorial to create and package your first mod |
 | [Mod Structure](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_STRUCTURE.md) | `.zip` archive layout, `mod.json` schema, and SemVer specifications |
 | [API Reference](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/API_REFERENCE.md) | Full C# public API specifications, namespaces, and types |
