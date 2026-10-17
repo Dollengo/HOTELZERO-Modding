@@ -6,8 +6,16 @@ const path = require('path');
 const { marked } = require('marked');
 const hljs = require('highlight.js');
 
-const ROOT_DIR = path.resolve(__dirname, '../../');
-const WEBSITE_DIR = path.resolve(__dirname, '../');
+const WEBSITE_DIR = fs.existsSync(path.resolve(__dirname, '../package.json'))
+  ? path.resolve(__dirname, '..')
+  : path.resolve(__dirname, '../website');
+
+const ROOT_DIR = process.env.DOCS_DIR
+  ? path.resolve(process.env.DOCS_DIR)
+  : (fs.existsSync(path.resolve(WEBSITE_DIR, '..', 'GETTING_STARTED.md'))
+      ? path.resolve(WEBSITE_DIR, '..')
+      : path.resolve(WEBSITE_DIR, '../main-docs'));
+
 const DIST_DIR = path.resolve(WEBSITE_DIR, 'dist');
 const TEMPLATE_PATH = path.resolve(__dirname, 'template.html');
 

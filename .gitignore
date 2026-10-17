@@ -1,15 +1,15 @@
-# .NET Build artifacts
-**/obj/
-**/bin/
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.tmp_sdk/
+public/downloads/*.zip
+
+# Editor & OS files
+.vscode/
+.idea/
 *.user
 *.suo
-.vs/
-.idea/
-.vscode/
-
-# Website build & dependencies
-website/node_modules/
-website/dist/
-website/.tmp_sdk/
-website/public/downloads/*.zip
-
+*.import
+*.uid

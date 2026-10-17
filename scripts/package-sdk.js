@@ -6,8 +6,16 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const rootDir = path.resolve(__dirname, '..', '..');
-const websiteDir = path.resolve(__dirname, '..');
+const websiteDir = fs.existsSync(path.resolve(__dirname, '../package.json'))
+  ? path.resolve(__dirname, '..')
+  : path.resolve(__dirname, '../website');
+
+const rootDir = process.env.DOCS_DIR
+  ? path.resolve(process.env.DOCS_DIR)
+  : (fs.existsSync(path.resolve(websiteDir, '..', 'GETTING_STARTED.md'))
+      ? path.resolve(websiteDir, '..')
+      : path.resolve(websiteDir, '../main-docs'));
+
 const downloadsDir = path.join(websiteDir, 'public', 'downloads');
 const distDownloadsDir = path.join(websiteDir, 'dist', 'downloads');
 const zipFileName = 'HOTELZERO_Modding_SDK.zip';
