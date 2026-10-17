@@ -93,7 +93,36 @@ namespace HotelZero.Modding.Toolkit.Services
                 }
             }
 
-            // 4. Anti-Tamper Achievement Classification Check
+            // 4. Validate HZML License requirements (Section 5 & 6)
+            string licensePath = Path.Combine(projectDirectory, "LICENSE.txt");
+            if (!File.Exists(licensePath))
+            {
+                report.Errors.Add("Mandatory 'LICENSE.txt' containing the HOTELZERO Modding License (HZML) is missing from mod root.");
+            }
+            else
+            {
+                string licContent = File.ReadAllText(licensePath);
+                if (!licContent.Contains("HOTELZERO MODDING LICENSE") && !licContent.Contains("HZML"))
+                {
+                    report.Warnings.Add("The 'LICENSE.txt' file does not appear to contain the official HOTELZERO Modding License (HZML).");
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(manifest.LicenseId))
+            {
+                report.Errors.Add("Field 'license_id' is required in mod.json (must be 'HZML').");
+            }
+            else if (!manifest.LicenseId.Equals("HZML", StringComparison.OrdinalIgnoreCase))
+            {
+                report.Errors.Add($"Invalid 'license_id': '{manifest.LicenseId}'. Official mods must declare 'HZML'.");
+            }
+
+            if (string.IsNullOrWhiteSpace(manifest.LicenseVersion))
+            {
+                report.Errors.Add("Field 'license_version' is required in mod.json (e.g. '1.0').");
+            }
+
+            // 5. Anti-Tamper Achievement Classification Check
             EvaluateAchievementImpact(manifest, report);
 
             return report;

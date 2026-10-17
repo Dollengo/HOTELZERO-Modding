@@ -10,14 +10,20 @@ The **HOTELZERO Modding Toolkit** (`hzmod`) is the official standalone command-l
 - **Operating System**: Windows 10/11, Linux (x64), or macOS (Apple Silicon/Intel).
 - **Game Engine**: Godot Engine 4.x with .NET (C#) support.
 
-### Building `hzmod`
+### Running `hzmod` Directly (Recommended)
+You can invoke the CLI toolkit directly from anywhere within the repository without building or setting up aliases first:
+```bash
+dotnet run --project HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- <command> [options]
+```
+
+### Or Building a Standalone Executable
 Navigate to `HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/` and run:
 ```bash
 dotnet build HotelZero.Modding.Toolkit.csproj -c Release
 ```
 This produces `bin/Release/net8.0/hzmod.dll` (or `hzmod.exe` on Windows).
 
-You can alias or run `hzmod` directly:
+You can alias `hzmod` in your terminal:
 ```bash
 # Windows PowerShell (alias to toolkit binary)
 Set-Alias hzmod "%USERPROFILE%\path\to\HOTELZERO_Modding\tools\HOTELZERO-Modding-Toolkit\bin\Release\net8.0\hzmod.exe"

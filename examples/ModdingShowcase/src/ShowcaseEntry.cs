@@ -44,6 +44,12 @@ namespace ModdingShowcase
             // 4. Register Narrative Quest
             RegisterNarrativeStory(context);
 
+            // 5. Register Extensible Mod Settings
+            RegisterModSettings(context);
+
+            // 6. Register Graphics Profile
+            RegisterGraphicsProfile(context);
+
             _context.Logger.Info("ModdingShowcase fully loaded and active.");
         }
 
@@ -66,11 +72,53 @@ namespace ModdingShowcase
                 _context.Items.UnregisterAllForMod(_context.Manifest.Id);
                 _context.Scenario.UnregisterAllForMod(_context.Manifest.Id);
                 _context.Stories.UnregisterAllForMod(_context.Manifest.Id);
+                _context.Graphics.UnregisterAllForMod(_context.Manifest.Id);
             }
 
             _jumpHook = null;
             _combatHook = null;
             _context = null;
+        }
+
+        private void RegisterModSettings(IModContext context)
+        {
+            var jumpToggle = new ModBoolSetting("enable_kinetic_jump", "Enable Kinetic Jump", true)
+            {
+                Description = "Toggles mid-air double propulsion thrust."
+            };
+            context.Settings.RegisterSetting(context.Manifest.Id, jumpToggle);
+
+            var callsign = new ModTextSetting("agent_callsign", "Agent Callsign", "Specter")
+            {
+                Description = "Tactical callsign alphanumeric string (up to 12 chars).",
+                Placeholder = "Callsign...",
+                MaxLength = 12,
+                ConstraintType = TextConstraintType.Alphanumeric
+            };
+            context.Settings.RegisterSetting(context.Manifest.Id, callsign);
+
+            var shieldCap = new ModNumericSetting("shield_capacity", "Shield Capacity", 15.0, 10.0, 20.0, 1.0, true)
+            {
+                Description = "Kinetic shield capacity limit (strictly between 10 and 20 HP)."
+            };
+            context.Settings.RegisterSetting(context.Manifest.Id, shieldCap);
+
+            context.Logger.Info("Mod settings (Boolean, Text, Numeric) registered successfully.");
+        }
+
+        private void RegisterGraphicsProfile(IModContext context)
+        {
+            var profile = new ModGraphicsProfile(context.Manifest.Id, "Cinematic Atmosphere")
+            {
+                Description = "Atmospheric bloom and ACES tonemapping adjustment.",
+                GlowEnabled = true,
+                GlowBloom = 0.15f,
+                GlowIntensity = 0.8f,
+                TonemapMode = Godot.Environment.ToneMapper.Aces,
+                TonemapExposure = 1.05f
+            };
+            context.Graphics.RegisterProfile(profile);
+            context.Logger.Info("Graphics profile 'showcase_cinematic' registered successfully.");
         }
 
         private void RegisterKineticItem(IModContext context)

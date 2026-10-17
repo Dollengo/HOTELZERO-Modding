@@ -11,6 +11,7 @@ A typical mod `.zip` archive must follow this layout:
 ```text
 MyMod.zip
 ├── mod.json                     (REQUIRED: manifest metadata)
+├── LICENSE.txt                  (REQUIRED: full text of HZML v1.0 license)
 ├── icon.png                     (OPTIONAL: 64x64 to 256x256 PNG display icon)
 ├── README.md                    (OPTIONAL: release notes or instructions)
 ├── bin/                         (OPTIONAL: for compiled .NET 8 assemblies)
@@ -36,6 +37,8 @@ The `mod.json` file must be encoded in UTF-8 without BOM.
   "id": "my_unique_mod_id",
   "name": "My Mod Display Name",
   "version": "v1.2.0",
+  "license_id": "HZML",
+  "license_version": "1.0",
   "min_api_version": "v1.0.0",
   "max_api_version": "",
   "game_version": "*",
@@ -72,6 +75,8 @@ The `mod.json` file must be encoded in UTF-8 without BOM.
 | `id` | `string` | **Yes** | Unique identifier using alphanumeric characters, underscores, hyphens, and dots (`^[a-zA-Z0-9_\-\.]+$`). |
 | `name` | `string` | **Yes** | Human-readable title displayed in the Mods menu. |
 | `version` | `string` | **Yes** | Semantic version matching `vMAJOR.MINOR.PATCH` (e.g. `v1.0.0`). The engine automatically normalizes non-prefixed versions. |
+| `license_id` | `string` | **Yes** | Official license identifier. Must be `"HZML"` (HOTELZERO Modding License). |
+| `license_version` | `string` | **Yes** | Official license version string (e.g. `"1.0"`). |
 | `min_api_version` | `string` | No | Minimum supported HOTELZERO Modding API version (default: `v1.0.0`). |
 | `max_api_version` | `string` | No | Maximum supported API version. Leave empty for forward-compatibility. |
 | `game_version` | `string` | No | Target game version string or `*` for all versions. |

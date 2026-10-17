@@ -34,6 +34,7 @@ user://Mods/
 ├── metadata/
 │   ├── installed_cache.json
 │   ├── enabled_mods.json
+│   ├── mod_settings.json
 │   ├── input_bindings.json
 │   └── session_world_snapshot.json
 └── logs/
@@ -50,6 +51,9 @@ user://Mods/
 | [Getting Started](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GETTING_STARTED.md) | Step-by-step tutorial to create and package your first mod |
 | [Mod Structure](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_STRUCTURE.md) | `.zip` archive layout, `mod.json` schema, and SemVer specifications |
 | [API Reference](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/API_REFERENCE.md) | Full C# public API specifications, namespaces, and types |
+| [Mod Settings System](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_SETTINGS.md) | Extensible per-mod configuration, typed settings (bool, text, numeric, choice), and dynamic UI |
+| [Graphics Modding API](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GRAPHICS_MODDING.md) | Lighting profiles, bloom, ACES tonemapper, volumetric fog, and shader/material overrides |
+| [Steam Workshop UGC](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STEAM_WORKSHOP.md) | Subscriptions, download tracking, auto-staging, and publishing via `hzmod` |
 | [Gameplay Modding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GAMEPLAY_MODDING.md) | Player locomotion, jumping, stamina modifiers, and combat logic |
 | [Enemies & AI](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ENEMIES_AND_AI.md) | Custom enemy behavior, boss attacks, and stat multipliers |
 | [Items & Abilities](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ITEMS_AND_ABILITIES.md) | Custom weapons, equipment stats, and item drops |
@@ -57,7 +61,7 @@ user://Mods/
 | [Story & Events](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STORY_AND_EVENTS.md) | Game lifecycle events, triggers, and quest narratives |
 | [Assets & Resources](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ASSETS_AND_RESOURCES.md) | Importing textures, 3D models, sound effects, and shaders safely |
 | [UI & Input](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/UI_AND_INPUT.md) | HUD elements, controller device glyphs, and menu transitions |
-| [Chat Commands](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHAT_COMMANDS.md) | Custom chat commands, quote parsing, and multi-parameter contextual autocomplete |
+| [Chat Commands](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHAT_COMMANDS.md) | Custom chat commands, standard `/` syntax, quote parsing, and contextual autocomplete |
 | [Input Actions & Rebinding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/INPUT_ACTIONS_AND_REBINDING.md) | Custom Godot InputMap actions, keyboard/joypad rebinding, and persistence |
 | [Hooks & Overrides](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/HOOKS_AND_OVERRIDES.md) | Interception points, priority ordering, and replacing vanilla mechanics |
 | [Load Order & Dependencies](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/LOAD_ORDER_AND_DEPENDENCIES.md) | Declaring dependencies, version constraints, and conflict resolution |
@@ -67,7 +71,7 @@ user://Mods/
 | [Compatibility](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/COMPATIBILITY.md) | Engine API versioning, deprecation policies, and migration notes |
 | [Troubleshooting](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/TROUBLESHOOTING.md) | Common errors, log inspections, and debugging workflows |
 | [Changelog](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHANGELOG.md) | Historical version tracking of the Modding API |
-| [License](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/LICENSE) | MIT Documentation & Sample License terms |
+| [Official Modding License (HZML)](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/LICENSE_HZML.txt) | Official HOTELZERO Modding License terms required for all mods |
 
 ---
 

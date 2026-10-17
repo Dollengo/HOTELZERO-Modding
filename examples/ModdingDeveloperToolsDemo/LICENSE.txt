@@ -1,0 +1,165 @@
+HOTELZERO MODDING LICENSE (HZML)
+Version 1.0
+Official Modding Ecosystem & Workshop Distribution Terms
+
+================================================================================
+PREAMBLE
+================================================================================
+The HOTELZERO Modding License ("HZML" or "License") governs the creation,
+distribution, publication, installation, and execution of modifications, plugins,
+custom content, graphics profiles, shaders, assets, levels, and tools ("Mods")
+developed for the video game HOTELZERO ("Game"), developed and published by
+Dollengo ("Developer").
+
+This License is designed to foster a vibrant, creative, fair, and safe modding
+community while protecting the intellectual property of the Game and ensuring
+that all players have unrestricted, free access to community creations.
+
+BY CREATING, PACKAGING, DOWNLOADING, INSTALLING, DISTRIBUTING, OR PUBLISHING A
+MOD FOR HOTELZERO, YOU AGREE TO BE BOUND BY ALL TERMS AND CONDITIONS OF THIS
+LICENSE.
+
+================================================================================
+SECTION 1: GRANT OF LICENSE & FREE DISTRIBUTION
+================================================================================
+1.1 Free Use and Distribution:
+    Subject to compliance with this License, creators ("Mod Authors") are granted
+    a worldwide, royalty-free, non-exclusive license to develop, test, package,
+    and distribute Mods for HOTELZERO to players free of charge.
+
+1.2 Mandatory Attribution:
+    All distributed Mods must clearly identify the original Mod Author(s), the
+    applicable version of the Mod, and include a copy of this HZML agreement
+    within the root directory as `LICENSE.txt`.
+
+1.3 Redistribution & Modification:
+    Players and creators may modify, adapt, or build upon existing Mods, provided
+    that proper attribution is given to the original author(s) and that any
+    derivative work is also distributed freely under the terms of the HZML.
+
+================================================================================
+SECTION 2: PROHIBITION OF MANDATORY MONETIZATION & PAYWALLS
+================================================================================
+2.1 No Commercial Exploitation:
+    Mods for HOTELZERO must be completely free to access, download, update, and
+    play. Selling Mods, charging fees for downloads, selling access keys, or
+    licensing Mods for commercial fees is strictly prohibited.
+
+2.2 Paywall Prohibition:
+    No Mod, nor any feature, update, bugfix, early-access build, cosmetic item,
+    or gameplay advantage within a Mod, may be placed behind a paywall, paid
+    subscription (e.g., Patreon, Subscribestar, Ko-fi tier locks), or pay-per-download
+    link shorteners.
+
+2.3 Voluntary Donations:
+    Mod Authors may accept voluntary donations, tips, and general crowdfunding
+    support (such as public tip jars), provided that:
+    (a) Donations are entirely voluntary and non-mandatory.
+    (b) Donors do not receive exclusive access to Mods, exclusive features,
+        exclusive versions, or gameplay advantages that are withheld from
+        non-donating players.
+    (c) Access to the Mod is never conditioned upon making a donation.
+
+================================================================================
+SECTION 3: INTELLECTUAL PROPERTY & OWNERSHIP
+================================================================================
+3.1 Author Ownership:
+    Mod Authors retain full copyright and ownership of their original creations,
+    including original 3D models, textures, animations, audio recordings,
+    scripts, and C# source code created specifically for their Mod.
+
+3.2 Reservation of HOTELZERO Rights:
+    Nothing in this License grants Mod Authors or third parties any rights, title,
+    trademark rights, or ownership in:
+    (a) The HOTELZERO game binary, source code, engine mechanics, or assemblies.
+    (b) Proprietary HOTELZERO characters, lore, universe, dialogues, or story elements.
+    (c) Official HOTELZERO logos, trademarks, trade dress, promotional assets,
+        or official soundtrack recordings.
+    All such rights remain the exclusive property of Dollengo.
+
+3.3 Non-Endorsement:
+    Mods must not state or imply that they are official products of Dollengo or
+    officially endorsed by the HOTELZERO development team without explicit
+    written authorization.
+
+================================================================================
+SECTION 4: THIRD-PARTY CONTENT & LEGAL COMPLIANCE
+================================================================================
+4.1 Responsibility for Third-Party Content:
+    Mod Authors are solely responsible for ensuring that all third-party assets,
+    libraries, fonts, textures, audio samples, or code included in their Mod are
+    used with full legal authorization, licenses, or public domain permissions.
+
+4.2 Infringement:
+    Using copyrighted, trademarked, or proprietary materials belonging to other
+    parties without valid permission is a material breach of this License.
+
+================================================================================
+SECTION 5: INTEGRITY, ANTI-TAMPER & SAFETY
+================================================================================
+5.1 Anti-Tamper & Achievements:
+    HOTELZERO features an automated mod inspection and session integrity system.
+    Mods declaring or utilizing gameplay-altering hooks, cheats, or unauthorized
+    memory alterations will automatically flag achievement eligibility for the
+    current session. Mod Authors must accurately declare their permissions and
+    systems in `mod.json`.
+
+5.2 Malicious Code Prohibition:
+    Mods must not contain malicious software, spyware, cryptominers, ransomware,
+    trojans, unauthorized data collection tools, or any payload that damages,
+    compromises, or monitors user systems.
+
+================================================================================
+SECTION 6: CONTENT MODERATION & REMOVAL
+================================================================================
+6.1 Content Standards:
+    Mods distributed through official HOTELZERO channels, including the Steam
+    Workshop or official in-game mod browsers, must adhere to applicable laws
+    and community standards. Content featuring hate speech, harassment, illegal
+    material, or extreme defamatory content is strictly forbidden.
+
+6.2 Right of Removal:
+    Dollengo reserves the right to remove, delist, disable, or ban from official
+    distribution platforms (including Steam Workshop) any Mod that violates this
+    License, infringes upon third-party rights, threatens user security, or disrupts
+    game integrity.
+
+================================================================================
+SECTION 7: DISCLAIMER OF WARRANTIES & LIMITATION OF LIABILITY
+================================================================================
+7.1 "As-Is" Provision:
+    ALL MODS AND MODDING TOOLS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+7.2 Limitation of Liability:
+    TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE LAW, IN NO EVENT SHALL
+    DOLLENGO, ITS DEVELOPERS, OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+    INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING IN ANY WAY
+    OUT OF THE USE, DISTRIBUTION, OR FAILURE OF ANY USER-CREATED MOD, INCLUDING
+    DATA LOSS, HARDWARE DAMAGE, SAVE CORRUPTION, OR SYSTEM INSTABILITY.
+
+================================================================================
+SECTION 8: TECHNICAL INTEGRATION REQUIREMENTS
+================================================================================
+8.1 Mandatory License Metadata:
+    Every Mod distributed in the HOTELZERO ecosystem must declare:
+    - `license_id`: "HZML"
+    - `license_version`: "1.0"
+    in its `mod.json` manifest file.
+
+8.2 Inclusion of License File:
+    The archive or root directory of every published Mod must contain the full,
+    unmodified text of this License in a file named `LICENSE.txt`.
+
+8.3 Steam Workshop Compliance:
+    Publishing a Mod to the official HOTELZERO Steam Workshop constitutes express
+    acceptance of the HZML and Steam Subscriber Agreement.
+
+================================================================================
+NOTE ON JURISDICTION AND LEGAL REVIEW:
+This is a custom community modding license intended to govern the HOTELZERO
+creative ecosystem. It does not replace applicable local consumer laws or
+platform terms of service. Creators should consult qualified legal counsel for
+formal legal interpretations in their jurisdiction.
+================================================================================

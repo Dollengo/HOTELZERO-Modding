@@ -9,6 +9,8 @@
   "icon": "icon.png",
   "entry_dll": "assemblies/ModdingDeveloperToolsDemo.dll",
   "entry_class": "ModdingDeveloperToolsDemo.DevToolsDemoEntry",
+  "license_id": "HZML",
+  "license_version": "1.0",
   "achievement_category": "CompatibleContent",
   "achievement_restriction_reason": "",
   "permissions": [

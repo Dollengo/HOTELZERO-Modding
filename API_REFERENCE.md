@@ -49,6 +49,8 @@ namespace HotelZero.Modding
 - `IModItemService Items { get; }`: Service for registering custom usable and equipable items.
 - `IModNarrativeService Stories { get; }`: Service for registering custom story quests, dialogues, and narratives.
 - `IModSaveService Save { get; }`: Service for recording world persistence and run snapshot metadata.
+- `IModSettingsService Settings { get; }`: Service for declaring, reading, and handling configurable mod settings.
+- `IModGraphicsService Graphics { get; }`: Service for post-processing profiles, bloom, ACES tonemapper, and shader overrides.
 
 ---
 
@@ -213,3 +215,54 @@ public class ModRegistry
     public void UnregisterAllForMod(string modId);
 }
 ```
+
+---
+
+## 5. Mod Settings API (`IModSettingsService`)
+
+Declared settings automatically appear in the Mod Manager UI and persist per-mod across sessions:
+
+```csharp
+public interface IModSettingsService
+{
+    bool IsEditable { get; set; } // Guarded: false during active matches
+
+    void RegisterSettings(string modId, IEnumerable<ModSettingDefinition> definitions);
+    IReadOnlyList<ModSettingDefinition> GetDefinitions(string modId);
+    
+    T GetValue<T>(string modId, string key);
+    bool SetValue(string modId, string key, object value);
+    
+    event Action<string, string, object> SettingChanged;
+}
+```
+
+See [Mod Settings System](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_SETTINGS.md) for full guide and UI integration.
+
+---
+
+## 6. Graphics Modding API (`IModGraphicsService`)
+
+Allows registering post-processing profiles, environment parameters, and shader/material overrides:
+
+```csharp
+public interface IModGraphicsService
+{
+    void RegisterProfile(ModGraphicsProfile profile);
+    ModGraphicsProfile GetProfile(string key);
+    void UnregisterProfile(string modId);
+    
+    void RegisterShaderOverride(string modId, string targetResPath, Shader shader);
+    Shader GetShaderOverride(string targetResPath);
+    
+    void RegisterMaterialOverride(string modId, string targetResPath, Material material);
+    Material GetMaterialOverride(string targetResPath);
+    
+    void ApplyToEnvironment(Godot.Environment environment);
+    void RefreshActiveEnvironment(SceneTree tree);
+    void UnregisterAllForMod(string modId);
+}
+```
+
+See [Graphics Modding API](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GRAPHICS_MODDING.md) for full guide and shader overrides.
+

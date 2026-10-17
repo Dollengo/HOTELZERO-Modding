@@ -53,6 +53,8 @@ namespace HotelZero.Modding.Toolkit.Services
   "icon": "icon.png",
   "entry_dll": "assemblies/{{modId}}.dll",
   "entry_class": "{{modId}}.ModEntry",
+  "license_id": "HZML",
+  "license_version": "1.0",
   "achievement_category": "{{isGameplay}}",
   "permissions": [
     "gameplay.movement"
@@ -63,6 +65,17 @@ namespace HotelZero.Modding.Toolkit.Services
 }
 """;
             File.WriteAllText(Path.Combine(projectDir, "mod.json"), manifestContent);
+
+            // 1.1 Generate LICENSE.txt with official HZML
+            string rootLicensePath = Path.Combine(sdkLibDir, "..", "LICENSE_HZML.txt");
+            if (File.Exists(rootLicensePath))
+            {
+                File.Copy(rootLicensePath, Path.Combine(projectDir, "LICENSE.txt"), true);
+            }
+            else
+            {
+                File.WriteAllText(Path.Combine(projectDir, "LICENSE.txt"), "HOTELZERO MODDING LICENSE (HZML v1.0)\nSee official documentation for complete terms.");
+            }
 
             // 2. Generate .csproj
             string csprojContent = $$"""

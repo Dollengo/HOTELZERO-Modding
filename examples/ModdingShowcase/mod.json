@@ -9,6 +9,8 @@
   "icon": "icon.png",
   "entry_dll": "assemblies/ModdingShowcase.dll",
   "entry_class": "ModdingShowcase.ShowcaseEntry",
+  "license_id": "HZML",
+  "license_version": "1.0",
   "achievement_category": "GameplayImpact",
   "achievement_restriction_reason": "this mod introduces kinetic mechanics and double-jump mobility that alter survival balance.",
   "permissions": [
