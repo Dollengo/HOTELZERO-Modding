@@ -1,6 +1,6 @@
 # Steam Workshop UGC Integration Guide
 
-HOTELZERO features built-in Steam Workshop integration powered by GodotSteam UGC APIs. Players can subscribe to mods directly through Steam or the in-game Mod Manager, while creators can publish and update their creations using the HOTELZERO Modding Toolkit CLI (`hzmod`).
+HOTELZERO features built-in Steam Workshop integration ([Steam Community](https://steamcommunity.com/id/dollengo/)) powered by GodotSteam UGC APIs. Players can subscribe to mods directly through Steam or the in-game Mod Manager, while creators can publish and update their creations using the HOTELZERO Modding Toolkit CLI (`hzmod`).
 
 ---
 
@@ -116,6 +116,7 @@ hzmod workshop update 3489102831 ./dist/MyMod_v1.1.0.zip \
 Steam automatically stages and manages UGC files in the default Steam workshop folder:
 
 - **Steam UGC Cache**: `<SteamLibrary>\steamapps\workshop\content\<AppId>\<PublishedFileId>\`
-- **Game User Data**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\` (for local mods and metadata)
+- **Release Game Mods**: `<SteamLibrary>\steamapps\common\HOTELZERO\Mods\`
+- **Development / Editor Testing**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\` (for local dev testing and debugging)
 
 The game creates symbolic mounts or direct read streams to the Steam UGC cache, eliminating the need to duplicate large assets on the player's hard drive.

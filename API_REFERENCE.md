@@ -188,8 +188,10 @@ Texture2D? tex = ModAssetLoader.LoadTexture(absoluteImagePath);
 // Load external OGG Vorbis, MP3, or WAV sound files
 AudioStream? audio = ModAssetLoader.LoadAudio(absoluteAudioPath);
 
-// Instantiate external GLTF/GLB 3D models safely
-Node3D? model = ModAssetLoader.LoadGltfModel(absoluteGltfPath);
+// Instantiate external GLTF/GLB or FBX 3D models safely
+Node3D? gltfModel = ModAssetLoader.LoadGltfModel(absoluteGltfPath);
+Node3D? fbxModel = ModAssetLoader.LoadFbxModel(absoluteFbxPath);
+Node3D? anyModel = ModAssetLoader.Load3DModel(absoluteModelPath);
 ```
 
 ---

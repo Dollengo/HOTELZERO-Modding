@@ -8,24 +8,29 @@ HOTELZERO features a modular, secure, and extensible modding architecture design
 
 ## Key Features of the Modding System
 
-1. **Zero-Configuration `.zip` Packages**: Players install mods simply by placing `.zip` archives into `user://Mods/`. The engine handles inspection, validation, extraction, and loading automatically.
+1. **Zero-Configuration `.zip` Packages**: Players install mods simply by placing `.zip` archives into the mods folder. The engine handles inspection, validation, extraction, and loading automatically.
 2. **Deep Extensibility**: Extend or replace mechanics through typed hook interfaces (`IStaminaHook`, `IJumpHook`, `IMovementHook`, `ICombatHook`, `IEnemyHook`, `ILevelGenHook`, `IGameEventHook`).
-3. **Asset & Resource Loading**: Load textures, audio (OGG/MP3/WAV), and 3D models (GLTF/GLB) at runtime into game scenes safely.
+3. **Asset & Resource Loading**: Load textures, audio (OGG/MP3/WAV), and 3D models (GLTF/GLB/FBX) at runtime into game scenes safely.
 4. **Achievement Integrity Protection**: Protects game accomplishments using an automated 5-tier classification algorithm (`Cosmetic`, `CompatibleContent`, `GameplayImpact`, `CheatOrTamper`, `Unverifiable`). Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator (`DangerIcon`) with clear explanatory tooltips.
 5. **Session-Level Integrity**: Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements.
 6. **Native Menu Integration**: Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips.
 
 ---
 
-## Directory Layout for Players
+## Directory Layout & Mod Paths
 
-Mods are stored in the user data directory:
-- **Windows**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\`
-- **Linux**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/`
-- **macOS**: `~/Library/Application Support/Godot/app_userdata/HOTELZERO/Mods/`
+### Local Development & Testing Directory
+When developing, testing from the Godot Editor, or running standalone debug builds, mods are loaded from the engine's user data directory (`user://Mods/`):
+- **Windows (Development)**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\`
+- **Linux (Development)**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/`
+
+### Steam Release Game Directories
+For the official Steam release of HOTELZERO ([Steam Community](https://steamcommunity.com/id/dollengo/)), mods are managed in the game installation and workshop cache folders:
+- **Manual Game Mods**: `<SteamLibrary>/steamapps/common/HOTELZERO/Mods/`
+- **Steam Workshop Content**: `<SteamLibrary>/steamapps/workshop/content/<AppId>/`
 
 ```text
-user://Mods/
+Mods/
 ├── ModdingShowcase.zip
 ├── ModdingDeveloperToolsDemo.zip
 ├── Installed/

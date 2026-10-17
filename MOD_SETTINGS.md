@@ -146,13 +146,13 @@ If the player has not customized a value, `GetValue<T>` returns the `defaultValu
 
 ---
 
-## 6. Persistence & File Storage
+Settings are saved upon modification in the mod metadata directory:
 
-Settings are saved in the game's user data directory upon modification:
-
-- **Windows**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\metadata\mod_settings.json`
-- **Linux**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/metadata/mod_settings.json`
-- **macOS**: `~/Library/Application Support/Godot/app_userdata/HOTELZERO/Mods/metadata/mod_settings.json`
+- **Development / Editor Testing**:
+  - **Windows**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\metadata\mod_settings.json`
+  - **Linux**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/metadata/mod_settings.json`
+- **Release Game (Steam)**:
+  - `<SteamLibrary>/steamapps/common/HOTELZERO/Mods/metadata/mod_settings.json`
 
 ### JSON Structure Example
 ```json

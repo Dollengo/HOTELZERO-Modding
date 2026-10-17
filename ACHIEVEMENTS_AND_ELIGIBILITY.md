@@ -8,13 +8,13 @@ HOTELZERO implements an automated, anti-tamper integrity classification system t
 
 Every mod is categorized into one of five tiers based on deep inspection of its manifest, permissions, extension points, and registered C# hooks:
 
-| Category | Icon Visible | Disables Achievements | Description |
-|---|---|---|---|
-| `Cosmetic` | No | No | Purely visual, audio, localization, or UI tweaks with zero gameplay advantage. |
-| `CompatibleContent` | No | No | Story notes, lore items, or props that do not modify difficulty, stats, or survival balance. |
-| `GameplayImpact` | Yes | Yes | Adds new jumps, changes enemy speed, modifies inventory capacity or weapon damage. |
-| `CheatOrTamper` | Yes | Yes | Grants infinite stamina, invulnerability, air sprint, instant loot, or chat cheat commands. |
-| `Unverifiable` | Yes | Yes | Unidentified binary assemblies or ambiguous permissions. Conservatively disqualified. |
+| Category | Disables Achievements | Description |
+|---|---|---|
+| `Cosmetic` | No | Purely visual, audio, localization, or UI tweaks with zero gameplay advantage. |
+| `CompatibleContent` | No | Story notes, lore items, or props that do not modify difficulty, stats, or survival balance. |
+| `GameplayImpact` | Yes | Adds new jumps, changes enemy speed, modifies inventory capacity or weapon damage. |
+| `CheatOrTamper` | Yes | Grants infinite stamina, invulnerability, air sprint, instant loot, or chat cheat commands. |
+| `Unverifiable` | Yes | Unidentified binary assemblies or ambiguous permissions. Conservatively disqualified. |
 
 ---
 

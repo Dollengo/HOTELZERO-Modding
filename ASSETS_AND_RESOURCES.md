@@ -10,7 +10,7 @@ HOTELZERO features a protected PCK export structure. To allow creators to introd
 |---|---|---|
 | Textures | `.png`, `.jpg`, `.jpeg`, `.webp` | `ModAssetLoader.LoadTexture(path)` |
 | Audio | `.ogg` (Vorbis), `.mp3`, `.wav` | `ModAssetLoader.LoadAudio(path)` |
-| 3D Models | `.gltf`, `.glb` | `ModAssetLoader.LoadGltfModel(path)` |
+| 3D Models | `.gltf`, `.glb`, `.fbx` | `ModAssetLoader.Load3DModel(path)`, `ModAssetLoader.LoadFbxModel(path)`, `ModAssetLoader.LoadGltfModel(path)` |
 
 ---
 
@@ -49,18 +49,29 @@ if (stream != null)
 
 ---
 
-## 4. Loading External 3D Models (`.glb` / `.gltf`)
+## 4. Loading External 3D Models (`.glb`, `.gltf`, `.fbx`)
 
-HOTELZERO uses Godot's built-in `GltfDocument` and `GltfState` to safely parse external 3D geometry into scene nodes:
+HOTELZERO supports loading industry-standard 3D formats at runtime. GLTF/GLB models are parsed using Godot's built-in `GltfDocument`, and FBX models are parsed natively using `FbxDocument` (built on `ufbx`):
 
 ```csharp
-string modelPath = System.IO.Path.Combine(context.ModDirectory, "assets/models/statue.glb");
-Node3D? modelInstance = ModAssetLoader.LoadGltfModel(modelPath);
+// Load GLTF / GLB model
+string gltfPath = System.IO.Path.Combine(context.ModDirectory, "assets/models/statue.glb");
+Node3D? gltfInstance = ModAssetLoader.LoadGltfModel(gltfPath);
 
-if (modelInstance != null)
+// Load FBX model
+string fbxPath = System.IO.Path.Combine(context.ModDirectory, "assets/models/prop.fbx");
+Node3D? fbxInstance = ModAssetLoader.LoadFbxModel(fbxPath);
+
+// Or load automatically based on file extension (.glb, .gltf, .fbx):
+Node3D? autoModel = ModAssetLoader.Load3DModel(modelPath);
+
+// Through the instance loader via IModContext:
+Node3D? contextModel = context.Assets.LoadModel("assets/models/statue.fbx");
+
+if (autoModel != null)
 {
-    GetParent().AddChild(modelInstance);
-    modelInstance.GlobalPosition = new Vector3(0, 0, -5);
+    GetParent().AddChild(autoModel);
+    autoModel.GlobalPosition = new Vector3(0, 0, -5);
 }
 ```
 
