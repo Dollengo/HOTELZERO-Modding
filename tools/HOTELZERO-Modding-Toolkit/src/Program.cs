@@ -53,13 +53,13 @@ namespace HotelZero.Modding.Toolkit
                         return HandleTest(args);
 
                     default:
-                        Console.WriteLine($"[ERRO] Comando desconhecido: '{command}'. Use 'hzmod help' para ver os comandos disponíveis.");
+                        Console.WriteLine($"[ERROR] Unknown command: '{command}'. Run 'hzmod help' to view available commands.");
                         return 1;
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[FALHA FATAL]: {ex.Message}\n{ex.StackTrace}");
+                Console.WriteLine($"[FATAL ERROR]: {ex.Message}\n{ex.StackTrace}");
                 return 1;
             }
         }
@@ -68,42 +68,42 @@ namespace HotelZero.Modding.Toolkit
         {
             Console.WriteLine("""
 ================================================================================
-              HOTELZERO MODDING TOOLKIT (hzmod) — CLI OFICIAL
+              HOTELZERO MODDING TOOLKIT (hzmod) — OFFICIAL CLI
 ================================================================================
 
-USO:
-  hzmod <comando> [opções]
+USAGE:
+  hzmod <command> [options]
 
-COMANDOS:
-  detect [--game-path <caminho>]
-      Localiza e valida a instalação do HOTELZERO no computador.
+COMMANDS:
+  detect [--game-path <path>]
+      Locates and validates the local HOTELZERO installation, engine, and API versions.
 
-  new <NomeDoMod> [--id <id>] [--author <autor>] [--template <gameplay|tools>]
-      Cria um projeto de mod compilável a partir dos templates oficiais.
+  new <ModName> [--id <id>] [--author <name>] [--template <gameplay|tools>]
+      Scaffolds a new, ready-to-compile C# mod project from official templates.
 
-  validate [caminho-do-projeto]
-      Valida o manifesto 'mod.json', dependências e integridade anti-tamper.
+  validate [project-path]
+      Validates 'mod.json', dependencies, file integrity, and anti-tamper classification.
 
-  build [caminho-do-projeto] [--release|--debug]
-      Compila o projeto C# do mod e exibe erros/avisos detalhados.
+  build [project-path] [--release|--debug]
+      Compiles the mod's C# project and outputs detailed errors/warnings with line numbers.
 
-  pack [caminho-do-projeto] [--output <arquivo.zip>]
-      Compila e gera o pacote .zip oficial pronto para instalação.
+  pack [project-path] [--output <archive.zip>]
+      Compiles and packages the mod into an official .zip archive ready for distribution.
 
-  install [caminho-do-projeto] [--game-path <caminho>]
-      Compila, empacota e instala o mod na pasta 'user://Mods/' do jogo.
+  install [project-path] [--game-path <path>]
+      Compiles, packages, and installs the mod into the user Mods directory (%APPDATA%/Godot/app_userdata/HOTELZERO/Mods).
 
-  diag / console [--game-path <caminho>]
-      Exibe relatório de diagnóstico: mods instalados, persistência e conquistas.
+  diag / console [--game-path <path>]
+      Displays a diagnostic report: installed mods, session persistence, and achievements.
 
   logs [--level <INFO|WARN|ERROR>] [--mod <id>]
-      Exibe e filtra o histórico do arquivo 'modding.log'.
+      Tails and filters historical modding logs from 'modding.log'.
 
-  check-achievements [caminho-do-projeto]
-      Avalia o impacto do mod na elegibilidade das conquistas oficiais.
+  check-achievements [project-path]
+      Evaluates mod capabilities and predicts in-engine achievement classification.
 
   test
-      Executa a suíte de testes unitários automatizados do Toolkit.
+      Runs the automated unit and integration test suite for the Toolkit.
 ================================================================================
 """);
         }
@@ -116,9 +116,9 @@ COMANDOS:
             Console.WriteLine(result.StatusMessage);
             if (result.IsFound)
             {
-                Console.WriteLine($"  Versão do Jogo: {result.GameVersion}");
-                Console.WriteLine($"  Versão da API: {result.ApiVersion}");
-                Console.WriteLine($"  Pasta de Mods: {result.UserModsDirectory}");
+                Console.WriteLine($"  Game Version: {result.GameVersion}");
+                Console.WriteLine($"  API Version: {result.ApiVersion}");
+                Console.WriteLine($"  User Mods Directory: {result.UserModsDirectory}");
                 return 0;
             }
             return 1;
@@ -128,7 +128,7 @@ COMANDOS:
         {
             if (args.Length < 2)
             {
-                Console.WriteLine("[ERRO] Informe o nome do mod. Exemplo: hzmod new SuperFlashlight --id super_flashlight");
+                Console.WriteLine("[ERROR] Please specify the mod name. Example: hzmod new SuperLantern --id super_lantern");
                 return 1;
             }
 
@@ -149,22 +149,22 @@ COMANDOS:
 
             if (report.IsValid)
             {
-                Console.WriteLine($"[SUCESSO] Mod '{report.Manifest?.Name}' ({report.Manifest?.Id}) é válido!");
-                Console.WriteLine($"  - Versão: {report.Manifest?.Version}");
-                Console.WriteLine($"  - Classificação de Conquistas: {report.InferredAchievementCategory}");
-                Console.WriteLine($"  - Desativa Conquistas: {(report.DisablesAchievements ? "SIM" : "NÃO")}");
+                Console.WriteLine($"[SUCCESS] Mod '{report.Manifest?.Name}' ({report.Manifest?.Id}) is valid!");
+                Console.WriteLine($"  - Version: {report.Manifest?.Version}");
+                Console.WriteLine($"  - Achievement Category: {report.InferredAchievementCategory}");
+                Console.WriteLine($"  - Disables Achievements: {(report.DisablesAchievements ? "YES" : "NO")}");
                 if (report.DisablesAchievements)
                 {
-                    Console.WriteLine($"  - Motivo: {report.DisqualificationReason}");
+                    Console.WriteLine($"  - Reason: {report.DisqualificationReason}");
                 }
                 foreach (var w in report.Warnings)
                 {
-                    Console.WriteLine($"  [AVISO]: {w}");
+                    Console.WriteLine($"  [WARNING]: {w}");
                 }
                 return 0;
             }
 
-            Console.WriteLine("[ERRO DE VALIDAÇÃO]:");
+            Console.WriteLine("[VALIDATION ERRORS]:");
             foreach (var err in report.Errors)
             {
                 Console.WriteLine($"  • {err}");
@@ -177,7 +177,7 @@ COMANDOS:
             string path = args.Length > 1 && !args[1].StartsWith("--") ? args[1] : Directory.GetCurrentDirectory();
             bool release = !args.Contains("--debug");
 
-            Console.WriteLine($"Compilando mod em: '{path}' (Configuração: {(release ? "Release" : "Debug")})...");
+            Console.WriteLine($"Compiling mod in: '{path}' (Configuration: {(release ? "Release" : "Debug")})...");
             var (ok, output) = ModBuilderAndPacker.Build(path, release);
 
             Console.WriteLine(output);
@@ -189,16 +189,16 @@ COMANDOS:
             string path = args.Length > 1 && !args[1].StartsWith("--") ? args[1] : Directory.GetCurrentDirectory();
             string output = GetArgValue(args, "--output");
 
-            Console.WriteLine($"Empacotando mod em: '{path}'...");
+            Console.WriteLine($"Packaging mod in: '{path}'...");
             var (ok, zipPath, err) = ModBuilderAndPacker.Pack(path, output);
 
             if (ok)
             {
-                Console.WriteLine($"[SUCESSO] Pacote ZIP gerado: '{zipPath}'");
+                Console.WriteLine($"[SUCCESS] ZIP package created: '{zipPath}'");
                 return 0;
             }
 
-            Console.WriteLine($"[ERRO AO EMPACOTAR]: {err}");
+            Console.WriteLine($"[PACKAGING ERROR]: {err}");
             return 1;
         }
 
@@ -207,7 +207,7 @@ COMANDOS:
             string path = args.Length > 1 && !args[1].StartsWith("--") ? args[1] : Directory.GetCurrentDirectory();
             string gamePath = GetArgValue(args, "--game-path");
 
-            Console.WriteLine($"Instalando mod em desenvolvimento: '{path}'...");
+            Console.WriteLine($"Installing mod under development from: '{path}'...");
             var (ok, msg) = ModBuilderAndPacker.Install(path, gamePath);
 
             Console.WriteLine(msg);
@@ -236,21 +236,21 @@ COMANDOS:
             string path = args.Length > 1 && !args[1].StartsWith("--") ? args[1] : Directory.GetCurrentDirectory();
             var report = ModValidatorService.Validate(path);
 
-            Console.WriteLine($"Avaliação de Conquistas para: '{report.Manifest?.Name ?? path}'");
-            Console.WriteLine($"  - Categoria Observada: {report.InferredAchievementCategory}");
-            Console.WriteLine($"  - Elegibilidade de Conquistas: {(report.DisablesAchievements ? "DESQUALIFICADAS (DangerIcon visível)" : "PERMITIDAS (Cosmético/Compatível)")}");
+            Console.WriteLine($"Achievement Policy Evaluation for: '{report.Manifest?.Name ?? path}'");
+            Console.WriteLine($"  - Inferred Category: {report.InferredAchievementCategory}");
+            Console.WriteLine($"  - Achievement Eligibility: {(report.DisablesAchievements ? "DISQUALIFIED (DangerIcon visible)" : "ELIGIBLE (Cosmetic / Compatible)")}");
             if (report.DisablesAchievements)
             {
-                Console.WriteLine($"  - Justificativa Oficial: {report.DisqualificationReason}");
+                Console.WriteLine($"  - Official Justification: {report.DisqualificationReason}");
             }
             return 0;
         }
 
         private static int HandleTest(string[] args)
         {
-            Console.WriteLine("=== EXECUTANDO TESTES DO HOTELZERO MODDING TOOLKIT ===");
+            Console.WriteLine("=== RUNNING HOTELZERO MODDING TOOLKIT AUTOMATED TESTS ===");
             bool allPassed = ToolkitTestSuite.RunTests();
-            Console.WriteLine($"=== RESULTADO DOS TESTES DO TOOLKIT: {(allPassed ? "TODOS PASSARAM" : "FALHA")} ===");
+            Console.WriteLine($"=== TOOLKIT TEST SUITE RESULT: {(allPassed ? "ALL PASSED" : "FAILED")} ===");
             return allPassed ? 0 : 1;
         }
 

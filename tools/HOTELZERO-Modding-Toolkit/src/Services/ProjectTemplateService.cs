@@ -11,7 +11,7 @@ namespace HotelZero.Modding.Toolkit.Services
         {
             if (string.IsNullOrWhiteSpace(modId) || !Regex.IsMatch(modId, @"^[a-z0-9_-]+$"))
             {
-                return (false, "Identificador de mod inválido. Use apenas letras minúsculas, números, '-' e '_'.");
+                return (false, "Invalid mod identifier. Use only lowercase letters, digits, '-', and '_'.");
             }
 
             if (string.IsNullOrWhiteSpace(modName))
@@ -27,12 +27,17 @@ namespace HotelZero.Modding.Toolkit.Services
             string projectDir = Path.Combine(destinationFolder, modId);
             if (Directory.Exists(projectDir) && Directory.GetFileSystemEntries(projectDir).Length > 0)
             {
-                return (false, $"O diretório de destino já existe e não está vazio: '{projectDir}'");
+                return (false, $"Target directory already exists and is not empty: '{projectDir}'");
             }
 
             Directory.CreateDirectory(projectDir);
             Directory.CreateDirectory(Path.Combine(projectDir, "src"));
             Directory.CreateDirectory(Path.Combine(projectDir, "assemblies"));
+
+            // Resolve SDK library folder dynamically
+            string sdkLibDir = ResolveSdkLibDir();
+            string godotDll = Path.Combine(sdkLibDir, "GodotSharp.dll");
+            string apiDll = Path.Combine(sdkLibDir, "HotelZero.ModAPI.dll");
 
             // 1. Generate mod.json
             string isGameplay = template.ToLowerInvariant() == "gameplay" ? "GameplayImpact" : "CompatibleContent";
@@ -43,7 +48,7 @@ namespace HotelZero.Modding.Toolkit.Services
   "version": "1.0.0",
   "min_api_version": "1.0.0",
   "game_version": "0.1.*",
-  "description": "Mod criado com o HOTELZERO Modding Toolkit.",
+  "description": "Custom mod created with the HOTELZERO Modding Toolkit.",
   "author": "{{author}}",
   "icon": "icon.png",
   "entry_dll": "assemblies/{{modId}}.dll",
@@ -60,10 +65,6 @@ namespace HotelZero.Modding.Toolkit.Services
             File.WriteAllText(Path.Combine(projectDir, "mod.json"), manifestContent);
 
             // 2. Generate .csproj
-            string sdkLibDir = @"d:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\lib";
-            string godotDll = Path.Combine(sdkLibDir, "GodotSharp.dll");
-            string apiDll = Path.Combine(sdkLibDir, "HotelZero.ModAPI.dll");
-
             string csprojContent = $$"""
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -91,7 +92,7 @@ namespace HotelZero.Modding.Toolkit.Services
 """;
             File.WriteAllText(Path.Combine(projectDir, $"{modId}.csproj"), csprojContent);
 
-            // 3. Generate src/Entry.cs
+            // 3. Generate src/ModEntry.cs
             string entryCsContent = $$"""
 using System;
 using Godot;
@@ -106,12 +107,12 @@ namespace {{modId}}
         public void OnLoad(IModContext context)
         {
             _context = context;
-            _context.Logger.Info("Mod '{{modName}}' inicializado com sucesso!");
+            _context.Logger.Info("Mod '{{modName}}' loaded successfully!");
         }
 
         public void OnUnload()
         {
-            _context?.Logger.Info("Mod '{{modName}}' descarregado.");
+            _context?.Logger.Info("Mod '{{modName}}' unloaded.");
             _context = null;
         }
     }
@@ -123,19 +124,19 @@ namespace {{modId}}
             string readmeContent = $$"""
 # {{modName}}
 
-Criado com **HOTELZERO Modding Toolkit**.
+Created with the official **HOTELZERO Modding Toolkit**.
 
-## Compilação
+## Compilation
 ```bash
 hzmod build
 ```
 
-## Empacotamento
+## Packaging
 ```bash
 hzmod pack
 ```
 
-## Instalação Rápida
+## Fast Installation
 ```bash
 hzmod install
 ```
@@ -143,13 +144,37 @@ hzmod install
             File.WriteAllText(Path.Combine(projectDir, "README.md"), readmeContent);
 
             // 5. Copy starter icon if available
-            string starterIcon = @"d:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\examples\ModdingShowcase\icon.png";
+            string starterIcon = Path.Combine(sdkLibDir, "..", "examples", "ModdingShowcase", "icon.png");
             if (File.Exists(starterIcon))
             {
                 File.Copy(starterIcon, Path.Combine(projectDir, "icon.png"), true);
             }
 
-            return (true, $"Projeto de mod criado com sucesso em: '{projectDir}'");
+            return (true, $"Mod project successfully created at: '{projectDir}'");
+        }
+
+        private static string ResolveSdkLibDir()
+        {
+            // Check explicit environment variable first
+            string envSdk = Environment.GetEnvironmentVariable("HOTELZERO_MOD_SDK");
+            if (!string.IsNullOrWhiteSpace(envSdk) && Directory.Exists(envSdk))
+            {
+                return envSdk;
+            }
+
+            // Check relative to current assembly base directory
+            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+            string cand1 = Path.GetFullPath(Path.Combine(baseDir, @"..\..\..\..\lib"));
+            if (Directory.Exists(cand1)) return cand1;
+
+            string cand2 = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), @"HOTELZERO_Modding\lib"));
+            if (Directory.Exists(cand2)) return cand2;
+
+            string cand3 = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), @"lib"));
+            if (Directory.Exists(cand3)) return cand3;
+
+            // Fallback: standard repository path
+            return Path.GetFullPath(Path.Combine(baseDir, @"..\..\..\..\lib"));
         }
     }
 }

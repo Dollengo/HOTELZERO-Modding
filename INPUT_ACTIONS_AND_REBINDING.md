@@ -20,28 +20,27 @@ public class MyMod : IMod
     {
         _context = context;
 
-        var burstAction = new ModInputAction
+        var inspectAction = new ModInputAction
         {
-            ActionName = "stamina_burst",
-            DisplayName = "Stamina Burst Recharge",
-            Category = "Gameplay",
-            Description = "Instantly recharges stamina to maximum.",
-            DefaultKey = Key.H,
-            DefaultJoyButton = JoyButton.Y,
+            ActionName = "dev_inspect_trigger",
+            DisplayName = "Developer Inspection Overlay",
+            Category = "Diagnostics",
+            Description = "Toggles entity inspect overlay and dumps room state.",
+            DefaultKey = Key.F8,
+            DefaultJoyButton = JoyButton.Back,
             IsRebindable = true,
             ModId = context.Manifest.Id,
-            DisablesAchievements = true,
-            DisqualificationReason = "custom input action triggers instant stamina recharge."
+            DisablesAchievements = false // Non-altering inspection tool
         };
 
-        burstAction.OnTriggered += HandleStaminaBurst;
-        context.Input.RegisterAction(burstAction);
+        inspectAction.OnTriggered += HandleDevInspect;
+        context.Input.RegisterAction(inspectAction);
     }
 
-    private void HandleStaminaBurst()
+    private void HandleDevInspect()
     {
-        _context.Logger.Info("Stamina burst activated via custom input action!");
-        // Execute gameplay effect...
+        _context.Logger.Info("Developer inspect triggered via custom input action!");
+        // Execute diagnostic inspect...
     }
 
     public void OnUnload()
@@ -73,17 +72,17 @@ Mods or UI screens can inspect and modify keybindings dynamically using `IModInp
 
 ```csharp
 // 1. Query current key or controller button
-Key boundKey = context.Input.GetBoundKey("stamina_burst");
-JoyButton boundJoy = context.Input.GetBoundJoyButton("stamina_burst");
+Key boundKey = context.Input.GetBoundKey("dev_inspect_trigger");
+JoyButton boundJoy = context.Input.GetBoundJoyButton("dev_inspect_trigger");
 
 // 2. Rebind key to another button (e.g., from player settings menu)
-bool success = context.Input.RebindKey("stamina_burst", Key.K);
+bool success = context.Input.RebindKey("dev_inspect_trigger", Key.F9);
 
 // 3. Rebind controller button
-context.Input.RebindJoyButton("stamina_burst", JoyButton.X);
+context.Input.RebindJoyButton("dev_inspect_trigger", JoyButton.Start);
 
 // 4. Reset to mod default
-context.Input.ResetToDefault("stamina_burst");
+context.Input.ResetToDefault("dev_inspect_trigger");
 ```
 
 ---
@@ -97,10 +96,10 @@ When a player rebinds a mod's custom input action, the configuration is saved to
 Format:
 ```json
 {
-  "stamina_burst": {
-    "key": 75,
-    "joy_button": 2,
-    "mod_id": "superstamina_cheat"
+  "dev_inspect_trigger": {
+    "key": 4194340,
+    "joy_button": 5,
+    "mod_id": "modding_devtools_demo"
   }
 }
 ```
@@ -116,7 +115,7 @@ Because custom actions are registered into Godot's `InputMap`, you can also poll
 ```csharp
 public override void _Process(double delta)
 {
-    if (Input.IsActionJustPressed("stamina_burst"))
+    if (Input.IsActionJustPressed("dev_inspect_trigger"))
     {
         // Custom input event triggered
     }

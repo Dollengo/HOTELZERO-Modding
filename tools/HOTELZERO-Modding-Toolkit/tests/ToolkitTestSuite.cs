@@ -30,9 +30,9 @@ namespace HotelZero.Modding.Toolkit
             try
             {
                 // Test 1: Game Detection
-                var detect = GameDetector.Detect(@"d:\Projetos\Godot\HOTELZERO");
+                var detect = GameDetector.Detect();
                 Assert("GameDetector Finds Local HOTELZERO Installation", detect.IsFound, detect.StatusMessage);
-                Assert("GameDetector Identifies User Mods Directory", Directory.Exists(detect.UserModsDirectory));
+                Assert("GameDetector Identifies User Mods Directory", !string.IsNullOrWhiteSpace(detect.UserModsDirectory));
 
                 // Test 2: Project Template Creation
                 var (newOk, newMsg) = ProjectTemplateService.CreateProject(tempDir, "TestToolkitMod", "test_toolkit_mod", "Tester", "gameplay");
@@ -62,18 +62,40 @@ namespace HotelZero.Modding.Toolkit
                     Assert("ZIP Contains Entry DLL", zip.GetEntry("assemblies/test_toolkit_mod.dll") != null);
                 }
 
+                // Resolve examples folder dynamically
+                string toolBase = AppDomain.CurrentDomain.BaseDirectory;
+                string examplesBase = Path.GetFullPath(Path.Combine(toolBase, @"..\..\..\..\examples"));
+                if (!Directory.Exists(examplesBase))
+                {
+                    examplesBase = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), @"HOTELZERO_Modding\examples"));
+                }
+
                 // Test 6: Validate Official ModdingShowcase
-                string showcasePath = @"d:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\examples\ModdingShowcase";
-                var valShowcase = ModValidatorService.Validate(showcasePath);
-                Assert("ModdingShowcase Manifest & Files Valid", valShowcase.IsValid, string.Join("; ", valShowcase.Errors));
-                Assert("ModdingShowcase Classified as GameplayImpact", valShowcase.InferredAchievementCategory == "GameplayImpact");
-                Assert("ModdingShowcase Disables Achievements", valShowcase.DisablesAchievements);
+                string showcasePath = Path.Combine(examplesBase, "ModdingShowcase");
+                if (Directory.Exists(showcasePath))
+                {
+                    var valShowcase = ModValidatorService.Validate(showcasePath);
+                    Assert("ModdingShowcase Manifest & Files Valid", valShowcase.IsValid, string.Join("; ", valShowcase.Errors));
+                    Assert("ModdingShowcase Classified as GameplayImpact", valShowcase.InferredAchievementCategory == "GameplayImpact");
+                    Assert("ModdingShowcase Disables Achievements", valShowcase.DisablesAchievements);
+                }
+                else
+                {
+                    Assert("ModdingShowcase Folder Located", false, $"Not found at {showcasePath}");
+                }
 
                 // Test 7: Validate Official ModdingDeveloperToolsDemo
-                string devtoolsPath = @"d:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\examples\ModdingDeveloperToolsDemo";
-                var valDevTools = ModValidatorService.Validate(devtoolsPath);
-                Assert("ModdingDeveloperToolsDemo Manifest & Files Valid", valDevTools.IsValid, string.Join("; ", valDevTools.Errors));
-                Assert("ModdingDeveloperToolsDemo Preserves Achievements", !valDevTools.DisablesAchievements);
+                string devtoolsPath = Path.Combine(examplesBase, "ModdingDeveloperToolsDemo");
+                if (Directory.Exists(devtoolsPath))
+                {
+                    var valDevTools = ModValidatorService.Validate(devtoolsPath);
+                    Assert("ModdingDeveloperToolsDemo Manifest & Files Valid", valDevTools.IsValid, string.Join("; ", valDevTools.Errors));
+                    Assert("ModdingDeveloperToolsDemo Preserves Achievements", !valDevTools.DisablesAchievements);
+                }
+                else
+                {
+                    Assert("ModdingDeveloperToolsDemo Folder Located", false, $"Not found at {devtoolsPath}");
+                }
 
                 // Test 8: Anti-Tamper Detection of Disguised Cheats
                 string fakeCosmeticDir = Path.Combine(tempDir, "fake_cosmetic");

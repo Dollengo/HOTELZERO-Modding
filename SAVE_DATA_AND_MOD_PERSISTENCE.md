@@ -29,11 +29,11 @@ Example snapshot content:
   "has_world_modifications": true,
   "is_achievement_eligible": false,
   "disqualification_reasons": [
-    "o mod 'Super Stamina & Infinite Sprint' concede stamina infinita e comandos de trapaça via código C# compilado."
+    "mod 'Modding Showcase' alters gameplay balance and survival mechanics."
   ],
   "active_mods": [
     {
-      "mod_id": "superstamina_cheat",
+      "mod_id": "modding_showcase",
       "version": "1.0.0",
       "api_version": "1.0.0",
       "alters_world": true,
@@ -41,7 +41,7 @@ Example snapshot content:
       "disables_achievements": true
     },
     {
-      "mod_id": "retro_hotel_cosmetic",
+      "mod_id": "modding_devtools_demo",
       "version": "1.0.0",
       "api_version": "1.0.0",
       "alters_world": false,
@@ -64,7 +64,7 @@ public void OnLoad(IModContext context)
     // Register custom 3D prop injection
     context.Scenario.RegisterPropInjection(new ModScenarioPropDefinition
     {
-        Id = "superstamina_station_prop",
+        Id = "showcase_kinetic_pedestal",
         TargetRoomType = "StandardRoom",
         TargetFloor = 1,
         Weight = 1.0f,
@@ -72,13 +72,13 @@ public void OnLoad(IModContext context)
         SceneFactory = () =>
         {
             var node = new Node3D();
-            node.Name = "ModProp_SuperStaminaStation";
+            node.Name = "ModProp_ShowcaseKineticPedestal";
             return node;
         }
     });
 
     // Mark the run save snapshot as having persistent world content
-    context.Save.RecordCustomSaveData("has_custom_station", "true");
+    context.Save.RecordCustomSaveData("has_kinetic_pedestal", "true");
 }
 ```
 

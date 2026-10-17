@@ -10,7 +10,7 @@
   "entry_dll": "assemblies/ModdingShowcase.dll",
   "entry_class": "ModdingShowcase.ShowcaseEntry",
   "achievement_category": "GameplayImpact",
-  "achievement_restriction_reason": "este mod adiciona mecânicas cinéticas e pulo duplo que alteram o balanceamento de sobrevivência.",
+  "achievement_restriction_reason": "this mod introduces kinetic mechanics and double-jump mobility that alter survival balance.",
   "permissions": [
     "gameplay.movement",
     "gameplay.jump",

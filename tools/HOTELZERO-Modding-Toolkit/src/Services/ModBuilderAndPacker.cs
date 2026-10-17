@@ -13,13 +13,13 @@ namespace HotelZero.Modding.Toolkit.Services
             var val = ModValidatorService.Validate(projectDirectory);
             if (!val.IsValid)
             {
-                return (false, "Falha na validação do projeto antes da compilação:\n" + string.Join("\n", val.Errors));
+                return (false, "Project validation failed prior to compilation:\n" + string.Join("\n", val.Errors));
             }
 
             string[] csprojFiles = Directory.GetFiles(projectDirectory, "*.csproj");
             if (csprojFiles.Length == 0)
             {
-                return (false, $"Nenhum arquivo .csproj encontrado em: '{projectDirectory}'");
+                return (false, $"No .csproj file found in: '{projectDirectory}'");
             }
 
             string csproj = csprojFiles[0];
@@ -39,7 +39,7 @@ namespace HotelZero.Modding.Toolkit.Services
             using var proc = Process.Start(psi);
             if (proc == null)
             {
-                return (false, "Não foi possível iniciar o processo 'dotnet'. Verifique se o .NET 8 SDK está no PATH.");
+                return (false, "Could not start 'dotnet' process. Verify that .NET 8 SDK is installed and available in PATH.");
             }
 
             string stdout = proc.StandardOutput.ReadToEnd();
@@ -56,7 +56,7 @@ namespace HotelZero.Modding.Toolkit.Services
             var val = ModValidatorService.Validate(projectDirectory);
             if (!val.IsValid)
             {
-                return (false, null, "Projeto inválido:\n" + string.Join("\n", val.Errors));
+                return (false, null, "Invalid mod project:\n" + string.Join("\n", val.Errors));
             }
 
             string modId = val.Manifest.Id;
@@ -73,7 +73,7 @@ namespace HotelZero.Modding.Toolkit.Services
                 var (buildOk, buildOut) = Build(projectDirectory, true);
                 if (!buildOk || !File.Exists(dllPath))
                 {
-                    return (false, null, $"Falha ao compilar assembly necessário:\n{buildOut}");
+                    return (false, null, $"Failed to compile required mod assembly:\n{buildOut}");
                 }
             }
 
@@ -110,7 +110,7 @@ namespace HotelZero.Modding.Toolkit.Services
             }
             catch (Exception ex)
             {
-                return (false, null, $"Erro ao gerar arquivo .zip: {ex.Message}");
+                return (false, null, $"Error creating .zip archive: {ex.Message}");
             }
         }
 
@@ -119,13 +119,13 @@ namespace HotelZero.Modding.Toolkit.Services
             var detect = GameDetector.Detect(explicitGamePath);
             if (!detect.IsFound)
             {
-                return (false, $"Não foi possível instalar: {detect.StatusMessage}");
+                return (false, $"Installation failed: {detect.StatusMessage}");
             }
 
             var (packOk, zipPath, packErr) = Pack(projectDirectory);
             if (!packOk)
             {
-                return (false, $"Falha ao empacotar mod para instalação: {packErr}");
+                return (false, $"Packaging failed for installation: {packErr}");
             }
 
             try
@@ -144,12 +144,12 @@ namespace HotelZero.Modding.Toolkit.Services
                     Directory.Delete(installedFolder, true);
                 }
 
-                return (true, $"Mod instalado com sucesso em: '{destZip}'.\n" +
-                               $"O HOTELZERO recarregará e extrairá automaticamente a nova versão ao iniciar.");
+                return (true, $"Mod successfully installed to: '{destZip}'.\n" +
+                               $"HOTELZERO will automatically extract and load the updated version upon launching.");
             }
             catch (Exception ex)
             {
-                return (false, $"Erro ao copiar pacote para a pasta de mods: {ex.Message}");
+                return (false, $"Error copying package to user mods directory: {ex.Message}");
             }
         }
     }

@@ -4,7 +4,7 @@ This is the official demonstration mod for HOTELZERO illustrating:
 1. **Programmable C# Gameplay Mechanics**: Implements `IJumpHook` (Kinetic Double Jump) and `ICombatHook` (Kinetic Damage Absorption).
 2. **Custom Usable Items**: Registers `kinetic_battery` with real consumption logic in the item registry.
 3. **3D Scenario Room Decoration**: Injects a custom 3D beacon pedestal into procedural room generation via `IModScenarioService`.
-4. **Narrative Quests**: Registers the multi-step story objective "Operação Sobrecarga Cinética".
+4. **Narrative Quests**: Registers the multi-step story objective "Operation Kinetic Overdrive".
 5. **Save State & World Persistence**: Contributes persistent flags to the run save snapshot (`session_world_snapshot.json`).
 6. **Achievement Policy**: Correctly classifies under `GameplayImpact` because of double-jump mobility.
 

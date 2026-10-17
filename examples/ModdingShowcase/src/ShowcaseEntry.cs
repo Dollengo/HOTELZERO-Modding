@@ -75,21 +75,21 @@ namespace ModdingShowcase
 
         private void RegisterKineticItem(IModContext context)
         {
-            var batteryItem = new CustomModItem("kinetic_battery", "Bateria Cinética Reutilizável", 
-                "Dispositivo de armazenamento cinético que restaura energia e ativa impulso temporário.")
+            var batteryItem = new CustomModItem("kinetic_battery", "Reusable Kinetic Battery", 
+                "Kinetic energy storage device that restores energy and activates temporary propulsion.")
             {
                 ModId = context.Manifest.Id,
                 MaxStack = 5,
                 IsConsumable = true,
                 OnUse = (playerBody) =>
                 {
-                    context.Logger.Info("Jogador usou a Bateria Cinética! Energia e impulsos restaurados.");
+                    context.Logger.Info("Player used Kinetic Battery! Energy and propulsion restored.");
                     return true;
                 }
             };
 
             context.Items.RegisterItem(batteryItem);
-            context.Logger.Info("Item customizado 'kinetic_battery' registrado no inventário.");
+            context.Logger.Info("Custom item 'kinetic_battery' registered in inventory.");
         }
 
         private void RegisterScenarioProp(IModContext context)
@@ -114,13 +114,13 @@ namespace ModdingShowcase
             };
 
             context.Scenario.RegisterProp(pedestalProp);
-            context.Logger.Info("Injeção de cenário 3D 'showcase_kinetic_pedestal' registrada para GuestRoom.");
+            context.Logger.Info("3D scenario prop injection 'showcase_kinetic_pedestal' registered for GuestRoom.");
         }
 
         private void RegisterNarrativeStory(IModContext context)
         {
-            var quest = new CustomStoryDefinition("showcase_kinetic_quest", "Operação Sobrecarga Cinética",
-                "Investigue o pedestal de energia cinética nos quartos e ative o salto propulsor.")
+            var quest = new CustomStoryDefinition("showcase_kinetic_quest", "Operation Kinetic Overdrive",
+                "Investigate the kinetic energy pedestal in guest rooms and activate thruster jump.")
             {
                 ModId = context.Manifest.Id,
                 ObjectiveIds = new List<string>
@@ -131,16 +131,16 @@ namespace ModdingShowcase
                 },
                 OnStoryStarted = (player) =>
                 {
-                    context.Logger.Info("Narrativa iniciada: Operação Sobrecarga Cinética.");
+                    context.Logger.Info("Narrative quest started: Operation Kinetic Overdrive.");
                 },
                 OnStoryFinished = (player, success) =>
                 {
-                    context.Logger.Info($"Narrativa finalizada (sucesso={success}): Sobrecarga Cinética.");
+                    context.Logger.Info($"Narrative quest completed (success={success}): Operation Kinetic Overdrive.");
                 }
             };
 
             context.Stories.RegisterStory(quest);
-            context.Logger.Info("História/Missão customizada 'showcase_kinetic_quest' registrada.");
+            context.Logger.Info("Custom story/quest 'showcase_kinetic_quest' registered.");
         }
     }
 
@@ -175,7 +175,7 @@ namespace ModdingShowcase
         {
             if (wasAirJump)
             {
-                _logger?.Info("Salto duplo cinético executado pelo jogador no ar!");
+                _logger?.Info("Kinetic double-jump executed by player in mid-air!");
             }
         }
     }
@@ -201,7 +201,7 @@ namespace ModdingShowcase
         {
             // Absorb 20% of damage
             float absorbed = incomingDamage * 0.80f;
-            _logger?.Info($"Escudo cinético absorveu 20% do impacto ({incomingDamage:F1} -> {absorbed:F1}).");
+            _logger?.Info($"Kinetic shield absorbed 20% of impact ({incomingDamage:F1} -> {absorbed:F1}).");
             return absorbed;
         }
 

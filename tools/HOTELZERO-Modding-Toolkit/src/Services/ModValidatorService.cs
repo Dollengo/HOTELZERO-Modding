@@ -26,14 +26,14 @@ namespace HotelZero.Modding.Toolkit.Services
 
             if (!Directory.Exists(projectDirectory))
             {
-                report.Errors.Add($"Diretório do projeto não encontrado: '{projectDirectory}'");
+                report.Errors.Add($"Project directory not found: '{projectDirectory}'");
                 return report;
             }
 
             string manifestPath = Path.Combine(projectDirectory, "mod.json");
             if (!File.Exists(manifestPath))
             {
-                report.Errors.Add($"Arquivo de manifesto 'mod.json' ausente na raiz do projeto: '{projectDirectory}'");
+                report.Errors.Add($"Manifest file 'mod.json' is missing from project root: '{projectDirectory}'");
                 return report;
             }
 
@@ -48,30 +48,30 @@ namespace HotelZero.Modding.Toolkit.Services
             }
             catch (Exception ex)
             {
-                report.Errors.Add($"Erro ao parsear 'mod.json': {ex.Message}");
+                report.Errors.Add($"Error parsing 'mod.json': {ex.Message}");
                 return report;
             }
 
             if (manifest == null)
             {
-                report.Errors.Add("Manifesto vazio ou inválido.");
+                report.Errors.Add("Manifest file is empty or invalid.");
                 return report;
             }
 
             // 2. Validate Fields
             if (string.IsNullOrWhiteSpace(manifest.Id) || !Regex.IsMatch(manifest.Id, @"^[a-z0-9_-]+$"))
             {
-                report.Errors.Add($"Campo 'id' inválido: '{manifest.Id}'. Deve conter apenas letras minúsculas, números, '_' ou '-'.");
+                report.Errors.Add($"Invalid 'id' field: '{manifest.Id}'. Must contain only lowercase letters, digits, '_' or '-'.");
             }
 
             if (string.IsNullOrWhiteSpace(manifest.Name))
             {
-                report.Errors.Add("Campo 'name' é obrigatório no manifesto.");
+                report.Errors.Add("Field 'name' is required in manifest.");
             }
 
             if (string.IsNullOrWhiteSpace(manifest.Version) || !Regex.IsMatch(manifest.Version, @"^v?\d+\.\d+\.\d+$"))
             {
-                report.Errors.Add($"Campo 'version' inválido: '{manifest.Version}'. Use formato semântico (ex: 1.0.0 ou v1.0.0).");
+                report.Errors.Add($"Invalid 'version' field: '{manifest.Version}'. Use Semantic Versioning format (e.g. 1.0.0 or v1.0.0).");
             }
 
             // 3. Entrypoint and DLL validation
@@ -80,7 +80,7 @@ namespace HotelZero.Modding.Toolkit.Services
                 string dllPath = Path.Combine(projectDirectory, manifest.EntryDll);
                 if (!File.Exists(dllPath))
                 {
-                    report.Warnings.Add($"Assembly de entrada não encontrado em '{manifest.EntryDll}'. Execute 'hzmod build' para compilá-lo.");
+                    report.Warnings.Add($"Entry assembly not found at '{manifest.EntryDll}'. Run 'hzmod build' to compile it.");
                 }
             }
 
@@ -89,7 +89,7 @@ namespace HotelZero.Modding.Toolkit.Services
                 string iconPath = Path.Combine(projectDirectory, manifest.Icon);
                 if (!File.Exists(iconPath))
                 {
-                    report.Warnings.Add($"Ícone '{manifest.Icon}' declarado mas não encontrado no diretório do mod.");
+                    report.Warnings.Add($"Icon file '{manifest.Icon}' was declared but does not exist in the mod folder.");
                 }
             }
 
@@ -119,13 +119,13 @@ namespace HotelZero.Modding.Toolkit.Services
             {
                 report.InferredAchievementCategory = "CheatOrTamper";
                 report.DisablesAchievements = true;
-                report.DisqualificationReason = "este mod utiliza capacidades de trapaça ou modificações não autorizadas.";
+                report.DisqualificationReason = "this mod utilizes cheat capabilities or unauthorized tampering.";
             }
             else if (isGameplay)
             {
                 report.InferredAchievementCategory = "GameplayImpact";
                 report.DisablesAchievements = true;
-                report.DisqualificationReason = "este mod altera a jogabilidade e o balanceamento de sobrevivência.";
+                report.DisqualificationReason = "this mod modifies survival gameplay and difficulty balancing.";
             }
             else
             {
@@ -137,9 +137,9 @@ namespace HotelZero.Modding.Toolkit.Services
             if (!string.IsNullOrWhiteSpace(manifest.AchievementCategory) &&
                 !string.Equals(manifest.AchievementCategory, report.InferredAchievementCategory, StringComparison.OrdinalIgnoreCase))
             {
-                report.Warnings.Add($"Aviso de Integridade: O mod declarou '{manifest.AchievementCategory}', " +
-                                    $"mas as permissões reais classificam-no como '{report.InferredAchievementCategory}'. " +
-                                    "O motor de jogo priorizará a classificação real e desativará conquistas se aplicável.");
+                report.Warnings.Add($"Integrity Notice: The mod declared category '{manifest.AchievementCategory}', " +
+                                    $"but its effective permissions classify it as '{report.InferredAchievementCategory}'. " +
+                                    "The game engine will prioritize effective capabilities and disqualify achievements if applicable.");
             }
         }
     }

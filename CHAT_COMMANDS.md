@@ -23,40 +23,39 @@ public class MyMod : IMod
 
         var cmd = new ModCommand
         {
-            Name = "stamina",
-            Aliases = new List<string> { "infstam", "burst" },
-            Description = "Configure stamina boost or perform instant recharge.",
-            Category = "Gameplay",
+            Name = "devtools",
+            Aliases = new List<string> { "dt", "inspect" },
+            Description = "Developer diagnostic utilities and entity inspection.",
+            Category = "Diagnostics",
             ModId = context.Manifest.Id,
             RequiresServerAuthority = false,
-            DisablesAchievements = true,
-            DisqualificationReason = "the '/stamina' command grants stamina manipulation.",
+            DisablesAchievements = false, // Clean developer inspection tool
             Parameters = new List<ModCommandParameter>
             {
                 new ModCommandParameter
                 {
-                    Name = "mode",
+                    Name = "subcommand",
                     Type = ModCommandParameterType.Choice,
                     IsOptional = false,
-                    Choices = new List<string> { "infinite", "burst", "reset" },
-                    AutocompleteProvider = new ChoiceAutocompleteProvider(new[] { "infinite", "burst", "reset" })
+                    Choices = new List<string> { "inspect", "metrics", "log" },
+                    AutocompleteProvider = new ChoiceAutocompleteProvider(new[] { "inspect", "metrics", "log" })
                 },
                 new ModCommandParameter
                 {
                     Name = "target",
-                    Type = ModCommandParameterType.PlayerName,
+                    Type = ModCommandParameterType.String,
                     IsOptional = true,
-                    AutocompleteProvider = new TargetPlayerAutocompleteProvider()
+                    AutocompleteProvider = new TargetAutocompleteProvider()
                 },
                 new ModCommandParameter
                 {
-                    Name = "duration",
-                    Type = ModCommandParameterType.String,
+                    Name = "format",
+                    Type = ModCommandParameterType.Choice,
                     IsOptional = true,
-                    AutocompleteProvider = new ContextualDurationAutocompleteProvider()
+                    AutocompleteProvider = new ContextualFormatAutocompleteProvider()
                 }
             },
-            Handler = ExecuteStaminaCommand
+            Handler = ExecuteDevToolsCommand
         };
 
         context.Commands.RegisterCommand(cmd);
@@ -129,22 +128,22 @@ public class ChoiceAutocompleteProvider : IModCommandAutocompleteProvider
 
 ### Example: Contextual Dynamic Provider (Dependent on Prior Arguments)
 ```csharp
-public class ContextualDurationAutocompleteProvider : IModCommandAutocompleteProvider
+public class ContextualFormatAutocompleteProvider : IModCommandAutocompleteProvider
 {
     public List<string> GetSuggestions(ModCommandAutocompleteContext context)
     {
-        // Parameter 2 suggestions depend on the value chosen for Parameter 0 (mode)!
-        string selectedMode = context.PreviousArguments.Count > 0 
+        // Parameter 2 suggestions depend on the value chosen for Parameter 0 (subcommand)!
+        string subcommand = context.PreviousArguments.Count > 0 
             ? context.PreviousArguments[0].ToLowerInvariant() 
             : "";
 
-        if (selectedMode == "burst")
-            return new List<string> { "instant", "1s", "3s" };
+        if (subcommand == "inspect")
+            return new List<string> { "json", "summary", "verbose" };
 
-        if (selectedMode == "infinite")
-            return new List<string> { "permanent", "30s", "60s", "300s" };
+        if (subcommand == "metrics")
+            return new List<string> { "fps", "memory", "nodes", "all" };
 
-        return new List<string> { "default" };
+        return new List<string> { "plain" };
     }
 }
 ```
@@ -156,29 +155,29 @@ public class ContextualDurationAutocompleteProvider : IModCommandAutocompletePro
 The command parser supports quoted arguments containing spaces:
 
 ```text
-/stamina burst "Player 1" "instant"
+/devtools inspect "Living Room Table" "json"
 ```
 
 The arguments will correctly parse into:
-- Argument 0: `burst`
-- Argument 1: `Player 1`
-- Argument 2: `instant`
+- Argument 0: `inspect`
+- Argument 1: `Living Room Table`
+- Argument 2: `json`
 
 ---
 
 ## 5. Execution Handler & Authority
 
 ```csharp
-private bool ExecuteStaminaCommand(ModCommandExecutionContext ctx)
+private bool ExecuteDevToolsCommand(ModCommandExecutionContext ctx)
 {
-    string mode = ctx.GetArg(0, "burst").ToLowerInvariant();
-    string target = ctx.GetArg(1, "self");
-    string duration = ctx.GetArg(2, "30s");
+    string subcommand = ctx.GetArg(0, "inspect").ToLowerInvariant();
+    string target = ctx.GetArg(1, "all");
+    string format = ctx.GetArg(2, "summary");
 
-    ctx.Logger.Info($"Executing stamina command: mode={mode}, target={target}, duration={duration}");
+    ctx.Logger.Info($"Executing devtools: subcommand={subcommand}, target={target}, format={format}");
 
     // Inform the player in chat
-    ctx.SendReply($"[StaminaMod] Mode '{mode}' activated for '{target}'.");
+    ctx.SendReply($"[DevTools] Subcommand '{subcommand}' executed for '{target}' (format: {format}).");
     return true;
 }
 ```

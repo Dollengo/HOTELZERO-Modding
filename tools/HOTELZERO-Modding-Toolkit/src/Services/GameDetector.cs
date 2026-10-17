@@ -22,19 +22,23 @@ namespace HotelZero.Modding.Toolkit.Services
         {
             var result = new GameDetectionResult();
 
-            // 1. Resolve User Mods directory
+            // 1. Resolve User Mods directory (%APPDATA%\Godot\app_userdata\HOTELZERO\Mods on Windows, ~/.local/share/... on Linux)
             string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
             string userMods = Path.Combine(appData, "Godot", "app_userdata", "HOTELZERO", "Mods");
             result.UserModsDirectory = userMods;
 
             // 2. Candidate game project directories
+            string envGamePath = Environment.GetEnvironmentVariable("HOTELZERO_GAME_PATH");
+            string toolBase = AppDomain.CurrentDomain.BaseDirectory;
+            string parentRepo = Path.GetFullPath(Path.Combine(toolBase, @"..\..\..\..\..\"));
+
             string[] candidates = !string.IsNullOrWhiteSpace(explicitPath)
                 ? new[] { explicitPath }
                 : new[]
                 {
-                    @"d:\Projetos\Godot\HOTELZERO",
+                    envGamePath,
                     Directory.GetCurrentDirectory(),
-                    Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), @"..\..\..")),
+                    parentRepo,
                     Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "HOTELZERO"),
                     Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Steam", "steamapps", "common", "HOTELZERO")
                 };
@@ -73,14 +77,14 @@ namespace HotelZero.Modding.Toolkit.Services
                         }
                     }
 
-                    result.StatusMessage = $"Instalação do HOTELZERO detectada com sucesso em: '{cand}'";
+                    result.StatusMessage = $"HOTELZERO installation successfully detected at: '{cand}'";
                     return result;
                 }
             }
 
             result.IsFound = false;
-            result.StatusMessage = "Instalação do HOTELZERO não foi localizada automaticamente nos diretórios conhecidos. " +
-                                   "Use o argumento '--game-path <caminho>' para especificar manualmente a pasta do jogo.";
+            result.StatusMessage = "HOTELZERO installation was not found automatically in standard locations. " +
+                                   "Use the '--game-path <path>' option or set the HOTELZERO_GAME_PATH environment variable.";
             return result;
         }
     }

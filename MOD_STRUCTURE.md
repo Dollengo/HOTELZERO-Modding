@@ -75,7 +75,7 @@ The `mod.json` file must be encoded in UTF-8 without BOM.
 | `min_api_version` | `string` | No | Minimum supported HOTELZERO Modding API version (default: `v1.0.0`). |
 | `max_api_version` | `string` | No | Maximum supported API version. Leave empty for forward-compatibility. |
 | `game_version` | `string` | No | Target game version string or `*` for all versions. |
-| `description` | `string` | No | Explanation shown in the 2-second hover tooltip. Displays `Sem descrição` if omitted. |
+| `description` | `string` | No | Explanation shown in the 2-second hover tooltip. Displays default localized empty text if omitted. |
 | `author` | `string` | No | Author or studio attribution. |
 | `icon` | `string` | No | Relative path inside the zip to a PNG image file. |
 | `dependencies` | `object` | No | Key-value pairs of required mod IDs and their minimum SemVer versions. |

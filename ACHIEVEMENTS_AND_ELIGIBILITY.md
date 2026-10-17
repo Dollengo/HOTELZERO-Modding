@@ -31,10 +31,10 @@ The engine evaluates the effective capabilities:
 
 ### Generated Justification Messages
 The engine provides transparent, human-readable explanations displayed in the `sample_mod.tscn` tooltip:
-- `"este mod concede stamina infinita."`
-- `"o comando '/stamina' concede stamina infinita ou recarga instantânea."`
-- `"este mod concede pulos no ar ou mobilidade ilimitada."`
-- `"este mod altera atributos de dano ou combate do jogador."`
+- `"this mod grants infinite stamina or alters stamina consumption."`
+- `"the command '/...' alters gameplay attributes or provides cheat mechanisms."`
+- `"this mod grants mid-air multi-jumps or unconstrained mobility."`
+- `"this mod alters player damage, armor, or combat stats."`
 
 ---
 

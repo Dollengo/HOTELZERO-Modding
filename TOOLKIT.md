@@ -19,8 +19,8 @@ This produces `bin/Release/net8.0/hzmod.dll` (or `hzmod.exe` on Windows).
 
 You can alias or run `hzmod` directly:
 ```bash
-# Windows PowerShell
-Set-Alias hzmod "d:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\tools\HOTELZERO-Modding-Toolkit\bin\Release\net8.0\hzmod.exe"
+# Windows PowerShell (alias to toolkit binary)
+Set-Alias hzmod "%USERPROFILE%\path\to\HOTELZERO_Modding\tools\HOTELZERO-Modding-Toolkit\bin\Release\net8.0\hzmod.exe"
 
 # Bash / Zsh
 alias hzmod="dotnet /path/to/HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/bin/Release/net8.0/hzmod.dll"
@@ -53,10 +53,10 @@ hzmod detect
 ```
 Output:
 ```text
-Instalação do HOTELZERO detectada com sucesso em: 'd:\Projetos\Godot\HOTELZERO'
-  Versão do Jogo: 0.2.5.0
-  Versão da API: 1.0.0
-  Pasta de Mods: C:\Users\tarci\AppData\Roaming\Godot\app_userdata\HOTELZERO\Mods
+HOTELZERO installation detected at: 'D:\Games\HOTELZERO'
+  Game Version: 0.2.5.0
+  API Version: 1.0.0
+  Mods Folder: %APPDATA%\Godot\app_userdata\HOTELZERO\Mods
 ```
 
 If your installation is in a custom folder:
@@ -137,10 +137,10 @@ hzmod check-achievements ./super_lantern
 ```
 Output for a gameplay mod:
 ```text
-Avaliação de Conquistas para: 'Super Lantern'
-  - Categoria Observada: GameplayImpact
-  - Elegibilidade de Conquistas: DESQUALIFICADAS (DangerIcon visível)
-  - Justificativa Oficial: este mod altera a jogabilidade e o balanceamento de sobrevivência.
+Achievement Eligibility Evaluation for: 'Super Lantern'
+  - Observed Category: GameplayImpact
+  - Achievement Status: DISQUALIFIED (DangerIcon visible)
+  - Official Justification: Mod modifies player survival mechanics or balance.
 ```
 
 ---

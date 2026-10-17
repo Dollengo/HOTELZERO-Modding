@@ -12,40 +12,40 @@ namespace HotelZero.Modding.Toolkit.Services
         {
             var detect = GameDetector.Detect(explicitGamePath);
             Console.WriteLine("================================================================================");
-            Console.WriteLine("                HOTELZERO MODDING TOOLKIT — RELATÓRIO DE DIAGNÓSTICO             ");
+            Console.WriteLine("                HOTELZERO MODDING TOOLKIT — DIAGNOSTIC REPORT                   ");
             Console.WriteLine("================================================================================");
 
-            Console.WriteLine($"\n[1. ESTADO DA INSTALAÇÃO]");
-            Console.WriteLine($"  - Encontrado: {(detect.IsFound ? "SIM (Válido)" : "NÃO")}");
-            Console.WriteLine($"  - Pasta do Jogo: {detect.GameDirectory ?? "N/A"}");
-            Console.WriteLine($"  - Versão do Jogo: {detect.GameVersion}");
-            Console.WriteLine($"  - Versão da API: {detect.ApiVersion}");
-            Console.WriteLine($"  - Pasta de Mods do Usuário: {detect.UserModsDirectory}");
+            Console.WriteLine($"\n[1. INSTALLATION STATUS]");
+            Console.WriteLine($"  - Found: {(detect.IsFound ? "YES (Valid)" : "NO")}");
+            Console.WriteLine($"  - Game Directory: {detect.GameDirectory ?? "N/A"}");
+            Console.WriteLine($"  - Game Version: {detect.GameVersion}");
+            Console.WriteLine($"  - API Version: {detect.ApiVersion}");
+            Console.WriteLine($"  - User Mods Directory: {detect.UserModsDirectory}");
 
-            Console.WriteLine($"\n[2. PACOTES INSTALADOS (user://Mods/)]");
+            Console.WriteLine($"\n[2. INSTALLED PACKAGES (user://Mods/)]");
             if (Directory.Exists(detect.UserModsDirectory))
             {
                 var zips = Directory.GetFiles(detect.UserModsDirectory, "*.zip");
                 if (zips.Length == 0)
                 {
-                    Console.WriteLine("  (Nenhum mod .zip instalado)");
+                    Console.WriteLine("  (No .zip packages installed)");
                 }
                 else
                 {
                     foreach (var z in zips)
                     {
                         var fi = new FileInfo(z);
-                        Console.WriteLine($"  • {fi.Name,-30} | {fi.Length / 1024,6} KB | Modificado: {fi.LastWriteTime:yyyy-MM-dd HH:mm}");
+                        Console.WriteLine($"  • {fi.Name,-30} | {fi.Length / 1024,6} KB | Modified: {fi.LastWriteTime:yyyy-MM-dd HH:mm}");
                     }
                 }
             }
             else
             {
-                Console.WriteLine("  (Pasta de mods ainda não inicializada)");
+                Console.WriteLine("  (User mods directory not initialized yet)");
             }
 
             // 3. World Snapshot & Session Persistence
-            Console.WriteLine($"\n[3. PERSISTÊNCIA DA SESSÃO ATIVA (session_world_snapshot.json)]");
+            Console.WriteLine($"\n[3. ACTIVE RUN SESSION PERSISTENCE (session_world_snapshot.json)]");
             string snapshotPath = Path.Combine(detect.UserModsDirectory, "metadata", "session_world_snapshot.json");
             if (File.Exists(snapshotPath))
             {
@@ -59,30 +59,30 @@ namespace HotelZero.Modding.Toolkit.Services
                     bool worldMod = root.TryGetProperty("has_world_modifications", out var pW) && pW.GetBoolean();
                     bool eligible = root.TryGetProperty("is_achievement_eligible", out var pE) && pE.GetBoolean();
 
-                    Console.WriteLine($"  - ID da Sessão: {sid}");
-                    Console.WriteLine($"  - Modifica Mundo/Cenários: {(worldMod ? "SIM (Saves registrarão snapshot de mundo)" : "NÃO")}");
-                    Console.WriteLine($"  - Elegibilidade de Conquistas: {(eligible ? "VÁLIDA (Conquistas ativas)" : "DESQUALIFICADA")}");
+                    Console.WriteLine($"  - Session ID: {sid}");
+                    Console.WriteLine($"  - World/Scenario Modifying: {(worldMod ? "YES (Saves record persistent world snapshot)" : "NO")}");
+                    Console.WriteLine($"  - Achievement Eligibility: {(eligible ? "ELIGIBLE (Achievements enabled)" : "DISQUALIFIED")}");
 
                     if (root.TryGetProperty("disqualification_reasons", out var pR) && pR.ValueKind == JsonValueKind.Array)
                     {
                         foreach (var item in pR.EnumerateArray())
                         {
-                            Console.WriteLine($"    ! Motivo: {item.GetString()}");
+                            Console.WriteLine($"    ! Reason: {item.GetString()}");
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"  - Erro ao ler snapshot de sessão: {ex.Message}");
+                    Console.WriteLine($"  - Error reading session snapshot: {ex.Message}");
                 }
             }
             else
             {
-                Console.WriteLine("  (Nenhum snapshot de sessão ativo)");
+                Console.WriteLine("  (No active session snapshot file found)");
             }
 
             // 4. Input Bindings
-            Console.WriteLine($"\n[4. REMAPEAMENTOS DE ENTRADA PERSONALIZADOS (input_bindings.json)]");
+            Console.WriteLine($"\n[4. CUSTOM INPUT ACTION BINDINGS (input_bindings.json)]");
             string bindingsPath = Path.Combine(detect.UserModsDirectory, "metadata", "input_bindings.json");
             if (File.Exists(bindingsPath))
             {
@@ -93,12 +93,12 @@ namespace HotelZero.Modding.Toolkit.Services
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"  - Erro ao ler bindings: {ex.Message}");
+                    Console.WriteLine($"  - Error reading custom input bindings: {ex.Message}");
                 }
             }
             else
             {
-                Console.WriteLine("  (Configurações padrão ativas, nenhum remapeamento customizado persistido)");
+                Console.WriteLine("  (Default bindings active, no player overrides persisted)");
             }
 
             Console.WriteLine("\n================================================================================");
@@ -109,10 +109,10 @@ namespace HotelZero.Modding.Toolkit.Services
             var detect = GameDetector.Detect(explicitGamePath);
             string logPath = Path.Combine(detect.UserModsDirectory, "logs", "modding.log");
 
-            Console.WriteLine($"Inspecionando arquivo de log: '{logPath}'\n");
+            Console.WriteLine($"Inspecting log file: '{logPath}'\n");
             if (!File.Exists(logPath))
             {
-                Console.WriteLine("Arquivo de log ainda não criado pelo jogo.");
+                Console.WriteLine("Log file has not been created by the game yet.");
                 return;
             }
 

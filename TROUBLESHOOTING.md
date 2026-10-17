@@ -26,11 +26,11 @@ This file logs:
 - **Cause**: By design (Section 15), the Mods button remains completely hidden if no valid mods are detected in `user://Mods/`.
 - **Solution**: Ensure your mod `.zip` archive is placed directly inside `user://Mods/` and that the root of the `.zip` contains a valid `mod.json`.
 
-### Issue: "O manifesto 'mod.json' é obrigatório mas não foi encontrado no pacote."
+### Issue: "Manifest 'mod.json' is required but was not found in the archive root."
 - **Cause**: Your archive contains an extra nested directory instead of having `mod.json` at the archive root.
 - **Solution**: Open your `.zip` tool, select the files inside the folder, and archive them directly.
 
-### Issue: "A versão '1.0' não segue o padrão SemVer."
+### Issue: "Version '1.0' does not conform to SemVer specifications."
 - **Cause**: The version string in `mod.json` does not comply with SemVer (e.g. `1.0` instead of `v1.0.0` or `1.0.0`).
 - **Solution**: Update the `version` field to `v1.0.0`.
 

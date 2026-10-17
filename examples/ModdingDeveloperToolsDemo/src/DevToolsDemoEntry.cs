@@ -91,7 +91,7 @@ namespace ModdingDeveloperToolsDemo
             };
 
             context.Commands.RegisterCommand(command);
-            context.Logger.Info("Comando de chat '/devtools' registrado com autocomplete contextual multiparâmetro.");
+            context.Logger.Info("Chat command '/devtools' registered with multi-parameter contextual autocomplete.");
         }
 
         private CommandResult ExecuteDevToolsCommand(CommandExecutionContext ctx)
@@ -100,33 +100,33 @@ namespace ModdingDeveloperToolsDemo
             string target = ctx.Arguments.Count > 1 ? ctx.Arguments[1].ToLowerInvariant() : "general";
             string format = ctx.Arguments.Count > 2 ? ctx.Arguments[2].ToLowerInvariant() : "summary";
 
-            _context?.Logger.Info($"Executando /devtools: action={action}, target={target}, format={format}");
+            _context?.Logger.Info($"Executing /devtools: action={action}, target={target}, format={format}");
 
             switch (action)
             {
                 case "status":
-                    string msgStatus = $"[DevTools] Status do Sistema: HOTELZERO Runtime OK | API: v1.0.0 | Formato: {format}";
+                    string msgStatus = $"[DevTools] System Status: HOTELZERO Runtime OK | API: v1.0.0 | Format: {format}";
                     ctx.Reply(msgStatus);
                     return CommandResult.Ok(msgStatus);
 
                 case "inspect":
-                    string msgInspect = $"[DevTools] Inspeção de alvo '{target}': Subsistema operacional ({format}).";
+                    string msgInspect = $"[DevTools] Target Inspection '{target}': Subsystem operational ({format}).";
                     ctx.Reply(msgInspect);
                     return CommandResult.Ok(msgInspect);
 
                 case "benchmark":
-                    string msgBench = $"[DevTools] Benchmark de '{target}': FPS estável | Tempo de frame nominal.";
+                    string msgBench = $"[DevTools] Target Benchmark '{target}': FPS stable | Nominal frametime.";
                     ctx.Reply(msgBench);
                     return CommandResult.Ok(msgBench);
 
                 case "toggle_hud":
                     bool enable = target == "on" || target == "1" || target == "true";
-                    string msgHud = $"[DevTools] Overlay de diagnóstico {(enable ? "ativado" : "desativado")}.";
+                    string msgHud = $"[DevTools] Diagnostic overlay {(enable ? "enabled" : "disabled")}.";
                     ctx.Reply(msgHud);
                     return CommandResult.Ok(msgHud);
 
                 default:
-                    string msgErr = $"[DevTools][Erro] Ação desconhecida: '{action}'. Use: status, inspect, benchmark, toggle_hud.";
+                    string msgErr = $"[DevTools][Error] Unknown action: '{action}'. Available: status, inspect, benchmark, toggle_hud.";
                     ctx.Reply(msgErr);
                     return CommandResult.Error(msgErr);
             }
@@ -139,7 +139,7 @@ namespace ModdingDeveloperToolsDemo
                 ActionName = "dev_inspect_trigger",
                 DisplayName = "Quick Diagnostic Inspect",
                 Category = "Diagnostics",
-                Description = "Dispara uma varredura de diagnóstico instantânea dos nós carregados.",
+                Description = "Triggers an instantaneous diagnostic scan of loaded scene nodes.",
                 DefaultKey = Key.F8,
                 DefaultJoyButton = JoyButton.Back,
                 AllowRebinding = true,
@@ -147,12 +147,12 @@ namespace ModdingDeveloperToolsDemo
                 DisablesAchievementsOnUse = false,
                 OnPressed = (inputEvent) =>
                 {
-                    context.Logger.Info("Ação 'dev_inspect_trigger' acionada! Varredura de diagnóstico executada com sucesso.");
+                    context.Logger.Info("Action 'dev_inspect_trigger' activated! Diagnostic scan completed successfully.");
                 }
             };
 
             context.Input.RegisterAction(_inspectAction);
-            context.Logger.Info("Ação de input 'dev_inspect_trigger' (Key.F8 / JoyButton.Back) registrada com sucesso.");
+            context.Logger.Info("Input action 'dev_inspect_trigger' (Key.F8 / JoyButton.Back) successfully registered.");
         }
     }
 

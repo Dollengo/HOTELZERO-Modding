@@ -45,10 +45,10 @@ In the Mods list (`sample_mod.tscn`), if a mod is categorized as `GameplayImpact
 - The red warning triangle (`DangerIcon`) becomes visible.
 - Hovering over the `DangerIcon` for 2 seconds smoothly fades in a contextual explanation below the item using `ElmsSans-Bold.ttf`.
 - Example tooltips:
-  - `Conquistas desativadas: este mod concede stamina infinita.`
-  - `Conquistas desativadas: este mod permite pular ilimitadamente no ar.`
-  - `Conquistas desativadas: este mod altera a invencibilidade do jogador.`
-  - `Conquistas desativadas: não foi possível verificar com segurança o impacto deste mod.`
+  - `Achievements disabled: this mod grants infinite stamina.`
+  - `Achievements disabled: this mod enables unrestricted mid-air multi-jumps.`
+  - `Achievements disabled: this mod alters player invincibility and combat stats.`
+  - `Achievements disabled: could not securely verify the impact of this mod.`
 
 ---
 
