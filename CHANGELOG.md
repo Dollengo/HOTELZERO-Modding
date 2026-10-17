@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.1.1] - 2026-10-17
+
+### Added
+- **Precompiled Cross-Platform Modding Toolkit CLI (`hzmod`)**:
+  - `tools/hzmod.exe`: Standalone precompiled 64-bit Windows CLI binary for scaffolding (`hzmod new`), building (`hzmod build`), validating (`hzmod validate`), and packaging (`hzmod pack`).
+  - `tools/hzmod`: Standalone precompiled 64-bit Linux native executable.
+  - `tools/hzmod.cmd` & `tools/hzmod.sh`: Universal cross-platform script launchers for Windows, Linux, and macOS.
+- **Steam Workshop Integration**:
+  - Pre-configured workshop upload package and metadata for `ModdingDeveloperToolsDemo`.
+
 ## [v1.1.0] - 2026-10-16
 
 ### Added
