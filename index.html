@@ -40,6 +40,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         Download SDK
       </a>
+      <a href="https://steamcommunity.com/id/dollengo/" target="_blank" rel="noopener" class="nav-action-btn" aria-label="Steam Community">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.005.105.005.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 14.819C1.984 20.088 6.643 24 12.167 24c6.627 0 12-5.373 12-12s-5.373-12-12-12v.002v-.002v-.002zm-3.613 16.892l-2.007-.828c.361.765 1.053 1.341 1.895 1.543l.112-.715zm-.769-1.391l-.105-.044c-.722-.3-1.229-.982-1.29-1.78l-2.18-.901c.205 1.572 1.258 2.863 2.709 3.37l.866-.645zm7.348-10.015c-1.921 0-3.484 1.564-3.484 3.485s1.563 3.484 3.484 3.484c1.921 0 3.485-1.563 3.485-3.484s-1.564-3.485-3.485-3.485zm0 1.045c1.348 0 2.439 1.092 2.439 2.44 0 1.348-1.091 2.439-2.439 2.439-1.348 0-2.44-1.091-2.44-2.439 0-1.348 1.092-2.44 2.44-2.44z"/></svg>
+        Steam
+      </a>
       <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
         GitHub
@@ -123,24 +127,38 @@
       <a href="#key-features-of-the-modding-system" class="header-anchor" aria-label="Link to Key Features of the Modding System">#</a>
     </h2>
   <ol>
-<li><strong>Zero-Configuration <code>.zip</code> Packages</strong>: Players install mods simply by placing <code>.zip</code> archives into <code>user://Mods/</code>. The engine handles inspection, validation, extraction, and loading automatically.</li>
+<li><strong>Zero-Configuration <code>.zip</code> Packages</strong>: Players install mods simply by placing <code>.zip</code> archives into the mods folder. The engine handles inspection, validation, extraction, and loading automatically.</li>
 <li><strong>Deep Extensibility</strong>: Extend or replace mechanics through typed hook interfaces (<code>IStaminaHook</code>, <code>IJumpHook</code>, <code>IMovementHook</code>, <code>ICombatHook</code>, <code>IEnemyHook</code>, <code>ILevelGenHook</code>, <code>IGameEventHook</code>).</li>
-<li><strong>Asset &amp; Resource Loading</strong>: Load textures, audio (OGG/MP3/WAV), and 3D models (GLTF/GLB) at runtime into game scenes safely.</li>
+<li><strong>Asset &amp; Resource Loading</strong>: Load textures, audio (OGG/MP3/WAV), and 3D models (GLTF/GLB/FBX) at runtime into game scenes safely.</li>
 <li><strong>Achievement Integrity Protection</strong>: Protects game accomplishments using an automated 5-tier classification algorithm (<code>Cosmetic</code>, <code>CompatibleContent</code>, <code>GameplayImpact</code>, <code>CheatOrTamper</code>, <code>Unverifiable</code>). Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator (<code>DangerIcon</code>) with clear explanatory tooltips.</li>
 <li><strong>Session-Level Integrity</strong>: Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements.</li>
 <li><strong>Native Menu Integration</strong>: Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips.</li>
 </ol>
 <hr>
 
-    <h2 id="directory-layout-for-players">
-      Directory Layout for Players
-      <a href="#directory-layout-for-players" class="header-anchor" aria-label="Link to Directory Layout for Players">#</a>
+    <h2 id="directory-layout-amp-mod-paths">
+      Directory Layout &amp; Mod Paths
+      <a href="#directory-layout-amp-mod-paths" class="header-anchor" aria-label="Link to Directory Layout &amp; Mod Paths">#</a>
     </h2>
-  <p>Mods are stored in the user data directory:</p>
+  
+    <h3 id="local-development-amp-testing-directory">
+      Local Development &amp; Testing Directory
+      <a href="#local-development-amp-testing-directory" class="header-anchor" aria-label="Link to Local Development &amp; Testing Directory">#</a>
+    </h3>
+  <p>When developing, testing from the Godot Editor, or running standalone debug builds, mods are loaded from the engine&#39;s user data directory (<code>user://Mods/</code>):</p>
 <ul>
-<li><strong>Windows</strong>: <code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\</code></li>
-<li><strong>Linux</strong>: <code>~/.local/share/godot/app_userdata/HOTELZERO/Mods/</code></li>
-<li><strong>macOS</strong>: <code>~/Library/Application Support/Godot/app_userdata/HOTELZERO/Mods/</code></li>
+<li><strong>Windows (Development)</strong>: <code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\</code></li>
+<li><strong>Linux (Development)</strong>: <code>~/.local/share/godot/app_userdata/HOTELZERO/Mods/</code></li>
+</ul>
+
+    <h3 id="steam-release-game-directories">
+      Steam Release Game Directories
+      <a href="#steam-release-game-directories" class="header-anchor" aria-label="Link to Steam Release Game Directories">#</a>
+    </h3>
+  <p>For the official Steam release of HOTELZERO (<a href="https://steamcommunity.com/id/dollengo/">Steam Community</a>), mods are managed in the game installation and workshop cache folders:</p>
+<ul>
+<li><strong>Manual Game Mods</strong>: <code>&lt;SteamLibrary&gt;/steamapps/common/HOTELZERO/Mods/</code></li>
+<li><strong>Steam Workshop Content</strong>: <code>&lt;SteamLibrary&gt;/steamapps/workshop/content/&lt;AppId&gt;/</code></li>
 </ul>
 
     <div class="code-block-wrapper">
@@ -148,7 +166,7 @@
         <span class="code-lang">text</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-text">user://Mods/
+      <pre><code class="hljs language-text">Mods/
 ├── ModdingShowcase.zip
 ├── ModdingDeveloperToolsDemo.zip
 ├── Installed/
@@ -307,7 +325,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#key-features-of-the-modding-system" class="toc-link ">Key Features of the Modding System</a></li><li><a href="#directory-layout-for-players" class="toc-link ">Directory Layout for Players</a></li><li><a href="#documentation-roadmap" class="toc-link ">Documentation Roadmap</a></li><li><a href="#official-remote-repository" class="toc-link ">Official Remote Repository</a></li>
+        <li><a href="#key-features-of-the-modding-system" class="toc-link ">Key Features of the Modding System</a></li><li><a href="#directory-layout-mod-paths" class="toc-link ">Directory Layout & Mod Paths</a></li><li><a href="#local-development-testing-directory" class="toc-link subheading">Local Development & Testing Directory</a></li><li><a href="#steam-release-game-directories" class="toc-link subheading">Steam Release Game Directories</a></li><li><a href="#documentation-roadmap" class="toc-link ">Documentation Roadmap</a></li><li><a href="#official-remote-repository" class="toc-link ">Official Remote Repository</a></li>
       </ul>
     </aside>
   </div>
@@ -327,6 +345,7 @@
         <div class="footer-links">
           <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
           <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License</a>
+          <a href="https://steamcommunity.com/id/dollengo/" target="_blank" rel="noopener" class="nav-action-btn">Steam Community</a>
         </div>
       </div>
       <div class="footer-bottom">

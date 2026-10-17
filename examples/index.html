@@ -8,8 +8,9 @@
   <meta name="author" content="Dollengo">
   <meta property="og:title" content="Examples Walkthrough — HOTELZERO Modding">
   <meta property="og:description" content="Deep-dive into the official reference mods: ModdingShowcase, DevToolsDemo, and RetroHotel.">
-  <meta property="og:type" content="article">
-  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
+  <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
+  <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
 </head>
 <body data-base-path="/HOTELZERO-Modding">
@@ -38,6 +39,10 @@
       <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         Download SDK
+      </a>
+      <a href="https://steamcommunity.com/id/dollengo/" target="_blank" rel="noopener" class="nav-action-btn" aria-label="Steam Community">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.005.105.005.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 14.819C1.984 20.088 6.643 24 12.167 24c6.627 0 12-5.373 12-12s-5.373-12-12-12v.002v-.002v-.002zm-3.613 16.892l-2.007-.828c.361.765 1.053 1.341 1.895 1.543l.112-.715zm-.769-1.391l-.105-.044c-.722-.3-1.229-.982-1.29-1.78l-2.18-.901c.205 1.572 1.258 2.863 2.709 3.37l.866-.645zm7.348-10.015c-1.921 0-3.484 1.564-3.484 3.485s1.563 3.484 3.484 3.484c1.921 0 3.485-1.563 3.485-3.484s-1.564-3.485-3.485-3.485zm0 1.045c1.348 0 2.439 1.092 2.439 2.44 0 1.348-1.091 2.439-2.439 2.439-1.348 0-2.44-1.091-2.44-2.439 0-1.348 1.092-2.44 2.44-2.44z"/></svg>
+        Steam
       </a>
       <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -113,65 +118,67 @@
         </header>
 
         <div class="content-body">
-          
-    <div class="code-block-wrapper">
-      <div class="code-header">
-        <span class="code-lang">plaintext</span>
-        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
-      </div>
-      <pre><code class="hljs language-plaintext">&lt;p&gt;HOTELZERO includes three complete, officially maintained example mods in the &lt;code&gt;examples/&lt;/code&gt; directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications.&lt;/p&gt;
+          <p>HOTELZERO includes three complete, officially maintained example mods in the <code>examples/</code> directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications.</p>
 
-&lt;h2&gt;1. HOTELZERO Modding Showcase (&lt;code&gt;modding_showcase&lt;/code&gt;)&lt;/h2&gt;
-&lt;p&gt;A full-featured C# gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests.&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Directory:&lt;/strong&gt; &lt;code&gt;examples/ModdingShowcase/&lt;/code&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Achievement Classification:&lt;/strong&gt; &lt;code&gt;GameplayImpact&lt;/code&gt; (Disables achievements due to double-jump kinetic mobility).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Key Features:&lt;/strong&gt;
-    &lt;ul&gt;
-      &lt;li&gt;&lt;code&gt;KineticJumpHook&lt;/code&gt; implementing &lt;code&gt;IJumpHook&lt;/code&gt; for mid-air double jump thrust.&lt;/li&gt;
-      &lt;li&gt;&lt;code&gt;KineticCombatHook&lt;/code&gt; implementing &lt;code&gt;ICombatHook&lt;/code&gt; for shield deflection.&lt;/li&gt;
-      &lt;li&gt;Custom usable item: &lt;strong&gt;Reusable Kinetic Battery&lt;/strong&gt;.&lt;/li&gt;
-      &lt;li&gt;Custom procedural 3D room decoration in &lt;code&gt;GuestRoom&lt;/code&gt;.&lt;/li&gt;
-      &lt;li&gt;Custom narrative quest: &lt;em&gt;Operation Kinetic Overdrive&lt;/em&gt;.&lt;/li&gt;
-      &lt;li&gt;Configurable mod settings: Boolean, Text (callsign), and Numeric (shield capacity).&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
+    <h2 id="1-hotelzero-modding-showcase-modding-showcase">
+      1. HOTELZERO Modding Showcase (<code>modding_showcase</code>)
+      <a href="#1-hotelzero-modding-showcase-modding-showcase" class="header-anchor" aria-label="Link to 1. HOTELZERO Modding Showcase (modding_showcase)">#</a>
+    </h2>
+  <p>A full-featured C# gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests.</p>
+<ul>
+<li><strong>Directory:</strong> <code>examples/ModdingShowcase/</code></li>
+<li><strong>Achievement Classification:</strong> <code>GameplayImpact</code> (Disables achievements due to double-jump kinetic mobility).</li>
+<li><strong>Key Features:</strong><ul>
+<li><code>KineticJumpHook</code> implementing <code>IJumpHook</code> for mid-air double jump thrust.</li>
+<li><code>KineticCombatHook</code> implementing <code>ICombatHook</code> for shield deflection.</li>
+<li>Custom usable item: <strong>Reusable Kinetic Battery</strong>.</li>
+<li>Custom procedural 3D room decoration in <code>GuestRoom</code>.</li>
+<li>Custom narrative quest: <em>Operation Kinetic Overdrive</em>.</li>
+<li>Configurable mod settings: Boolean, Text (callsign), and Numeric (shield capacity).</li>
+</ul>
+</li>
+</ul>
 
-&lt;h2&gt;2. Developer Tools Demo (&lt;code&gt;modding_devtools_demo&lt;/code&gt;)&lt;/h2&gt;
-&lt;p&gt;Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements.&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Directory:&lt;/strong&gt; &lt;code&gt;examples/ModdingDeveloperToolsDemo/&lt;/code&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Achievement Classification:&lt;/strong&gt; &lt;code&gt;CompatibleContent&lt;/code&gt; (Achievements stay &lt;strong&gt;100% enabled&lt;/strong&gt;).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Key Features:&lt;/strong&gt;
-    &lt;ul&gt;
-      &lt;li&gt;Chat command &lt;code&gt;/devtools &amp;lt;action&amp;gt; [target] [format]&lt;/code&gt; with parameter choices and contextual autocomplete.&lt;/li&gt;
-      &lt;li&gt;Custom input action &lt;code&gt;dev_inspect_trigger&lt;/code&gt; (default: &lt;kbd&gt;F8&lt;/kbd&gt; or &lt;kbd&gt;Joypad Back&lt;/kbd&gt;) with save persistence.&lt;/li&gt;
-      &lt;li&gt;Diagnostic benchmarks and metrics overlay.&lt;/li&gt;
-      &lt;li&gt;Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval.&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
+    <h2 id="2-developer-tools-demo-modding-devtools-demo">
+      2. Developer Tools Demo (<code>modding_devtools_demo</code>)
+      <a href="#2-developer-tools-demo-modding-devtools-demo" class="header-anchor" aria-label="Link to 2. Developer Tools Demo (modding_devtools_demo)">#</a>
+    </h2>
+  <p>Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements.</p>
+<ul>
+<li><strong>Directory:</strong> <code>examples/ModdingDeveloperToolsDemo/</code></li>
+<li><strong>Achievement Classification:</strong> <code>CompatibleContent</code> (Achievements stay <strong>100% enabled</strong>).</li>
+<li><strong>Key Features:</strong><ul>
+<li>Chat command <code>/devtools &lt;action&gt; [target] [format]</code> with parameter choices and contextual autocomplete.</li>
+<li>Custom input action <code>dev_inspect_trigger</code> (default: <code>F8</code> or <code>Joypad Back</code>) with save persistence.</li>
+<li>Diagnostic benchmarks and metrics overlay.</li>
+<li>Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval.</li>
+</ul>
+</li>
+</ul>
 
-&lt;h2&gt;3. Retro Hotel Visuals (&lt;code&gt;retro_hotel_cosmetic&lt;/code&gt;)&lt;/h2&gt;
-&lt;p&gt;A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles.&lt;/p&gt;
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;Directory:&lt;/strong&gt; &lt;code&gt;examples/RetroHotel_Cosmetic/&lt;/code&gt;&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Achievement Classification:&lt;/strong&gt; &lt;code&gt;Cosmetic&lt;/code&gt; (Achievements stay &lt;strong&gt;100% enabled&lt;/strong&gt;).&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;Key Features:&lt;/strong&gt;
-    &lt;ul&gt;
-      &lt;li&gt;CCTV 90s film grain overlay.&lt;/li&gt;
-      &lt;li&gt;Vignette edge darkening shader with adjustable intensity.&lt;/li&gt;
-      &lt;li&gt;Multiple color grading palettes (Classic Hotel, Sepia 1984, Cold Corridor).&lt;/li&gt;
-      &lt;li&gt;Strict &lt;code&gt;cosmetic_only&lt;/code&gt; permission certification.&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/li&gt;
-&lt;/ul&gt;
+    <h2 id="3-retro-hotel-visuals-retro-hotel-cosmetic">
+      3. Retro Hotel Visuals (<code>retro_hotel_cosmetic</code>)
+      <a href="#3-retro-hotel-visuals-retro-hotel-cosmetic" class="header-anchor" aria-label="Link to 3. Retro Hotel Visuals (retro_hotel_cosmetic)">#</a>
+    </h2>
+  <p>A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles.</p>
+<ul>
+<li><strong>Directory:</strong> <code>examples/RetroHotel_Cosmetic/</code></li>
+<li><strong>Achievement Classification:</strong> <code>Cosmetic</code> (Achievements stay <strong>100% enabled</strong>).</li>
+<li><strong>Key Features:</strong><ul>
+<li>CCTV 90s film grain overlay.</li>
+<li>Vignette edge darkening shader with adjustable intensity.</li>
+<li>Multiple color grading palettes (Classic Hotel, Sepia 1984, Cold Corridor).</li>
+<li>Strict <code>cosmetic_only</code> permission certification.</li>
+</ul>
+</li>
+</ul>
 
-&lt;h2&gt;Testing Example Mods In-Game&lt;/h2&gt;
-&lt;p&gt;When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory (&lt;code&gt;user://Mods/&lt;/code&gt;). Open the Main Menu or Pause Menu, click &lt;strong&gt;MODS&lt;/strong&gt;, and use the arrow button to inspect and tweak real-time settings for each mod!&lt;/p&gt;</code></pre>
-    </div>
-  
+    <h2 id="testing-example-mods-in-game">
+      Testing Example Mods In-Game
+      <a href="#testing-example-mods-in-game" class="header-anchor" aria-label="Link to Testing Example Mods In-Game">#</a>
+    </h2>
+  <p>When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory (<code>user://Mods/</code>). Open the Main Menu or Pause Menu, click <strong>MODS</strong>, and use the arrow button to inspect and tweak real-time settings for each mod!</p>
+
         </div>
 
         <!-- Next / Previous Page Navigation -->
@@ -195,7 +202,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><span class="toc-link" style="opacity: 0.5;">No sections</span></li>
+        <li><a href="#1-hotelzero-modding-showcase-moddingshowcase" class="toc-link ">1. HOTELZERO Modding Showcase (moddingshowcase)</a></li><li><a href="#2-developer-tools-demo-moddingdevtoolsdemo" class="toc-link ">2. Developer Tools Demo (moddingdevtoolsdemo)</a></li><li><a href="#3-retro-hotel-visuals-retrohotelcosmetic" class="toc-link ">3. Retro Hotel Visuals (retrohotelcosmetic)</a></li><li><a href="#testing-example-mods-in-game" class="toc-link ">Testing Example Mods In-Game</a></li>
       </ul>
     </aside>
   </div>
@@ -205,14 +212,17 @@
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-brand">
-          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
-          <a href="https://dollengo.com" target="_blank" rel="noopener">
+          <a href="/HOTELZERO-Modding/" class="footer-brand-link" aria-label="HOTELZERO Modding Documentation Home">
+            <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          </a>
+          <a href="https://dollengo.com" target="_blank" rel="noopener" class="footer-brand-link" aria-label="Dollengo Official Site">
             <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
           </a>
         </div>
         <div class="footer-links">
           <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
-          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License</a>
+          <a href="https://steamcommunity.com/id/dollengo/" target="_blank" rel="noopener" class="nav-action-btn">Steam Community</a>
         </div>
       </div>
       <div class="footer-bottom">

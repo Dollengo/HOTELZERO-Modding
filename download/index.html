@@ -40,6 +40,10 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         Download SDK
       </a>
+      <a href="https://steamcommunity.com/id/dollengo/" target="_blank" rel="noopener" class="nav-action-btn" aria-label="Steam Community">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.005.105.005.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 14.819C1.984 20.088 6.643 24 12.167 24c6.627 0 12-5.373 12-12s-5.373-12-12-12v.002v-.002v-.002zm-3.613 16.892l-2.007-.828c.361.765 1.053 1.341 1.895 1.543l.112-.715zm-.769-1.391l-.105-.044c-.722-.3-1.229-.982-1.29-1.78l-2.18-.901c.205 1.572 1.258 2.863 2.709 3.37l.866-.645zm7.348-10.015c-1.921 0-3.484 1.564-3.484 3.485s1.563 3.484 3.484 3.484c1.921 0 3.485-1.563 3.485-3.484s-1.564-3.485-3.485-3.485zm0 1.045c1.348 0 2.439 1.092 2.439 2.44 0 1.348-1.091 2.439-2.439 2.439-1.348 0-2.44-1.091-2.44-2.439 0-1.348 1.092-2.44 2.44-2.44z"/></svg>
+        Steam
+      </a>
       <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
         GitHub
@@ -114,71 +118,82 @@
         </header>
 
         <div class="content-body">
-          
+          <p>To start creating mods for HOTELZERO, you only need the official development kit, which includes the C# SDK contracts, the <code>hzmod</code> CLI toolkit, and reference examples. <strong>You do not need to download the documentation website source code or web dependencies.</strong></p>
+
+    <h2 id="option-1-quick-download-bundle-standalone-zip">
+      Option 1: Quick Download Bundle (Standalone ZIP)
+      <a href="#option-1-quick-download-bundle-standalone-zip" class="header-anchor" aria-label="Link to Option 1: Quick Download Bundle (Standalone ZIP)">#</a>
+    </h2>
+  <p>Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides:</p>
+<div class="callout tip">
+  <div class="callout-title">Tip</div>
+  <p><strong>Official Developer Bundle</strong></p>
+<p>Download <strong>HOTELZERO_Modding_SDK.zip</strong> containing:</p>
+<ul>
+<li><code>lib/HotelZero.ModAPI.dll</code> &amp; <code>lib/GodotSharp.dll</code></li>
+<li><code>tools/HOTELZERO-Modding-Toolkit/</code> (hzmod CLI)</li>
+<li><code>examples/</code> (ModdingShowcase, DevToolsDemo, RetroHotel)</li>
+<li>Offline Markdown Documentation Guides</li>
+</ul>
+<p><a href="https://github.com/Dollengo/HOTELZERO_Modding/archive/refs/heads/main.zip">Download Official Repository ZIP (main)</a></p>
+
+</div>
+
+
+    <h2 id="option-2-clone-via-git-recommended-for-modders">
+      Option 2: Clone via Git (Recommended for Modders)
+      <a href="#option-2-clone-via-git-recommended-for-modders" class="header-anchor" aria-label="Link to Option 2: Clone via Git (Recommended for Modders)">#</a>
+    </h2>
+  <p>If you have Git installed, clone the official repository directly:</p>
+
     <div class="code-block-wrapper">
       <div class="code-header">
-        <span class="code-lang">plaintext</span>
+        <span class="code-lang">bash</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-plaintext">&lt;p&gt;To start creating mods for HOTELZERO, you only need the official development kit, which includes the C# SDK contracts, the &lt;code&gt;hzmod&lt;/code&gt; CLI toolkit, and reference examples. &lt;strong&gt;You do not need to download the documentation website source code or web dependencies.&lt;/strong&gt;&lt;/p&gt;
-
-&lt;h2&gt;Option 1: Quick Download Bundle (Standalone ZIP)&lt;/h2&gt;
-&lt;p&gt;Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides:&lt;/p&gt;
-
-&lt;div class=&quot;callout tip&quot;&gt;
-  &lt;div class=&quot;callout-title&quot;&gt;Official Developer Bundle&lt;/div&gt;
-  &lt;p&gt;Download &lt;strong&gt;HOTELZERO_Modding_SDK.zip&lt;/strong&gt; containing:&lt;/p&gt;
-  &lt;ul&gt;
-    &lt;li&gt;&lt;code&gt;lib/HotelZero.ModAPI.dll&lt;/code&gt; &amp; &lt;code&gt;lib/GodotSharp.dll&lt;/code&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;code&gt;tools/HOTELZERO-Modding-Toolkit/&lt;/code&gt; (hzmod CLI)&lt;/li&gt;
-    &lt;li&gt;&lt;code&gt;examples/&lt;/code&gt; (ModdingShowcase, DevToolsDemo, RetroHotel)&lt;/li&gt;
-    &lt;li&gt;Offline Markdown Documentation Guides&lt;/li&gt;
-  &lt;/ul&gt;
-  &lt;p style=&quot;margin-top: 1rem;&quot;&gt;
-    &lt;a href=&quot;https://github.com/Dollengo/HOTELZERO_Modding/archive/refs/heads/main.zip&quot; class=&quot;nav-action-btn primary&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Download Official Repository ZIP (main)&lt;/a&gt;
-  &lt;/p&gt;
-&lt;/div&gt;
-
-&lt;h2&gt;Option 2: Clone via Git (Recommended for Modders)&lt;/h2&gt;
-&lt;p&gt;If you have Git installed, clone the official repository directly:&lt;/p&gt;
-
-&lt;div class=&quot;code-block-wrapper&quot;&gt;
-  &lt;div class=&quot;code-header&quot;&gt;&lt;span class=&quot;code-lang&quot;&gt;bash&lt;/span&gt;&lt;button class=&quot;copy-btn&quot;&gt;Copy&lt;/button&gt;&lt;/div&gt;
-  &lt;pre&gt;&lt;code class=&quot;hljs language-bash&quot;&gt;git clone https://github.com/Dollengo/HOTELZERO_Modding.git&lt;/code&gt;&lt;/pre&gt;
-&lt;/div&gt;
-
-&lt;h2&gt;Directory Layout for Modders&lt;/h2&gt;
-&lt;p&gt;Once cloned or unzipped, your development folder is organized as follows:&lt;/p&gt;
-
-&lt;div class=&quot;code-block-wrapper&quot;&gt;
-  &lt;div class=&quot;code-header&quot;&gt;&lt;span class=&quot;code-lang&quot;&gt;text&lt;/span&gt;&lt;button class=&quot;copy-btn&quot;&gt;Copy&lt;/button&gt;&lt;/div&gt;
-  &lt;pre&gt;&lt;code class=&quot;hljs language-text&quot;&gt;HOTELZERO_Modding/</code></pre>
+      <pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/Dollengo/HOTELZERO_Modding.git</code></pre>
     </div>
-  <p>├── lib/                     # Reference DLLs (HotelZero.ModAPI.dll, GodotSharp.dll)
+  
+    <h2 id="directory-layout-for-modders">
+      Directory Layout for Modders
+      <a href="#directory-layout-for-modders" class="header-anchor" aria-label="Link to Directory Layout for Modders">#</a>
+    </h2>
+  <p>Once cloned or unzipped, your development folder is organized as follows:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">HOTELZERO_Modding/
+├── lib/                     # Reference DLLs (HotelZero.ModAPI.dll, GodotSharp.dll)
 ├── sdk/                     # HotelZero.ModAPI C# project source
 ├── tools/                   # HOTELZERO-Modding-Toolkit (hzmod command-line tool)
 ├── examples/                # Fully functional sample mods (Showcase, DevTools, RetroHotel)
 ├── LICENSE_HZML.txt         # Official HOTELZERO Modding License v1.0
 └── *.md                     # Complete offline technical documentation</code></pre>
-    </div></p>
+    </div>
+  
+    <h2 id="setting-the-environment-variable">
+      Setting the Environment Variable
+      <a href="#setting-the-environment-variable" class="header-anchor" aria-label="Link to Setting the Environment Variable">#</a>
+    </h2>
+  <p>To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the <code>HOTELZERO_MOD_SDK</code> environment variable to your cloned folder:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
-        <span class="code-lang">plaintext</span>
+        <span class="code-lang">powershell</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-plaintext">&lt;h2&gt;Setting the Environment Variable&lt;/h2&gt;
-&lt;p&gt;To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the &lt;code&gt;HOTELZERO_MOD_SDK&lt;/code&gt; environment variable to your cloned folder:&lt;/p&gt;
-
-&lt;div class=&quot;code-block-wrapper&quot;&gt;
-  &lt;div class=&quot;code-header&quot;&gt;&lt;span class=&quot;code-lang&quot;&gt;powershell&lt;/span&gt;&lt;button class=&quot;copy-btn&quot;&gt;Copy&lt;/button&gt;&lt;/div&gt;
-  &lt;pre&gt;&lt;code class=&quot;hljs language-powershell&quot;&gt;[Environment]::SetEnvironmentVariable(&quot;HOTELZERO_MOD_SDK&quot;, &quot;C:\Projetos\HOTELZERO_Modding&quot;, &quot;User&quot;)&lt;/code&gt;&lt;/pre&gt;
-&lt;/div&gt;
-
-&lt;h2&gt;Next Steps&lt;/h2&gt;
-&lt;p&gt;Follow the &lt;a href=&quot;/HOTELZERO-Modding/getting-started/&quot;&gt;Getting Started Guide&lt;/a&gt; to create and test your very first mod in less than 5 minutes!&lt;/p&gt;</code></pre>
+      <pre><code class="hljs language-powershell">[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">&quot;HOTELZERO_MOD_SDK&quot;</span>, <span class="hljs-string">&quot;C:\\Projetos\\HOTELZERO_Modding&quot;</span>, <span class="hljs-string">&quot;User&quot;</span>)</code></pre>
     </div>
   
+    <h2 id="next-steps">
+      Next Steps
+      <a href="#next-steps" class="header-anchor" aria-label="Link to Next Steps">#</a>
+    </h2>
+  <p>Follow the <a href="/HOTELZERO-Modding/getting-started/">Getting Started Guide</a> to create and test your very first mod in less than 5 minutes!</p>
+
         </div>
 
         <!-- Next / Previous Page Navigation -->
@@ -202,7 +217,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><span class="toc-link" style="opacity: 0.5;">No sections</span></li>
+        <li><a href="#option-1-quick-download-bundle-standalone-zip" class="toc-link ">Option 1: Quick Download Bundle (Standalone ZIP)</a></li><li><a href="#option-2-clone-via-git-recommended-for-modders" class="toc-link ">Option 2: Clone via Git (Recommended for Modders)</a></li><li><a href="#directory-layout-for-modders" class="toc-link ">Directory Layout for Modders</a></li><li><a href="#setting-the-environment-variable" class="toc-link ">Setting the Environment Variable</a></li><li><a href="#next-steps" class="toc-link ">Next Steps</a></li>
       </ul>
     </aside>
   </div>
@@ -222,6 +237,7 @@
         <div class="footer-links">
           <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
           <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License</a>
+          <a href="https://steamcommunity.com/id/dollengo/" target="_blank" rel="noopener" class="nav-action-btn">Steam Community</a>
         </div>
       </div>
       <div class="footer-bottom">

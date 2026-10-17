@@ -11,14 +11,28 @@
     "section": "Key Features of the Modding System",
     "category": "Getting Started",
     "url": "/#key-features-of-the-modding-system",
-    "content": "1. Zero-Configuration .zip Packages : Players install mods simply by placing .zip archives into user://Mods/ . The engine handles inspection, validation, extraction, and loading automatically. 2. Deep Extensibility : Extend or replace mechanics through typed hook interfaces IStaminaHook , IJumpHook , IMovementHook , ICombatHook , IEnemyHook , ILevelGenHook , IGameEventHook . 3. Asset & Resource Loading : Load textures, audio OGG/MP3/WAV , and 3D models GLTF/GLB at runtime into game scenes safely. 4. Achievement Integrity Protection : Protects game accomplishments using an automated 5-tier classification algorithm Cosmetic , CompatibleContent , GameplayImpact , CheatOrTamper , Unverifiable . Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator DangerIcon with clear explanatory tooltips. 5. Session-Level Integrity : Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements. 6. Native Menu Integration : Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips. ---"
+    "content": "1. Zero-Configuration .zip Packages : Players install mods simply by placing .zip archives into the mods folder. The engine handles inspection, validation, extraction, and loading automatically. 2. Deep Extensibility : Extend or replace mechanics through typed hook interfaces IStaminaHook , IJumpHook , IMovementHook , ICombatHook , IEnemyHook , ILevelGenHook , IGameEventHook . 3. Asset & Resource Loading : Load textures, audio OGG/MP3/WAV , and 3D models GLTF/GLB/FBX at runtime into game scenes safely. 4. Achievement Integrity Protection : Protects game accomplishments using an automated 5-tier classification algorithm Cosmetic , CompatibleContent , GameplayImpact , CheatOrTamper , Unverifiable . Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator DangerIcon with clear explanatory tooltips. 5. Session-Level Integrity : Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements. 6. Native Menu Integration : Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips. ---"
   },
   {
     "title": "HOTELZERO Modding Documentation & API Reference",
-    "section": "Directory Layout for Players",
+    "section": "Directory Layout & Mod Paths",
     "category": "Getting Started",
-    "url": "/#directory-layout-for-players",
-    "content": "Mods are stored in the user data directory: - Windows : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\ - Linux : ~/.local/share/godot/app userdata/HOTELZERO/Mods/ - macOS : ~/Library/Application Support/Godot/app userdata/HOTELZERO/Mods/ text user://Mods/ ├── ModdingShowcase.zip ├── ModdingDeveloperToolsDemo.zip ├── Installed/ │ ├── modding showcase/ │ └── modding devtools demo/ ├── metadata/ │ ├── installed cache.json │ ├── enabled mods.json │ ├── mod settings.json │ ├── input bindings.json │ └── session world snapshot.json └── logs/ └── modding.log ---"
+    "url": "/#directory-layout-mod-paths",
+    "content": ""
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "Local Development & Testing Directory",
+    "category": "Getting Started",
+    "url": "/#local-development-testing-directory",
+    "content": "When developing, testing from the Godot Editor, or running standalone debug builds, mods are loaded from the engine's user data directory user://Mods/ : - Windows Development : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\ - Linux Development : ~/.local/share/godot/app userdata/HOTELZERO/Mods/"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "Steam Release Game Directories",
+    "category": "Getting Started",
+    "url": "/#steam-release-game-directories",
+    "content": "For the official Steam release of HOTELZERO Steam Community https://steamcommunity.com/id/dollengo/ , mods are managed in the game installation and workshop cache folders: - Manual Game Mods : <SteamLibrary>/steamapps/common/HOTELZERO/Mods/ - Steam Workshop Content : <SteamLibrary>/steamapps/workshop/content/<AppId>/ text Mods/ ├── ModdingShowcase.zip ├── ModdingDeveloperToolsDemo.zip ├── Installed/ │ ├── modding showcase/ │ └── modding devtools demo/ ├── metadata/ │ ├── installed cache.json │ ├── enabled mods.json │ ├── mod settings.json │ ├── input bindings.json │ └── session world snapshot.json └── logs/ └── modding.log ---"
   },
   {
     "title": "HOTELZERO Modding Documentation & API Reference",
@@ -123,7 +137,7 @@
     "section": "1. System Requirements & Installation",
     "category": "Getting Started",
     "url": "/toolkit/#1-system-requirements-installation",
-    "content": "- Runtime : .NET 8.0 SDK https://dotnet.microsoft.com/download/dotnet/8.0 or higher. - Operating System : Windows 10/11, Linux x64 , or macOS Apple Silicon/Intel . - Game Engine : Godot Engine 4.x with .NET C support."
+    "content": "- Runtime : .NET 8.0 SDK https://dotnet.microsoft.com/download/dotnet/8.0 or higher. - Operating System : Windows 10/11 or Linux x64 . - Game Engine : Godot Engine 4.x with .NET C support."
   },
   {
     "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
@@ -148,9 +162,9 @@
   },
   {
     "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
-    "section": "Bash / Zsh",
+    "section": "Linux / Bash",
     "category": "Getting Started",
-    "url": "/toolkit/#bash-zsh",
+    "url": "/toolkit/#linux-bash",
     "content": "alias hzmod=\"dotnet /path/to/HOTELZERO Modding/tools/HOTELZERO-Modding-Toolkit/bin/Release/net8.0/hzmod.dll\" ---"
   },
   {
@@ -228,7 +242,42 @@
     "section": "Developer Kit Download",
     "category": "Getting Started",
     "url": "/download/",
-    "content": "<p>To start creating mods for HOTELZERO, you only need the official development kit, which includes the C SDK contracts, the <code>hzmod</code> CLI toolkit, and reference examples. <strong>You do not need to download the documentation website source code or web dependencies.</strong></p> <h2>Option 1: Quick Download Bundle Standalone ZIP </h2> <p>Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides:</p> <div class=\"callout tip\"> <div class=\"callout-title\">Official Developer Bundle</div> <p>Download <strong>HOTELZERO Modding SDK.zip</strong> containing:</p> <ul> <li><code>lib/HotelZero.ModAPI.dll</code> & <code>lib/GodotSharp.dll</code></li> <li><code>tools/HOTELZERO-Modding-Toolkit/</code> hzmod CLI </li> <li><code>examples/</code> ModdingShowcase, DevToolsDemo, RetroHotel </li> <li>Offline Markdown Documentation Guides</li> </ul> <p style=\"margin-top: 1rem;\"> <a href=\"https://github.com/Dollengo/HOTELZERO Modding/archive/refs/heads/main.zip\" class=\"nav-action-btn primary\" target=\" blank\" rel=\"noopener\">Download Official Repository ZIP main </a> </p> </div> <h2>Option 2: Clone via Git Recommended for Modders </h2> <p>If you have Git installed, clone the official repository directly:</p> <div class=\"code-block-wrapper\"> <div class=\"code-header\"><span class=\"code-lang\">bash</span><button class=\"copy-btn\">Copy</button></div> <pre><code class=\"hljs language-bash\">git clone https://github.com/Dollengo/HOTELZERO Modding.git</code></pre> </div> <h2>Directory Layout for Modders</h2> <p>Once cloned or unzipped, your development folder is organized as follows:</p> <div class=\"code-block-wrapper\"> <div class=\"code-header\"><span class=\"code-lang\">text</span><button class=\"copy-btn\">Copy</button></div> <pre><code class=\"hljs language-text\">HOTELZERO Modding/ ├── lib/ Reference DLLs HotelZero.ModAPI.dll, GodotSharp.dll ├── sdk/ HotelZero.ModAPI C project source ├── tools/ HOTELZERO-Modding-Toolkit hzmod command-line tool ├── examples/ Fully functional sample mods Showcase, DevTools, RetroHotel ├── LICENSE HZML.txt Official HOTELZERO Modding License v1.0 └── .md Complete offline technical documentation</code></pre> </div> <h2>Setting the Environment Variable</h2> <p>To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the <code>HOTELZERO MOD SDK</code> environment variable to your cloned folder:</p> <div class=\"code-block-wrapper\"> <div class=\"code-header\"><span class=\"code-lang\">powershell</span><button class=\"copy-btn\">Copy</button></div> <pre><code class=\"hljs language-powershell\"> Environment ::SetEnvironmentVariable \"HOTELZERO MOD SDK\", \"C:\\Projetos\\HOTELZERO Modding\", \"User\" </code></pre> </div> <h2>Next Steps</h2> <p>Follow the <a href=\"/HOTELZERO-Modding/getting-started/\">Getting Started Guide</a> to create and test your very first mod in less than 5 minutes!</p>"
+    "content": "To start creating mods for HOTELZERO, you only need the official development kit, which includes the C SDK contracts, the hzmod CLI toolkit, and reference examples. You do not need to download the documentation website source code or web dependencies."
+  },
+  {
+    "title": "Developer Kit Download",
+    "section": "Option 1: Quick Download Bundle (Standalone ZIP)",
+    "category": "Getting Started",
+    "url": "/download/#option-1-quick-download-bundle-standalone-zip",
+    "content": "Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides: > !TIP > Official Developer Bundle > > Download HOTELZERO Modding SDK.zip containing: > - lib/HotelZero.ModAPI.dll & lib/GodotSharp.dll > - tools/HOTELZERO-Modding-Toolkit/ hzmod CLI > - examples/ ModdingShowcase, DevToolsDemo, RetroHotel > - Offline Markdown Documentation Guides > > Download Official Repository ZIP main https://github.com/Dollengo/HOTELZERO Modding/archive/refs/heads/main.zip"
+  },
+  {
+    "title": "Developer Kit Download",
+    "section": "Option 2: Clone via Git (Recommended for Modders)",
+    "category": "Getting Started",
+    "url": "/download/#option-2-clone-via-git-recommended-for-modders",
+    "content": "If you have Git installed, clone the official repository directly: bash git clone https://github.com/Dollengo/HOTELZERO Modding.git"
+  },
+  {
+    "title": "Developer Kit Download",
+    "section": "Directory Layout for Modders",
+    "category": "Getting Started",
+    "url": "/download/#directory-layout-for-modders",
+    "content": "Once cloned or unzipped, your development folder is organized as follows: text HOTELZERO Modding/ ├── lib/ Reference DLLs HotelZero.ModAPI.dll, GodotSharp.dll ├── sdk/ HotelZero.ModAPI C project source ├── tools/ HOTELZERO-Modding-Toolkit hzmod command-line tool ├── examples/ Fully functional sample mods Showcase, DevTools, RetroHotel ├── LICENSE HZML.txt Official HOTELZERO Modding License v1.0 └── .md Complete offline technical documentation"
+  },
+  {
+    "title": "Developer Kit Download",
+    "section": "Setting the Environment Variable",
+    "category": "Getting Started",
+    "url": "/download/#setting-the-environment-variable",
+    "content": "To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the HOTELZERO MOD SDK environment variable to your cloned folder: powershell Environment ::SetEnvironmentVariable \"HOTELZERO MOD SDK\", \"C:\\\\Projetos\\\\HOTELZERO Modding\", \"User\""
+  },
+  {
+    "title": "Developer Kit Download",
+    "section": "Next Steps",
+    "category": "Getting Started",
+    "url": "/download/#next-steps",
+    "content": "Follow the Getting Started Guide /HOTELZERO-Modding/getting-started/ to create and test your very first mod in less than 5 minutes!"
   },
   {
     "title": "Mod Structure and Manifest Schema",
@@ -284,7 +333,7 @@
     "section": "1. Supported Asset Formats",
     "category": "Architecture & Packaging",
     "url": "/assets/#1-supported-asset-formats",
-    "content": "| Asset Type | Supported File Formats | Loader Method | |---|---|---| | Textures | .png , .jpg , .jpeg , .webp | ModAssetLoader.LoadTexture path | | Audio | .ogg Vorbis , .mp3 , .wav | ModAssetLoader.LoadAudio path | | 3D Models | .gltf , .glb | ModAssetLoader.LoadGltfModel path | ---"
+    "content": "| Asset Type | Supported File Formats | Loader Method | |---|---|---| | Textures | .png , .jpg , .jpeg , .webp | ModAssetLoader.LoadTexture path | | Audio | .ogg Vorbis , .mp3 , .wav | ModAssetLoader.LoadAudio path | | 3D Models | .gltf , .glb , .fbx | ModAssetLoader.Load3DModel path , ModAssetLoader.LoadFbxModel path , ModAssetLoader.LoadGltfModel path | ---"
   },
   {
     "title": "Assets and Resources Modding",
@@ -302,10 +351,10 @@
   },
   {
     "title": "Assets and Resources Modding",
-    "section": "4. Loading External 3D Models (.glb / .gltf)",
+    "section": "4. Loading External 3D Models (.glb, .gltf, .fbx)",
     "category": "Architecture & Packaging",
-    "url": "/assets/#4-loading-external-3d-models-glb-gltf",
-    "content": "HOTELZERO uses Godot's built-in GltfDocument and GltfState to safely parse external 3D geometry into scene nodes: csharp string modelPath = System.IO.Path.Combine context.ModDirectory, \"assets/models/statue.glb\" ; Node3D? modelInstance = ModAssetLoader.LoadGltfModel modelPath ; if modelInstance != null { GetParent .AddChild modelInstance ; modelInstance.GlobalPosition = new Vector3 0, 0, -5 ; } ---"
+    "url": "/assets/#4-loading-external-3d-models-glb-gltf-fbx",
+    "content": "HOTELZERO supports loading industry-standard 3D formats at runtime. GLTF/GLB models are parsed using Godot's built-in GltfDocument , and FBX models are parsed natively using FbxDocument built on ufbx : csharp // Load GLTF / GLB model string gltfPath = System.IO.Path.Combine context.ModDirectory, \"assets/models/statue.glb\" ; Node3D? gltfInstance = ModAssetLoader.LoadGltfModel gltfPath ; // Load FBX model string fbxPath = System.IO.Path.Combine context.ModDirectory, \"assets/models/prop.fbx\" ; Node3D? fbxInstance = ModAssetLoader.LoadFbxModel fbxPath ; // Or load automatically based on file extension .glb, .gltf, .fbx : Node3D? autoModel = ModAssetLoader.Load3DModel modelPath ; // Through the instance loader via IModContext: Node3D? contextModel = context.Assets.LoadModel \"assets/models/statue.fbx\" ; if autoModel != null { GetParent .AddChild autoModel ; autoModel.GlobalPosition = new Vector3 0, 0, -5 ; } ---"
   },
   {
     "title": "Assets and Resources Modding",
@@ -459,7 +508,7 @@
     "section": "3. Safe Runtime Asset Loading (ModAssetLoader)",
     "category": "C# Modding API",
     "url": "/api/#3-safe-runtime-asset-loading-modassetloader",
-    "content": "The ModAssetLoader provides safe methods to load external files into Godot objects without unpacking protected package resources: csharp // Load external PNG/JPG textures safely Texture2D? tex = ModAssetLoader.LoadTexture absoluteImagePath ; // Load external OGG Vorbis, MP3, or WAV sound files AudioStream? audio = ModAssetLoader.LoadAudio absoluteAudioPath ; // Instantiate external GLTF/GLB 3D models safely Node3D? model = ModAssetLoader.LoadGltfModel absoluteGltfPath ; ---"
+    "content": "The ModAssetLoader provides safe methods to load external files into Godot objects without unpacking protected package resources: csharp // Load external PNG/JPG textures safely Texture2D? tex = ModAssetLoader.LoadTexture absoluteImagePath ; // Load external OGG Vorbis, MP3, or WAV sound files AudioStream? audio = ModAssetLoader.LoadAudio absoluteAudioPath ; // Instantiate external GLTF/GLB or FBX 3D models safely Node3D? gltfModel = ModAssetLoader.LoadGltfModel absoluteGltfPath ; Node3D? fbxModel = ModAssetLoader.LoadFbxModel absoluteFbxPath ; Node3D? anyModel = ModAssetLoader.Load3DModel absoluteModelPath ; ---"
   },
   {
     "title": "HOTELZERO Modding API Reference",
@@ -823,14 +872,7 @@
     "section": "Text Filtering (ModTextSetting)",
     "category": "Systems & Configuration",
     "url": "/settings/#text-filtering-modtextsetting",
-    "content": "- AllowedCharactersRegex : If specified, the text box filters invalid keystrokes in real time. - MaxLength : Input longer than MaxLength is automatically truncated. ---"
-  },
-  {
-    "title": "HOTELZERO Extensible Mod Settings System",
-    "section": "6. Persistence & File Storage",
-    "category": "Systems & Configuration",
-    "url": "/settings/#6-persistence-file-storage",
-    "content": "Settings are saved in the game's user data directory upon modification: - Windows : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\metadata\\mod settings.json - Linux : ~/.local/share/godot/app userdata/HOTELZERO/Mods/metadata/mod settings.json - macOS : ~/Library/Application Support/Godot/app userdata/HOTELZERO/Mods/metadata/mod settings.json"
+    "content": "- AllowedCharactersRegex : If specified, the text box filters invalid keystrokes in real time. - MaxLength : Input longer than MaxLength is automatically truncated. --- Settings are saved upon modification in the mod metadata directory: - Development / Editor Testing : - Windows : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\metadata\\mod settings.json - Linux : ~/.local/share/godot/app userdata/HOTELZERO/Mods/metadata/mod settings.json - Release Game Steam : - <SteamLibrary>/steamapps/common/HOTELZERO/Mods/metadata/mod settings.json"
   },
   {
     "title": "HOTELZERO Extensible Mod Settings System",
@@ -907,7 +949,7 @@
     "section": "Steam Workshop UGC Integration Guide",
     "category": "Systems & Configuration",
     "url": "/workshop/",
-    "content": "HOTELZERO features built-in Steam Workshop integration powered by GodotSteam UGC APIs. Players can subscribe to mods directly through Steam or the in-game Mod Manager, while creators can publish and update their creations using the HOTELZERO Modding Toolkit CLI hzmod . ---"
+    "content": "HOTELZERO features built-in Steam Workshop integration Steam Community https://steamcommunity.com/id/dollengo/ powered by GodotSteam UGC APIs. Players can subscribe to mods directly through Steam or the in-game Mod Manager, while creators can publish and update their creations using the HOTELZERO Modding Toolkit CLI hzmod . ---"
   },
   {
     "title": "Steam Workshop UGC Integration Guide",
@@ -991,7 +1033,7 @@
     "section": "5. Storage & Download Paths",
     "category": "Systems & Configuration",
     "url": "/workshop/#5-storage-download-paths",
-    "content": "Steam automatically stages and manages UGC files in the default Steam workshop folder: - Steam UGC Cache : <SteamLibrary>\\steamapps\\workshop\\content\\<AppId>\\<PublishedFileId>\\ - Game User Data : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\ for local mods and metadata The game creates symbolic mounts or direct read streams to the Steam UGC cache, eliminating the need to duplicate large assets on the player's hard drive."
+    "content": "Steam automatically stages and manages UGC files in the default Steam workshop folder: - Steam UGC Cache : <SteamLibrary>\\steamapps\\workshop\\content\\<AppId>\\<PublishedFileId>\\ - Release Game Mods : <SteamLibrary>\\steamapps\\common\\HOTELZERO\\Mods\\ - Development / Editor Testing : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\ for local dev testing and debugging The game creates symbolic mounts or direct read streams to the Steam UGC cache, eliminating the need to duplicate large assets on the player's hard drive."
   },
   {
     "title": "Achievements & Mod Eligibility Specification",
@@ -1005,7 +1047,7 @@
     "section": "1. Classification Algorithm & Hierarchy",
     "category": "Integrity, Saves & Legal",
     "url": "/achievements/#1-classification-algorithm-hierarchy",
-    "content": "Every mod is categorized into one of five tiers based on deep inspection of its manifest, permissions, extension points, and registered C hooks: | Category | Icon Visible | Disables Achievements | Description | |---|---|---|---| | Cosmetic | No | No | Purely visual, audio, localization, or UI tweaks with zero gameplay advantage. | | CompatibleContent | No | No | Story notes, lore items, or props that do not modify difficulty, stats, or survival balance. | | GameplayImpact | Yes | Yes | Adds new jumps, changes enemy speed, modifies inventory capacity or weapon damage. | | CheatOrTamper | Yes | Yes | Grants infinite stamina, invulnerability, air sprint, instant loot, or chat cheat commands. | | Unverifiable | Yes | Yes | Unidentified binary assemblies or ambiguous permissions. Conservatively disqualified. | ---"
+    "content": "Every mod is categorized into one of five tiers based on deep inspection of its manifest, permissions, extension points, and registered C hooks: | Category | Disables Achievements | Description | |---|---|---| | Cosmetic | No | Purely visual, audio, localization, or UI tweaks with zero gameplay advantage. | | CompatibleContent | No | Story notes, lore items, or props that do not modify difficulty, stats, or survival balance. | | GameplayImpact | Yes | Adds new jumps, changes enemy speed, modifies inventory capacity or weapon damage. | | CheatOrTamper | Yes | Grants infinite stamina, invulnerability, air sprint, instant loot, or chat cheat commands. | | Unverifiable | Yes | Unidentified binary assemblies or ambiguous permissions. Conservatively disqualified. | ---"
   },
   {
     "title": "Achievements & Mod Eligibility Specification",
@@ -1075,7 +1117,35 @@
     "section": "Examples Walkthrough",
     "category": "Examples & Maintenance",
     "url": "/examples/",
-    "content": "<p>HOTELZERO includes three complete, officially maintained example mods in the <code>examples/</code> directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications.</p> <h2>1. HOTELZERO Modding Showcase <code>modding showcase</code> </h2> <p>A full-featured C gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests.</p> <ul> <li><strong>Directory:</strong> <code>examples/ModdingShowcase/</code></li> <li><strong>Achievement Classification:</strong> <code>GameplayImpact</code> Disables achievements due to double-jump kinetic mobility .</li> <li><strong>Key Features:</strong> <ul> <li><code>KineticJumpHook</code> implementing <code>IJumpHook</code> for mid-air double jump thrust.</li> <li><code>KineticCombatHook</code> implementing <code>ICombatHook</code> for shield deflection.</li> <li>Custom usable item: <strong>Reusable Kinetic Battery</strong>.</li> <li>Custom procedural 3D room decoration in <code>GuestRoom</code>.</li> <li>Custom narrative quest: <em>Operation Kinetic Overdrive</em>.</li> <li>Configurable mod settings: Boolean, Text callsign , and Numeric shield capacity .</li> </ul> </li> </ul> <h2>2. Developer Tools Demo <code>modding devtools demo</code> </h2> <p>Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements.</p> <ul> <li><strong>Directory:</strong> <code>examples/ModdingDeveloperToolsDemo/</code></li> <li><strong>Achievement Classification:</strong> <code>CompatibleContent</code> Achievements stay <strong>100% enabled</strong> .</li> <li><strong>Key Features:</strong> <ul> <li>Chat command <code>/devtools &lt;action&gt; target format </code> with parameter choices and contextual autocomplete.</li> <li>Custom input action <code>dev inspect trigger</code> default: <kbd>F8</kbd> or <kbd>Joypad Back</kbd> with save persistence.</li> <li>Diagnostic benchmarks and metrics overlay.</li> <li>Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval.</li> </ul> </li> </ul> <h2>3. Retro Hotel Visuals <code>retro hotel cosmetic</code> </h2> <p>A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles.</p> <ul> <li><strong>Directory:</strong> <code>examples/RetroHotel Cosmetic/</code></li> <li><strong>Achievement Classification:</strong> <code>Cosmetic</code> Achievements stay <strong>100% enabled</strong> .</li> <li><strong>Key Features:</strong> <ul> <li>CCTV 90s film grain overlay.</li> <li>Vignette edge darkening shader with adjustable intensity.</li> <li>Multiple color grading palettes Classic Hotel, Sepia 1984, Cold Corridor .</li> <li>Strict <code>cosmetic only</code> permission certification.</li> </ul> </li> </ul> <h2>Testing Example Mods In-Game</h2> <p>When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory <code>user://Mods/</code> . Open the Main Menu or Pause Menu, click <strong>MODS</strong>, and use the arrow button to inspect and tweak real-time settings for each mod!</p>"
+    "content": "HOTELZERO includes three complete, officially maintained example mods in the examples/ directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications."
+  },
+  {
+    "title": "Examples Walkthrough",
+    "section": "1. HOTELZERO Modding Showcase (moddingshowcase)",
+    "category": "Examples & Maintenance",
+    "url": "/examples/#1-hotelzero-modding-showcase-moddingshowcase",
+    "content": "A full-featured C gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests. - Directory: examples/ModdingShowcase/ - Achievement Classification: GameplayImpact Disables achievements due to double-jump kinetic mobility . - Key Features: - KineticJumpHook implementing IJumpHook for mid-air double jump thrust. - KineticCombatHook implementing ICombatHook for shield deflection. - Custom usable item: Reusable Kinetic Battery . - Custom procedural 3D room decoration in GuestRoom . - Custom narrative quest: Operation Kinetic Overdrive . - Configurable mod settings: Boolean, Text callsign , and Numeric shield capacity ."
+  },
+  {
+    "title": "Examples Walkthrough",
+    "section": "2. Developer Tools Demo (moddingdevtoolsdemo)",
+    "category": "Examples & Maintenance",
+    "url": "/examples/#2-developer-tools-demo-moddingdevtoolsdemo",
+    "content": "Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements. - Directory: examples/ModdingDeveloperToolsDemo/ - Achievement Classification: CompatibleContent Achievements stay 100% enabled . - Key Features: - Chat command /devtools <action> target format with parameter choices and contextual autocomplete. - Custom input action dev inspect trigger default: F8 or Joypad Back with save persistence. - Diagnostic benchmarks and metrics overlay. - Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval."
+  },
+  {
+    "title": "Examples Walkthrough",
+    "section": "3. Retro Hotel Visuals (retrohotelcosmetic)",
+    "category": "Examples & Maintenance",
+    "url": "/examples/#3-retro-hotel-visuals-retrohotelcosmetic",
+    "content": "A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles. - Directory: examples/RetroHotel Cosmetic/ - Achievement Classification: Cosmetic Achievements stay 100% enabled . - Key Features: - CCTV 90s film grain overlay. - Vignette edge darkening shader with adjustable intensity. - Multiple color grading palettes Classic Hotel, Sepia 1984, Cold Corridor . - Strict cosmetic only permission certification."
+  },
+  {
+    "title": "Examples Walkthrough",
+    "section": "Testing Example Mods In-Game",
+    "category": "Examples & Maintenance",
+    "url": "/examples/#testing-example-mods-in-game",
+    "content": "When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory user://Mods/ . Open the Main Menu or Pause Menu, click MODS , and use the arrow button to inspect and tweak real-time settings for each mod!"
   },
   {
     "title": "API Compatibility and Migration Guidelines",
