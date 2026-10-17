@@ -352,7 +352,7 @@ View GitHub Releases
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Archive Size</span>
-<span class="download-meta-val">~4.96 MB</span>
+<span class="download-meta-val">~8.1 MB</span>
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Target Engine</span>

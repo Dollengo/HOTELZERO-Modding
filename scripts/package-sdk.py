@@ -120,14 +120,19 @@ def build_package():
             sha256.update(chunk)
     digest = sha256.hexdigest()
 
-    # Determine single output location (workspace root)
+    # Save to HOTELZERO_Modding/downloads/ as requested by user
+    downloads_dir = os.path.join(repo_dir, 'downloads')
+    os.makedirs(downloads_dir, exist_ok=True)
+    downloads_output_path = os.path.join(downloads_dir, versioned_filename)
+    shutil.copy2(temp_zip_path, downloads_output_path)
+
+    # Determine workspace output location
     workspace_root = os.path.abspath(os.path.join(repo_dir, '..'))
     if os.path.isdir(workspace_root) and os.path.exists(os.path.join(workspace_root, 'project.godot')):
         single_output_path = os.path.join(workspace_root, versioned_filename)
+        shutil.copy2(temp_zip_path, single_output_path)
     else:
-        single_output_path = os.path.join(repo_dir, versioned_filename)
-
-    shutil.copy2(temp_zip_path, single_output_path)
+        single_output_path = downloads_output_path
 
     # For CI build verification only, if dist exists
     dist_dir = os.path.join(repo_dir, 'dist', 'downloads')
@@ -143,7 +148,9 @@ def build_package():
     print(f" - Included Files: {included_count}")
     print(f" - Archive Size:   {size_mb:.2f} MB ({size_bytes:,} bytes)")
     print(f" - SHA-256:        {digest}")
-    print(f" - Output Location: {single_output_path}")
+    print(f" - Output Location: {downloads_output_path}")
+    if single_output_path != downloads_output_path:
+        print(f" - Workspace Copy:  {single_output_path}")
 
 if __name__ == '__main__':
     build_package()
