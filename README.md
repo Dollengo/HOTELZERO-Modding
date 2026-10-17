@@ -2,7 +2,7 @@
 
 Welcome to the official **HOTELZERO Modding Guide and API Documentation**.
 
-HOTELZERO features a modular, secure, and extensible modding architecture designed for Godot 4.x (.NET 8 C#). This framework empowers creators to build everything from subtle visual overhauls to deep gameplay mechanics, custom enemies, procedural generation hooks, and unique weapons—all without requiring access to the game's internal source code or proprietary cryptographic assets.
+HOTELZERO features a modular, secure, and extensible modding architecture designed for [Godot Engine 4.7+](https://godotengine.org/download) (.NET 8 C#). This framework empowers creators to build everything from subtle visual overhauls to deep gameplay mechanics, custom enemies, procedural generation hooks, and unique weapons—all without requiring access to the game's internal source code or proprietary cryptographic assets.
 
 ---
 

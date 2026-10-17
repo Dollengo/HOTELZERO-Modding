@@ -6,8 +6,8 @@ HOTELZERO follows strict semantic versioning for its modding framework to ensure
 
 ## 1. Engine & Runtime Requirements
 
-- **Godot Engine**: 4.3+ / 4.4+ (.NET C# build)
-- **Target Framework**: .NET 8.0 (`net8.0`)
+- **Godot Engine**: 4.7+ (.NET / C# Edition) — [Download Godot Engine](https://godotengine.org/download)
+- **Target Framework**: .NET 8.0 (`net8.0`) — [Download .NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - **Language Level**: C# 12+
 
 ---

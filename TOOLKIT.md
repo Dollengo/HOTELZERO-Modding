@@ -1,160 +1,320 @@
 # HOTELZERO Modding Toolkit (`hzmod`) Guide
 
-The **HOTELZERO Modding Toolkit** (`hzmod`) is the official standalone command-line developer suite for authoring, compiling, validating, packaging, diagnosing, and testing C# mods for HOTELZERO without requiring access to the game's private source code.
+The **HOTELZERO Modding Toolkit** (`hzmod`) is the official standalone command-line developer suite for authoring, compiling, validating, packaging, diagnosing, and testing C# mods for HOTELZERO without requiring access to the game's internal source code.
 
 ---
 
-## 1. System Requirements & Installation
+## 1. System Requirements
 
 - **Runtime**: [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or higher.
-- **Operating System**: Windows 10/11 or Linux (x64).
-- **Game Engine**: Godot Engine 4.x with .NET (C#) support.
+- **Operating System**: Windows 10/11 (x64) or Linux (x64).
+- **Game Engine**: [Godot Engine 4.7+](https://godotengine.org/download) (.NET / C# Edition).
 
-### Running `hzmod` Directly (Recommended)
-You can invoke the CLI toolkit directly from anywhere within the repository without building or setting up aliases first:
-```bash
-dotnet run --project HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- <command> [options]
-```
+---
 
-### Or Building a Standalone Executable
-Navigate to `HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/` and run:
-```bash
-dotnet build HotelZero.Modding.Toolkit.csproj -c Release
-```
-This produces `bin/Release/net8.0/hzmod.dll` (or `hzmod.exe` on Windows).
+## 2. Installation & Executable Setup
 
-You can alias `hzmod` in your terminal:
-```bash
-# Windows PowerShell (alias to toolkit binary)
-Set-Alias hzmod "%USERPROFILE%\path\to\HOTELZERO_Modding\tools\HOTELZERO-Modding-Toolkit\bin\Release\net8.0\hzmod.exe"
+The toolkit is distributed pre-compiled in the `tools/` folder with native single-file binaries:
 
-# Linux / Bash
-alias hzmod="dotnet /path/to/HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/bin/Release/net8.0/hzmod.dll"
+```text
+tools/
+├── hzmod.exe       # Standalone native executable for Windows x64
+├── hzmod.cmd       # Windows Command Prompt / PowerShell wrapper
+├── hzmod           # Standalone native binary for Linux x64
+├── hzmod.sh        # Linux / macOS shell script launcher
+└── HOTELZERO-Modding-Toolkit/  # Toolkit C# source code
 ```
 
 ---
 
-## 2. Command Reference
+### Option A: Running from Local Folder
+
+You can invoke `hzmod` directly using its path:
+
+* **Windows**:
+  ```powershell
+  .\tools\hzmod.exe <command> [options]
+  ```
+* **Linux**:
+  ```bash
+  chmod +x tools/hzmod tools/hzmod.sh
+  ./tools/hzmod <command> [options]
+  ```
+
+---
+
+### Option B: Configuring Environment Variables (`PATH`) — Recommended
+
+Adding the `tools` directory to your system `PATH` allows you to run `hzmod` from any terminal or directory.
+
+#### On Windows:
+
+**Method 1: PowerShell Command (Fastest)**
+Open PowerShell as your current user and run:
+```powershell
+# Set $ToolsPath to the absolute path of your tools folder:
+$ToolsPath = "D:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\tools"
+[Environment]::SetEnvironmentVariable(
+    "Path",
+    [Environment]::GetEnvironmentVariable("Path", [EnvironmentVariableTarget]::User) + ";$ToolsPath",
+    [EnvironmentVariableTarget]::User
+)
+```
+*Restart your terminal or IDE for the change to take effect.*
+
+**Method 2: System Properties GUI**
+1. Press `Win + R`, type `sysdm.cpl`, and hit **Enter**.
+2. Select the **Advanced** tab and click **Environment Variables**.
+3. Under **User variables**, select `Path` and click **Edit**.
+4. Click **New** and enter the absolute path to your `tools/` folder (e.g. `D:\HOTELZERO_Modding\tools`).
+5. Click **OK** on all windows and reopen your terminal.
+6. Verify by running `hzmod --help`.
+
+#### On Linux:
+
+1. Ensure the binaries have execute permissions:
+   ```bash
+   chmod +x /path/to/HOTELZERO_Modding/tools/hzmod
+   chmod +x /path/to/HOTELZERO_Modding/tools/hzmod.sh
+   ```
+2. Open your shell configuration (`~/.bashrc` or `~/.zshrc`):
+   ```bash
+   nano ~/.bashrc
+   ```
+3. Add the following line at the end (adjusting the path to your actual directory):
+   ```bash
+   export PATH="$PATH:/path/to/HOTELZERO_Modding/tools"
+   ```
+4. Apply the updated configuration:
+   ```bash
+   source ~/.bashrc
+   ```
+5. Verify by running `hzmod --help`.
+
+---
+
+### Option C: Running from Source (`dotnet run`)
+
+If you want to run the toolkit directly from source or compile it for non-x64 architectures (such as ARM64):
+```bash
+dotnet run --project tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- <command> [options]
+```
+
+---
+
+## 3. Command Reference
 
 | Command | Syntax | Description |
 |---|---|---|
-| `detect` | `hzmod detect [--game-path <path>]` | Locates and validates the local HOTELZERO installation, game version, and mod directory. |
-| `new` | `hzmod new <Name> [--id <id>] [--author <name>] [--template <gameplay\|tools>]` | Generates a compilable, ready-to-build mod project from official templates. |
+| `detect` | `hzmod detect [--game-path <path>]` | Discovers the game installation, game version, and active mod directory. |
+| `new` | `hzmod new <Name> [--id <id>] [--author <name>] [--template <gameplay\|tools>]` | Scaffolds a complete, compilable mod project from official templates. |
 | `validate` | `hzmod validate [path]` | Validates `mod.json`, checks required files, SemVer syntax, and anti-tamper classification. |
 | `build` | `hzmod build [path] [--release\|--debug]` | Compiles the mod's C# project using `dotnet build` with compiler error line reporting. |
 | `pack` | `hzmod pack [path] [--output <archive.zip>]` | Compiles and packages the mod into an official `.zip` ready for distribution. |
 | `install` | `hzmod install [path] [--game-path <path>]` | Compiles, packages, and deploys the mod directly into `user://Mods/`, invalidating cache. |
+| `check-achievements` | `hzmod check-achievements [path]` | Evaluates manifest permissions and capabilities to predict achievement classification. |
 | `diag` | `hzmod diag [--game-path <path>]` | Prints real-time diagnostics: installed mods, session persistence snapshot, input bindings. |
 | `logs` | `hzmod logs [--level <INFO\|WARN\|ERROR>] [--mod <id>]` | Tails and filters the official `modding.log` file with severity and mod ID filters. |
-| `check-achievements` | `hzmod check-achievements [path]` | Evaluates manifest permissions and capabilities to predict achievement classification. |
 | `test` | `hzmod test` | Runs the automated test suite verifying all toolkit subsystems and sample mods. |
 
 ---
 
-## 3. Detecting HOTELZERO Installation
+## 4. In-Depth Command Usage with Examples
 
-The toolkit automatically discovers the game by probing well-known directories:
+### 4.1. Detecting Installation (`detect`)
+
+Probes well-known paths (Steam library, Godot user data) or an explicit folder:
 ```bash
 hzmod detect
 ```
+
 Output:
 ```text
-HOTELZERO installation detected at: 'D:\Games\HOTELZERO'
-  Game Version: 0.2.5.0
+HOTELZERO installation detected at: 'D:\Projetos\Godot\HOTELZERO'
   API Version: 1.0.0
+  Engine Target: Godot 4.7+ (.NET 8)
   Mods Folder: %APPDATA%\Godot\app_userdata\HOTELZERO\Mods
 ```
 
-If your installation is in a custom folder:
+To specify a custom path:
 ```bash
 hzmod detect --game-path "D:\Games\HOTELZERO"
 ```
 
 ---
 
-## 4. Creating a New Mod Project
+### 4.2. Scaffolding a New Mod (`new`)
 
-To scaffold a complete, compilable mod:
+Creates a complete project configured with the official **HZML v1.0** license:
+
 ```bash
 hzmod new SuperLantern --id super_lantern --author "Alice" --template gameplay
 ```
-This generates:
+
+Available templates:
+- `gameplay`: Includes `IJumpHook`, `ICombatHook`, custom items, and narrative events.
+- `tools`: Includes chat commands with autocomplete, custom input actions (`InputMap`), and settings.
+
+Generated folder structure:
 ```text
 super_lantern/
-├── mod.json
-├── super_lantern.csproj
-├── README.md
-├── icon.png
-├── src/
-│   └── ModEntry.cs
-└── assemblies/
+├── mod.json               # Manifest metadata pre-configured with HZML v1.0
+├── LICENSE.txt            # Official HOTELZERO Modding License
+├── super_lantern.csproj   # C# project referencing HotelZero.ModAPI.dll
+├── README.md              # Project documentation
+├── icon.png               # Default mod icon
+└── src/
+    └── ModEntry.cs        # Main C# lifecycle logic (IMod)
 ```
-
-The generated project is immediately compilable out of the box against `HotelZero.ModAPI.dll`.
 
 ---
 
-## 5. Development Workflow: Build, Pack, & Install
+### 4.3. Validating Project Integrity (`validate`)
 
-### Step 1: Validate Project
+Performs security, schema, and SemVer checks on your mod:
+
 ```bash
 hzmod validate ./super_lantern
 ```
-Verifies required fields, SemVer format, entry DLL configuration, and anti-tamper permissions.
 
-### Step 2: Compile C# Assembly
-```bash
-hzmod build ./super_lantern
-```
-Compiles `src/*.cs` and outputs `assemblies/super_lantern.dll`.
-
-### Step 3: Fast Install for Testing
-```bash
-hzmod install ./super_lantern
-```
-This single command:
-1. Validates the project.
-2. Compiles `super_lantern.csproj`.
-3. Packages `super_lantern.zip`.
-4. Copies the archive to `user://Mods/SuperLantern.zip`.
-5. Removes any cached extraction in `user://Mods/Installed/super_lantern/` so the game unpacks the fresh build.
+Validation checks include:
+1. Manifest syntax and schema compliance (`mod.json`).
+2. Inclusion of required `LICENSE.txt` (HZML v1.0).
+3. Semantic Versioning format (e.g., `1.0.0` or `v1.0.0`).
+4. Verification that `entry_dll` and `entry_class` match project output.
+5. Permitted API capabilities and permissions check.
 
 ---
 
-## 6. In-Game Developer Console (`/dev`)
+### 4.4. Compiling the Assembly (`build`)
 
-HOTELZERO features a privileged in-game diagnostic console activated when launching with `--dev-console` or running in a debug development build:
+Compiles the C# source code against the bundled `HotelZero.ModAPI.dll`:
 
-In chat (press `T` or Enter):
-- `/dev mods`: Lists all loaded mods, versions, states, and entrypoint types.
-- `/dev commands`: Lists registered mod commands and parameter syntax hints.
-- `/dev inputs`: Inspects registered custom input actions, current keybindings, and gamepad buttons.
-- `/dev achievements`: Displays current session achievement eligibility and exact disqualification reasons.
+```bash
+# Debug build (default)
+hzmod build ./super_lantern
+
+# Release build with optimizations
+hzmod build ./super_lantern --release
+```
+
+Output is generated into `super_lantern/assemblies/super_lantern.dll`.
+
+---
+
+### 4.5. Packaging for Distribution (`pack`)
+
+Builds the mod and packages it into a release-ready `.zip`:
+
+```bash
+hzmod pack ./super_lantern
+```
+
+To specify a custom output filename or path:
+```bash
+hzmod pack ./super_lantern --output ./dist/SuperLantern_v1.0.0.zip
+```
+
+---
+
+### 4.6. Fast Installation for Testing (`install`)
+
+Combines validation, compilation, packaging, and deployment into a single command:
+
+```bash
+hzmod install ./super_lantern
+```
+
+What `install` performs:
+1. Validates the project structure.
+2. Compiles `super_lantern.csproj`.
+3. Packages `super_lantern.zip`.
+4. Copies the archive to `user://Mods/SuperLantern.zip`:
+   - **Windows**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\SuperLantern.zip`
+   - **Linux**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/SuperLantern.zip`
+5. Removes stale cache in `user://Mods/Installed/super_lantern/` ensuring immediate reload upon launching the game.
+
+---
+
+### 4.7. Checking Achievement Compatibility (`check-achievements`)
+
+Predicts how the engine's anti-tamper system will classify your mod:
+
+```bash
+hzmod check-achievements ./super_lantern
+```
+
+Example output:
+```text
+Achievement Eligibility Evaluation for: 'Super Lantern'
+  - Observed Category: CompatibleContent
+  - Achievement Status: ELIGIBLE (No DangerIcon)
+  - Details: Mod registers diagnostic commands and input actions without altering core survival physics.
+```
+
+If the mod alters player damage or jump heights:
+```text
+Achievement Eligibility Evaluation for: 'Kinetic Double Jump'
+  - Observed Category: GameplayImpact
+  - Achievement Status: DISQUALIFIED (DangerIcon visible)
+  - Justification: Mod modifies player jump mechanics or survival balance.
+```
+
+---
+
+### 4.8. Inspecting Engine Diagnostics (`diag`)
+
+Displays the current state of installed mods, session snapshots, and metadata:
+
+```bash
+hzmod diag
+```
+
+Output shows:
+- Installed mod archives and unpack status.
+- Enabled/disabled mod states.
+- Active mod settings file.
+- Custom input action bindings.
+- Active world persistence snapshots.
+
+---
+
+### 4.9. Real-Time Log Streaming (`logs`)
+
+Streams the official engine modding log (`user://Mods/logs/modding.log`):
+
+```bash
+# Stream all log entries
+hzmod logs
+
+# Filter by error level
+hzmod logs --level ERROR
+
+# Filter by specific mod ID
+hzmod logs --mod super_lantern
+```
+
+---
+
+## 5. In-Game Developer Console (`/dev`)
+
+When launching the game with `--dev-console` or running in a Godot debug build, use the in-game chat (`T` or `Enter`) to run developer commands:
+
+- `/dev mods`: Lists all loaded mods, versions, and assembly types.
+- `/dev commands`: Inspects all registered chat commands and autocomplete providers.
+- `/dev inputs`: Displays active custom InputMap actions and keybindings.
+- `/dev achievements`: Shows current session achievement eligibility and exact disqualification reasons.
 - `/dev snapshot`: Inspects active world snapshot metadata and world-altering mod flags.
 - `/dev autocomplete <query>`: Tests autocomplete suggestion providers for the given query.
 
 ---
 
-## 7. Verifying Achievement Eligibility
+## 6. IDE Debugging Workflow (Godot 4.7+ & C#)
 
-Before releasing a mod, evaluate how the engine's integrity system will classify it:
-```bash
-hzmod check-achievements ./super_lantern
-```
-Output for a gameplay mod:
-```text
-Achievement Eligibility Evaluation for: 'Super Lantern'
-  - Observed Category: GameplayImpact
-  - Achievement Status: DISQUALIFIED (DangerIcon visible)
-  - Official Justification: Mod modifies player survival mechanics or balance.
-```
+To attach a debugger to your mod while running inside Godot:
 
----
-
-## 8. Automated Testing
-
-Run the toolkit's test suite at any time to verify system integrity:
-```bash
-hzmod test
-```
-Verifies game detection, project templating, compilation, ZIP packaging, official sample validation, and anti-tamper detection.
+1. Open your mod folder in **Visual Studio**, **VS Code** (with C# Dev Kit extension), or **JetBrains Rider**.
+2. Build your mod using `hzmod build ./my_mod --debug` and install it with `hzmod install ./my_mod`.
+3. Launch the game from **Godot Engine 4.7+ (.NET Edition)** (press `F5`).
+4. In your IDE, select **Attach to Process** and choose `HOTELZERO` (or `Godot_v4.7...`).
+5. Set breakpoints inside your `ModEntry.cs` or hook methods. When triggered in-game, execution will pause at your breakpoint.

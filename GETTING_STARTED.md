@@ -1,160 +1,270 @@
 # Getting Started: Creating Your First HOTELZERO Mod
 
-Welcome to the beginner's guide for creating, building, and installing mods for **HOTELZERO**.
+Welcome to the official beginner's guide for creating, building, installing, and testing mods for **HOTELZERO**.
 
-This tutorial walks you through everything you need to know to scaffold a simple, working mod template, customize its behavior, and test it immediately by running the game directly from the **Godot Engine Editor**.
+This tutorial walks you through everything you need to know to scaffold a simple, working mod template, customize its behavior, and test it immediately by running the game directly with **Godot Engine 4.7+**.
 
 ---
 
 ## 1. Prerequisites
 
-Before you start, make sure you have:
-1. **.NET 8.0 SDK** installed ([Download .NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)).
-2. **Godot Engine 4.x** with .NET (C#) support.
-3. The **HOTELZERO** project repository open on your computer.
+Before you start, make sure you have the following installed on your system:
+
+1. **.NET 8.0 SDK** or higher:
+   - [Download .NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+   - Verify installation in your terminal: `dotnet --version` (should be `8.0.xxx` or newer).
+2. **Godot Engine 4.7+** (.NET / C# Edition):
+   - [Download Godot Engine](https://godotengine.org/download)
+   - *Important*: Be sure to download the **.NET (C#) build** of Godot Engine (not the standard GDScript-only build).
+3. The **HOTELZERO Modding SDK** or project repository extracted on your computer.
 
 ---
 
-## 2. Recommended Method: Using the HOTELZERO Modding Toolkit (`hzmod`)
+## 2. Setting Up the Modding Toolkit CLI (`hzmod`)
 
-The fastest and most reliable way to start modding is with the official **HOTELZERO Modding Toolkit CLI**. It automatically configures dependencies, generates compliant manifests with the official **HZML** license, and compiles and deploys your mod directly to Godot's mod directory in a single command.
+The **HOTELZERO Modding Toolkit** (`hzmod`) comes pre-compiled with standalone native executables for both **Windows** and **Linux** in the `tools/` folder.
 
-### How to Run the Toolkit CLI
-
-From a terminal in the root directory of the HOTELZERO repository, you can invoke the toolkit directly with:
-
-```powershell
-# Windows PowerShell
-dotnet run --project HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- <command> [options]
+```text
+tools/
+├── hzmod.exe       # Native standalone Windows x64 executable
+├── hzmod.cmd       # Windows Command / PowerShell wrapper
+├── hzmod           # Native standalone Linux x64 binary
+├── hzmod.sh        # Linux / macOS shell launcher script
+└── HOTELZERO-Modding-Toolkit/  # C# source code (optional / extensible)
 ```
 
-*(Optional Tip: You can alias this command to `hzmod` in your terminal for faster typing)*:
+### Option A: Run Directly from the Tools Folder
+
+You can run the executable directly using its relative path:
+
+* **Windows (Command Prompt / PowerShell)**:
+  ```powershell
+  .\tools\hzmod.exe --help
+  ```
+* **Linux / macOS**:
+  ```bash
+  # Ensure execution permission is granted
+  chmod +x tools/hzmod tools/hzmod.sh
+  ./tools/hzmod --help
+  ```
+
+---
+
+### Option B: Add to Environment Variables (`PATH`) — Recommended
+
+Adding the `tools` directory to your system's `PATH` environment variable allows you to run `hzmod` from any terminal or folder on your system.
+
+#### On Windows:
+
+**Method 1: PowerShell (Fastest)**
+Open PowerShell as your current user and run:
 ```powershell
-Set-Alias hzmod "dotnet run --project D:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\tools\HOTELZERO-Modding-Toolkit\HotelZero.Modding.Toolkit.csproj --"
+# Replace D:\HOTELZERO_Modding\tools with your actual absolute path
+$ToolsPath = "D:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\tools"
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", [EnvironmentVariableTarget]::User) + ";$ToolsPath", [EnvironmentVariableTarget]::User)
+```
+*Note: Restart your terminal or VS Code window for the new PATH to take effect.*
+
+**Method 2: Windows Graphical Interface (GUI)**
+1. Press `Win + R`, type `sysdm.cpl`, and press **Enter** (opens System Properties).
+2. Select the **Advanced** tab and click **Environment Variables...**.
+3. Under **User variables for <YourUsername>**, select `Path` and click **Edit...**.
+4. Click **New** and paste the full directory path to your `tools/` folder (e.g. `D:\HOTELZERO_Modding\tools`).
+5. Click **OK** on all dialogs, then restart your terminal.
+6. Verify by running:
+   ```cmd
+   hzmod --help
+   ```
+
+#### On Linux:
+
+1. Grant execute permissions to the binaries:
+   ```bash
+   chmod +x /path/to/HOTELZERO_Modding/tools/hzmod
+   chmod +x /path/to/HOTELZERO_Modding/tools/hzmod.sh
+   ```
+2. Open your shell configuration file (`~/.bashrc` or `~/.zshrc`):
+   ```bash
+   nano ~/.bashrc
+   ```
+3. Append this line at the bottom (replace with your actual folder path):
+   ```bash
+   export PATH="$PATH:/path/to/HOTELZERO_Modding/tools"
+   ```
+4. Reload your shell configuration:
+   ```bash
+   source ~/.bashrc
+   ```
+5. Verify by running:
+   ```bash
+   hzmod --help
+   ```
+
+---
+
+## 3. Step-by-Step Tutorial: Creating Your First Mod
+
+Follow these steps to create, build, install, and test your first C# gameplay mod.
+
+### Step 1: Detect Your Installation
+
+Run the detect command to verify that the toolkit recognizes your HOTELZERO setup:
+
+```bash
+hzmod detect
+```
+
+Output:
+```text
+HOTELZERO installation detected:
+  API Version: 1.0.0
+  Engine Target: Godot 4.7+ (.NET 8)
+  Mods Folder: %APPDATA%\Godot\app_userdata\HOTELZERO\Mods
 ```
 
 ---
 
-### Step 1: Scaffold a New Mod Template
+### Step 2: Scaffold a New Mod Template
 
-To create a brand-new, ready-to-compile mod project:
+Use the `new` command to create a brand-new, ready-to-compile project:
 
-```powershell
-dotnet run --project HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- new MyFirstMod --id my_first_mod --author "YourName" --template gameplay
+```bash
+hzmod new MyFirstMod --id my_first_mod --author "YourName" --template gameplay
 ```
 
-This immediately creates a `my_first_mod/` directory with the following structure:
+This creates a new folder named `my_first_mod/` with the official layout:
 
 ```text
 my_first_mod/
 ├── mod.json               # Manifest metadata pre-configured with HZML v1.0
-├── LICENSE.txt            # Official HOTELZERO Modding License (required)
-├── my_first_mod.csproj    # C# project referencing HotelZero.ModAPI.dll
+├── LICENSE.txt            # Official HOTELZERO Modding License (HZML)
+├── my_first_mod.csproj    # .NET 8 C# project referencing HotelZero.ModAPI.dll
 ├── README.md              # Project documentation
-├── icon.png               # Default mod icon
+├── icon.png               # Default 256x256 mod icon
 └── src/
     └── ModEntry.cs        # Main C# lifecycle logic (IMod)
 ```
 
 ---
 
-### Step 2: Understanding the Template Files
+### Step 3: Inspect the Mod Code
 
-1. **`mod.json`**:
-   The manifest file identifies your mod to the engine:
-   ```json
-   {
-     "id": "my_first_mod",
-     "name": "MyFirstMod",
-     "version": "1.0.0",
-     "min_api_version": "1.0.0",
-     "game_version": "0.1.*",
-     "description": "Custom mod created with the HOTELZERO Modding Toolkit.",
-     "author": "YourName",
-     "icon": "icon.png",
-     "entry_dll": "assemblies/my_first_mod.dll",
-     "entry_class": "my_first_mod.ModEntry",
-     "license_id": "HZML",
-     "license_version": "1.0",
-     "achievement_category": "GameplayImpact"
-   }
-   ```
-   > **Important**: All HOTELZERO mods must specify `"license_id": "HZML"` and `"license_version": "1.0"`.
+Open `my_first_mod/src/ModEntry.cs`. The generated entrypoint implements `IMod`:
 
-2. **`LICENSE.txt`**:
-   Contains the full terms of the official HOTELZERO Modding License (HZML v1.0). The toolkit automatically copies this file into your mod folder.
+```csharp
+using Godot;
+using HotelZero.Modding;
 
-3. **`src/ModEntry.cs`**:
-   The entry point implementing `IMod`. The generated file looks like this:
-   ```csharp
-   using HotelZero.Modding;
+namespace my_first_mod
+{
+    public class ModEntry : IMod
+    {
+        private IModContext _context;
 
-   namespace my_first_mod
-   {
-       public class ModEntry : IMod
-       {
-           private IModContext _context;
+        public void OnLoad(IModContext context)
+        {
+            _context = context;
+            _context.Logger.Info("MyFirstMod initialized successfully!");
 
-           public void OnLoad(IModContext context)
-           {
-               _context = context;
-               _context.Logger.Info("MyFirstMod initialized successfully!");
+            // Register a custom in-game chat command: /hello <name>
+            var cmd = new ModCommand
+            {
+                Name = "hello",
+                Description = "Greeting command from MyFirstMod.",
+                Category = "General",
+                ModId = context.Manifest.Id,
+                Handler = (ctx) =>
+                {
+                    string caller = ctx.GetArg(0, "Survivor");
+                    ctx.SendReply($"[MyFirstMod] Welcome to HOTELZERO, {caller}!");
+                    return true;
+                }
+            };
+            context.Commands.RegisterCommand(cmd);
+        }
 
-               // Register a chat command: /hello
-               var cmd = new ModCommand
-               {
-                   Name = "hello",
-                   Description = "Greeting command from MyFirstMod.",
-                   Category = "General",
-                   ModId = context.Manifest.Id,
-                   Handler = (ctx) =>
-                   {
-                       string caller = ctx.GetArg(0, "Survivor");
-                       ctx.SendReply($"[MyFirstMod] Welcome to HOTELZERO, {caller}!");
-                       return true;
-                   }
-               };
-               context.Commands.RegisterCommand(cmd);
-           }
-
-           public void OnUnload()
-           {
-               _context?.Commands.UnregisterCommandsForMod(_context.Manifest.Id);
-           }
-       }
-   }
-   ```
-
----
-
-### Step 3: Install the Mod Directly into the Game
-
-The toolkit has a built-in `install` command that performs all compilation, packaging, and staging automatically:
-
-```powershell
-dotnet run --project HOTELZERO_Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- install ./my_first_mod
+        public void OnUnload()
+        {
+            _context?.Logger.Info("MyFirstMod unloaded.");
+            _context?.Commands.UnregisterCommandsForMod(_context.Manifest.Id);
+            _context = null;
+        }
+    }
+}
 ```
 
-This single command:
-1. **Validates** `mod.json` syntax and HZML license presence.
-2. **Compiles** your C# code into `assemblies/my_first_mod.dll`.
-3. **Packages** everything into `my_first_mod.zip`.
-4. **Installs** the `.zip` directly into Godot's user mods directory:
-   - **Windows**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\MyFirstMod.zip`
-   - **Linux**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/MyFirstMod.zip`
-5. Clears any stale cache so the game recognizes your changes immediately.
+---
+
+### Step 4: Validate the Project
+
+Before compiling, validate that your `mod.json` manifest satisfies all security and semantic versioning rules:
+
+```bash
+hzmod validate ./my_first_mod
+```
+
+Output:
+```text
+[OK] mod.json syntax valid.
+[OK] License: HZML v1.0 compliant.
+[OK] Version '1.0.0' conforms to SemVer.
+[OK] Entry assembly configured correctly.
+```
 
 ---
 
-### Step 4: Testing Your Mod Inside Godot
+### Step 5: Build the C# Assembly
 
-1. Open the project in the **Godot Editor**.
+Compile your mod using the toolkit's build engine:
+
+```bash
+hzmod build ./my_first_mod
+```
+
+This invokes `dotnet build` using the bundled references, producing `assemblies/my_first_mod.dll`.
+
+---
+
+### Step 6: Package the Mod Archive
+
+Package your mod into an official `.zip` ready for release or distribution:
+
+```bash
+hzmod pack ./my_first_mod
+```
+
+This produces `my_first_mod.zip` in the project root.
+
+---
+
+### Step 7: Fast Install for Testing
+
+The `install` command automates validation, compilation, packaging, and staging into Godot's mod directory in a single step:
+
+```bash
+hzmod install ./my_first_mod
+```
+
+This automatically:
+1. Validates the manifest and required license files.
+2. Compiles `src/*.cs` into `assemblies/my_first_mod.dll`.
+3. Creates `my_first_mod.zip`.
+4. Copies the `.zip` directly into the engine's mods directory:
+   - **Windows**: `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\MyFirstMod.zip`
+   - **Linux**: `~/.local/share/godot/app_userdata/HOTELZERO/Mods/MyFirstMod.zip`
+5. Clears any cached extraction in `Installed/my_first_mod/` so the game reloads fresh assemblies.
+
+---
+
+### Step 8: Testing and Debugging Inside Godot 4.7+
+
+1. Open your project in the **Godot Engine 4.7+ (.NET build)**.
 2. Press **F5** (or click the **Play** button in the top-right corner) to run the game.
 3. In the Main Menu, click **MODS**:
-   - You will see **MyFirstMod** listed with its checkmark enabled.
-   - Hovering over the item or selecting it reveals the description and author details.
-4. Start a game match.
-5. Press **`T`** or **`Enter`** to open the in-game chat, type:
+   - You will see **MyFirstMod** listed with its checkbox enabled.
+   - Hovering over the item reveals its description, author, and achievement status.
+4. Start or join a game match.
+5. Press **`T`** or **`Enter`** to open the chat window, type:
    ```text
    /hello Explorer
    ```
@@ -163,43 +273,49 @@ This single command:
    [MyFirstMod] Welcome to HOTELZERO, Explorer!
    ```
 
-You have now created, compiled, and verified your first C# gameplay mod!
+---
+
+## 4. Debugging & Log Inspection
+
+If your mod encounters any runtime issue or error:
+
+### Live Log Streaming (`hzmod logs`)
+View real-time engine modding logs directly in your terminal:
+
+```bash
+# View all recent logs
+hzmod logs
+
+# Filter by error level
+hzmod logs --level ERROR
+
+# Filter by specific mod ID
+hzmod logs --mod my_first_mod
+```
+
+### Diagnostic Command (`hzmod diag`)
+Inspect the active mod staging folder, detected metadata, and persistence snapshots:
+
+```bash
+hzmod diag
+```
+
+### In-Game Diagnostic Console (`/dev`)
+While running a debug build of the game, press Enter in chat to use privileged developer commands:
+- `/dev mods`: Lists all loaded assemblies and their current lifecycle status.
+- `/dev commands`: Inspects registered chat commands and autocomplete providers.
+- `/dev inputs`: Displays active custom InputMap actions and keybindings.
+- `/dev achievements`: Displays current achievement eligibility and reason codes.
 
 ---
 
-## 3. Alternative: Manual Creation (Asset / Pure Cosmetic Mods)
+## 5. Next Steps & Advanced Topics
 
-If you are only creating a texture replacement, audio mod, or cosmetic overhaul that doesn't need C# code:
+Now that you have built and verified your first mod, explore the full capabilities of the HOTELZERO API:
 
-1. Create a workspace folder: `MyCosmeticMod/`.
-2. Add your custom textures or audio under an `assets/` subfolder.
-3. Copy `HOTELZERO_Modding/LICENSE_HZML.txt` into your folder and name it `LICENSE.txt`.
-4. Create `mod.json`:
-   ```json
-   {
-     "id": "my_cosmetic_mod",
-     "name": "My Cosmetic Overhaul",
-     "version": "1.0.0",
-     "license_id": "HZML",
-     "license_version": "1.0",
-     "author": "YourName",
-     "description": "Custom visual corridor overhaul.",
-     "achievement_category": "Cosmetic"
-   }
-   ```
-5. Compress the contents of `MyCosmeticMod/` into `MyCosmeticMod.zip`.
-6. Copy `MyCosmeticMod.zip` to:
-   - `%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\`
-7. Launch the game in Godot (F5) to test. Pure cosmetic mods leave Steam achievements **fully enabled**.
-
----
-
-## 4. Next Steps & Advanced Topics
-
-Now that you know how to create and install mods, explore the advanced features of the HOTELZERO Modding API:
-
-- [Custom Mod Settings UI](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_SETTINGS.md): Add interactive checkboxes, sliders (with min/max clamps), and text boxes to the in-game mod menu.
-- [Graphics Modding API](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GRAPHICS_MODDING.md): Customize ACES tone mapping, bloom, exposure, and atmospheric volumetric fog.
-- [Chat Commands & Autocomplete](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHAT_COMMANDS.md): Build multi-parameter contextual chat commands with argument suggestions.
-- [Gameplay Modding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GAMEPLAY_MODDING.md): Hook into player jumping, stamina depletion, locomotion, and enemy AI.
-- [Steam Workshop](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STEAM_WORKSHOP.md): Publish your creation to the Steam Workshop using the toolkit.
+- [Modding Toolkit Guide](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/TOOLKIT.md): In-depth reference for all `hzmod` commands, options, and workflows.
+- [Chat Commands & Autocomplete](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHAT_COMMANDS.md): Build multi-parameter contextual chat commands with real-time argument suggestions.
+- [Input Actions & Rebinding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/INPUT_ACTIONS_AND_REBINDING.md): Register custom keyboard and gamepad actions in Godot's InputMap.
+- [Custom Mod Settings UI](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_SETTINGS.md): Add interactive checkboxes, sliders, and color choices to the in-game mod options menu.
+- [Gameplay Modding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GAMEPLAY_MODDING.md): Hook into double-jump physics, combat damage absorption, stamina depletion, and custom inventory items.
+- [Steam Workshop Guide](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STEAM_WORKSHOP.md): Learn how to upload and maintain your creations on the Steam Workshop.

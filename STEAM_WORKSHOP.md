@@ -111,7 +111,39 @@ hzmod workshop update 3489102831 ./dist/MyMod_v1.1.0.zip \
 
 ---
 
-## 5. Storage & Download Paths
+## 5. Publishing via the Graphical Tool (`SteamWorkshopUploader`)
+
+HOTELZERO also provides the official `SteamWorkshopUploader` standalone desktop utility:
+
+```text
+SteamWorkshopUploader/
+├── SteamWorkshopUploader.exe   # GUI tool for Windows
+├── steam_appid.txt             # Steam App ID configuration
+└── WorkshopContent/            # Folder containing your mod directories and JSON configurations
+```
+
+### Publishing Steps:
+1. Place your mod's content folder (e.g. `ModdingDeveloperToolsDemo`) and preview image inside `WorkshopContent/`.
+2. Configure your `<ModName>.workshop.json` file:
+   ```json
+   {
+     "publishedfileid": "",
+     "contentfolder": "ModdingDeveloperToolsDemo",
+     "previewfile": "ModdingDeveloperToolsDemo.png",
+     "visibility": 0,
+     "title": "Developer Tools Demo (Official Modding Showcase)",
+     "description": "Your detailed mod description...",
+     "tags": ["Tools", "Developer"]
+   }
+   ```
+   > **Crucial Tip for New Items**: Leave `"publishedfileid": ""` empty. When you click **Submit**, the uploader calls Steam's `CreateItem()` to generate a brand new item under your Steam account and assigns your real `publishedfileid` automatically.
+3. Launch `SteamWorkshopUploader.exe`.
+4. Select your modpack from the left sidebar.
+5. Click **Submit**. Steam will register the item and upload your content and thumbnail directly to the Workshop!
+
+---
+
+## 6. Storage & Download Paths
 
 Steam automatically stages and manages UGC files in the default Steam workshop folder:
 
