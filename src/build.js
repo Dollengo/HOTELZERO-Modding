@@ -296,115 +296,104 @@ function generatePaginationHtml(activeId) {
 
 // Custom Content Generators
 function getDownloadPageContent() {
-  return `
-    <p>To start creating mods for HOTELZERO, you only need the official development kit, which includes the C# SDK contracts, the <code>hzmod</code> CLI toolkit, and reference examples. <strong>You do not need to download the documentation website source code or web dependencies.</strong></p>
+  return `To start creating mods for HOTELZERO, you only need the official development kit, which includes the C# SDK contracts, the \`hzmod\` CLI toolkit, and reference examples. **You do not need to download the documentation website source code or web dependencies.**
 
-    <h2>Option 1: Quick Download Bundle (Standalone ZIP)</h2>
-    <p>Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides:</p>
-    
-    <div class="callout tip">
-      <div class="callout-title">Official Developer Bundle</div>
-      <p>Download <strong>HOTELZERO_Modding_SDK.zip</strong> containing:</p>
-      <ul>
-        <li><code>lib/HotelZero.ModAPI.dll</code> & <code>lib/GodotSharp.dll</code></li>
-        <li><code>tools/HOTELZERO-Modding-Toolkit/</code> (hzmod CLI)</li>
-        <li><code>examples/</code> (ModdingShowcase, DevToolsDemo, RetroHotel)</li>
-        <li>Offline Markdown Documentation Guides</li>
-      </ul>
-      <p style="margin-top: 1rem;">
-        <a href="https://github.com/Dollengo/HOTELZERO_Modding/archive/refs/heads/main.zip" class="nav-action-btn primary" target="_blank" rel="noopener">Download Official Repository ZIP (main)</a>
-      </p>
-    </div>
+## Option 1: Quick Download Bundle (Standalone ZIP)
 
-    <h2>Option 2: Clone via Git (Recommended for Modders)</h2>
-    <p>If you have Git installed, clone the official repository directly:</p>
+Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides:
 
-    <div class="code-block-wrapper">
-      <div class="code-header"><span class="code-lang">bash</span><button class="copy-btn">Copy</button></div>
-      <pre><code class="hljs language-bash">git clone https://github.com/Dollengo/HOTELZERO_Modding.git</code></pre>
-    </div>
+> [!TIP]
+> **Official Developer Bundle**
+> 
+> Download **HOTELZERO_Modding_SDK.zip** containing:
+> - \`lib/HotelZero.ModAPI.dll\` & \`lib/GodotSharp.dll\`
+> - \`tools/HOTELZERO-Modding-Toolkit/\` (hzmod CLI)
+> - \`examples/\` (ModdingShowcase, DevToolsDemo, RetroHotel)
+> - Offline Markdown Documentation Guides
+> 
+> [Download Official Repository ZIP (main)](https://github.com/Dollengo/HOTELZERO_Modding/archive/refs/heads/main.zip)
 
-    <h2>Directory Layout for Modders</h2>
-    <p>Once cloned or unzipped, your development folder is organized as follows:</p>
+## Option 2: Clone via Git (Recommended for Modders)
 
-    <div class="code-block-wrapper">
-      <div class="code-header"><span class="code-lang">text</span><button class="copy-btn">Copy</button></div>
-      <pre><code class="hljs language-text">HOTELZERO_Modding/
+If you have Git installed, clone the official repository directly:
+
+\`\`\`bash
+git clone https://github.com/Dollengo/HOTELZERO_Modding.git
+\`\`\`
+
+## Directory Layout for Modders
+
+Once cloned or unzipped, your development folder is organized as follows:
+
+\`\`\`text
+HOTELZERO_Modding/
 ├── lib/                     # Reference DLLs (HotelZero.ModAPI.dll, GodotSharp.dll)
 ├── sdk/                     # HotelZero.ModAPI C# project source
 ├── tools/                   # HOTELZERO-Modding-Toolkit (hzmod command-line tool)
 ├── examples/                # Fully functional sample mods (Showcase, DevTools, RetroHotel)
 ├── LICENSE_HZML.txt         # Official HOTELZERO Modding License v1.0
-└── *.md                     # Complete offline technical documentation</code></pre>
-    </div>
+└── *.md                     # Complete offline technical documentation
+\`\`\`
 
-    <h2>Setting the Environment Variable</h2>
-    <p>To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the <code>HOTELZERO_MOD_SDK</code> environment variable to your cloned folder:</p>
+## Setting the Environment Variable
 
-    <div class="code-block-wrapper">
-      <div class="code-header"><span class="code-lang">powershell</span><button class="copy-btn">Copy</button></div>
-      <pre><code class="hljs language-powershell">[Environment]::SetEnvironmentVariable("HOTELZERO_MOD_SDK", "C:\\Projetos\\HOTELZERO_Modding", "User")</code></pre>
-    </div>
+To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the \`HOTELZERO_MOD_SDK\` environment variable to your cloned folder:
 
-    <h2>Next Steps</h2>
-    <p>Follow the <a href="${BASE_PATH}/getting-started/">Getting Started Guide</a> to create and test your very first mod in less than 5 minutes!</p>
-  `;
+\`\`\`powershell
+[Environment]::SetEnvironmentVariable("HOTELZERO_MOD_SDK", "C:\\\\Projetos\\\\HOTELZERO_Modding", "User")
+\`\`\`
+
+## Next Steps
+
+Follow the [Getting Started Guide](${BASE_PATH}/getting-started/) to create and test your very first mod in less than 5 minutes!
+`;
 }
 
 function getExamplesPageContent() {
-  return `
-    <p>HOTELZERO includes three complete, officially maintained example mods in the <code>examples/</code> directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications.</p>
+  return `HOTELZERO includes three complete, officially maintained example mods in the \`examples/\` directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications.
 
-    <h2>1. HOTELZERO Modding Showcase (<code>modding_showcase</code>)</h2>
-    <p>A full-featured C# gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests.</p>
-    <ul>
-      <li><strong>Directory:</strong> <code>examples/ModdingShowcase/</code></li>
-      <li><strong>Achievement Classification:</strong> <code>GameplayImpact</code> (Disables achievements due to double-jump kinetic mobility).</li>
-      <li><strong>Key Features:</strong>
-        <ul>
-          <li><code>KineticJumpHook</code> implementing <code>IJumpHook</code> for mid-air double jump thrust.</li>
-          <li><code>KineticCombatHook</code> implementing <code>ICombatHook</code> for shield deflection.</li>
-          <li>Custom usable item: <strong>Reusable Kinetic Battery</strong>.</li>
-          <li>Custom procedural 3D room decoration in <code>GuestRoom</code>.</li>
-          <li>Custom narrative quest: <em>Operation Kinetic Overdrive</em>.</li>
-          <li>Configurable mod settings: Boolean, Text (callsign), and Numeric (shield capacity).</li>
-        </ul>
-      </li>
-    </ul>
+## 1. HOTELZERO Modding Showcase (\`modding_showcase\`)
 
-    <h2>2. Developer Tools Demo (<code>modding_devtools_demo</code>)</h2>
-    <p>Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements.</p>
-    <ul>
-      <li><strong>Directory:</strong> <code>examples/ModdingDeveloperToolsDemo/</code></li>
-      <li><strong>Achievement Classification:</strong> <code>CompatibleContent</code> (Achievements stay <strong>100% enabled</strong>).</li>
-      <li><strong>Key Features:</strong>
-        <ul>
-          <li>Chat command <code>/devtools &lt;action&gt; [target] [format]</code> with parameter choices and contextual autocomplete.</li>
-          <li>Custom input action <code>dev_inspect_trigger</code> (default: <kbd>F8</kbd> or <kbd>Joypad Back</kbd>) with save persistence.</li>
-          <li>Diagnostic benchmarks and metrics overlay.</li>
-          <li>Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval.</li>
-        </ul>
-      </li>
-    </ul>
+A full-featured C# gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests.
 
-    <h2>3. Retro Hotel Visuals (<code>retro_hotel_cosmetic</code>)</h2>
-    <p>A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles.</p>
-    <ul>
-      <li><strong>Directory:</strong> <code>examples/RetroHotel_Cosmetic/</code></li>
-      <li><strong>Achievement Classification:</strong> <code>Cosmetic</code> (Achievements stay <strong>100% enabled</strong>).</li>
-      <li><strong>Key Features:</strong>
-        <ul>
-          <li>CCTV 90s film grain overlay.</li>
-          <li>Vignette edge darkening shader with adjustable intensity.</li>
-          <li>Multiple color grading palettes (Classic Hotel, Sepia 1984, Cold Corridor).</li>
-          <li>Strict <code>cosmetic_only</code> permission certification.</li>
-        </ul>
-      </li>
-    </ul>
+- **Directory:** \`examples/ModdingShowcase/\`
+- **Achievement Classification:** \`GameplayImpact\` (Disables achievements due to double-jump kinetic mobility).
+- **Key Features:**
+  - \`KineticJumpHook\` implementing \`IJumpHook\` for mid-air double jump thrust.
+  - \`KineticCombatHook\` implementing \`ICombatHook\` for shield deflection.
+  - Custom usable item: **Reusable Kinetic Battery**.
+  - Custom procedural 3D room decoration in \`GuestRoom\`.
+  - Custom narrative quest: *Operation Kinetic Overdrive*.
+  - Configurable mod settings: Boolean, Text (callsign), and Numeric (shield capacity).
 
-    <h2>Testing Example Mods In-Game</h2>
-    <p>When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory (<code>user://Mods/</code>). Open the Main Menu or Pause Menu, click <strong>MODS</strong>, and use the arrow button to inspect and tweak real-time settings for each mod!</p>
-  `;
+## 2. Developer Tools Demo (\`modding_devtools_demo\`)
+
+Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements.
+
+- **Directory:** \`examples/ModdingDeveloperToolsDemo/\`
+- **Achievement Classification:** \`CompatibleContent\` (Achievements stay **100% enabled**).
+- **Key Features:**
+  - Chat command \`/devtools <action> [target] [format]\` with parameter choices and contextual autocomplete.
+  - Custom input action \`dev_inspect_trigger\` (default: \`F8\` or \`Joypad Back\`) with save persistence.
+  - Diagnostic benchmarks and metrics overlay.
+  - Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval.
+
+## 3. Retro Hotel Visuals (\`retro_hotel_cosmetic\`)
+
+A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles.
+
+- **Directory:** \`examples/RetroHotel_Cosmetic/\`
+- **Achievement Classification:** \`Cosmetic\` (Achievements stay **100% enabled**).
+- **Key Features:**
+  - CCTV 90s film grain overlay.
+  - Vignette edge darkening shader with adjustable intensity.
+  - Multiple color grading palettes (Classic Hotel, Sepia 1984, Cold Corridor).
+  - Strict \`cosmetic_only\` permission certification.
+
+## Testing Example Mods In-Game
+
+When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory (\`user://Mods/\`). Open the Main Menu or Pause Menu, click **MODS**, and use the arrow button to inspect and tweak real-time settings for each mod!
+`;
 }
 
 // Main Build Function
