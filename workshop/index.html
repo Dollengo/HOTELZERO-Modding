@@ -267,9 +267,58 @@ hzmod workshop publish ./dist/MyMod.zip \
     </div>
   <hr>
 
-    <h2 id="5-storage-amp-download-paths">
-      5. Storage &amp; Download Paths
-      <a href="#5-storage-amp-download-paths" class="header-anchor" aria-label="Link to 5. Storage &amp; Download Paths">#</a>
+    <h2 id="5-publishing-via-the-graphical-tool-steamworkshopuploader">
+      5. Publishing via the Graphical Tool (<code>SteamWorkshopUploader</code>)
+      <a href="#5-publishing-via-the-graphical-tool-steamworkshopuploader" class="header-anchor" aria-label="Link to 5. Publishing via the Graphical Tool (SteamWorkshopUploader)">#</a>
+    </h2>
+  <p>HOTELZERO also provides the official <code>SteamWorkshopUploader</code> standalone desktop utility:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">SteamWorkshopUploader/
+├── SteamWorkshopUploader.exe   # GUI tool for Windows
+├── steam_appid.txt             # Steam App ID configuration
+└── WorkshopContent/            # Folder containing your mod directories and JSON configurations</code></pre>
+    </div>
+  
+    <h3 id="publishing-steps">
+      Publishing Steps:
+      <a href="#publishing-steps" class="header-anchor" aria-label="Link to Publishing Steps:">#</a>
+    </h3>
+  <ol>
+<li>Place your mod&#39;s content folder (e.g. <code>ModdingDeveloperToolsDemo</code>) and preview image inside <code>WorkshopContent/</code>.</li>
+<li>Configure your <code>&lt;ModName&gt;.workshop.json</code> file:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">json</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;publishedfileid&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;contentfolder&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ModdingDeveloperToolsDemo&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;previewfile&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ModdingDeveloperToolsDemo.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;visibility&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Developer Tools Demo (Official Modding Showcase)&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Your detailed mod description...&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tags&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Tools&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Developer&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div>
+  <blockquote>
+<p><strong>Crucial Tip for New Items</strong>: Leave <code>&quot;publishedfileid&quot;: &quot;&quot;</code> empty. When you click <strong>Submit</strong>, the uploader calls Steam&#39;s <code>CreateItem()</code> to generate a brand new item under your Steam account and assigns your real <code>publishedfileid</code> automatically.</p>
+</blockquote>
+</li>
+<li>Launch <code>SteamWorkshopUploader.exe</code>.</li>
+<li>Select your modpack from the left sidebar.</li>
+<li>Click <strong>Submit</strong>. Steam will register the item and upload your content and thumbnail directly to the Workshop!</li>
+</ol>
+<hr>
+
+    <h2 id="6-storage-amp-download-paths">
+      6. Storage &amp; Download Paths
+      <a href="#6-storage-amp-download-paths" class="header-anchor" aria-label="Link to 6. Storage &amp; Download Paths">#</a>
     </h2>
   <p>Steam automatically stages and manages UGC files in the default Steam workshop folder:</p>
 <ul>
@@ -302,7 +351,7 @@ hzmod workshop publish ./dist/MyMod.zip \
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-overview-architecture" class="toc-link ">1. Overview & Architecture</a></li><li><a href="#core-capabilities" class="toc-link subheading">Core Capabilities</a></li><li><a href="#2-in-game-lifecycle-service-api" class="toc-link ">2. In-Game Lifecycle & Service API</a></li><li><a href="#3-mandatory-license-requirements-hzml-v1-0" class="toc-link ">3. Mandatory License Requirements (HZML v1.0)</a></li><li><a href="#4-publishing-updating-via-the-modding-toolkit-hzmod" class="toc-link ">4. Publishing & Updating via the Modding Toolkit (hzmod)</a></li><li><a href="#prerequisites" class="toc-link subheading">Prerequisites</a></li><li><a href="#publishing-a-new-mod" class="toc-link subheading">Publishing a New Mod</a></li><li><a href="#updating-an-existing-workshop-item" class="toc-link subheading">Updating an Existing Workshop Item</a></li><li><a href="#5-storage-download-paths" class="toc-link ">5. Storage & Download Paths</a></li>
+        <li><a href="#1-overview-architecture" class="toc-link ">1. Overview & Architecture</a></li><li><a href="#core-capabilities" class="toc-link subheading">Core Capabilities</a></li><li><a href="#2-in-game-lifecycle-service-api" class="toc-link ">2. In-Game Lifecycle & Service API</a></li><li><a href="#3-mandatory-license-requirements-hzml-v1-0" class="toc-link ">3. Mandatory License Requirements (HZML v1.0)</a></li><li><a href="#4-publishing-updating-via-the-modding-toolkit-hzmod" class="toc-link ">4. Publishing & Updating via the Modding Toolkit (hzmod)</a></li><li><a href="#prerequisites" class="toc-link subheading">Prerequisites</a></li><li><a href="#publishing-a-new-mod" class="toc-link subheading">Publishing a New Mod</a></li><li><a href="#updating-an-existing-workshop-item" class="toc-link subheading">Updating an Existing Workshop Item</a></li><li><a href="#5-publishing-via-the-graphical-tool-steamworkshopuploader" class="toc-link ">5. Publishing via the Graphical Tool (SteamWorkshopUploader)</a></li><li><a href="#publishing-steps" class="toc-link subheading">Publishing Steps:</a></li><li><a href="#6-storage-download-paths" class="toc-link ">6. Storage & Download Paths</a></li>
       </ul>
     </aside>
   </div>

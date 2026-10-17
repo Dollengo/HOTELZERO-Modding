@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Troubleshooting and FAQ — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="Common issues encountered when installing, running, or creating mods for HOTELZERO, along with diagnostic solutions.">
+  <meta name="description" content="Common issues encountered when developing, building, installing, or publishing mods for HOTELZERO, along with verified diagnostic solutions.">
   <meta name="author" content="Dollengo">
   <meta property="og:title" content="Troubleshooting and FAQ — HOTELZERO Modding">
-  <meta property="og:description" content="Common issues encountered when installing, running, or creating mods for HOTELZERO, along with diagnostic solutions.">
+  <meta property="og:description" content="Common issues encountered when developing, building, installing, or publishing mods for HOTELZERO, along with verified diagnostic solutions.">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -109,12 +109,12 @@
           </nav>
           <h1 class="article-title">Troubleshooting and FAQ</h1>
           
-          <p class="article-lead">Common issues encountered when installing, running, or creating mods for HOTELZERO, along with diagnostic solutions.</p>
+          <p class="article-lead">Common issues encountered when developing, building, installing, or publishing mods for HOTELZERO, along with verified diagnostic solutions.</p>
           
         </header>
 
         <div class="content-body">
-          <p>Common issues encountered when installing, running, or creating mods for HOTELZERO, along with diagnostic solutions.</p>
+          <p>Common issues encountered when developing, building, installing, or publishing mods for HOTELZERO, along with verified diagnostic solutions.</p>
 <hr>
 
     <h2 id="1-inspecting-the-modding-log">
@@ -123,8 +123,21 @@
     </h2>
   <p>When investigating issues, your primary diagnostic source is:
 <code>user://Mods/logs/modding.log</code></p>
-<p>On Windows: <code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\logs\modding.log</code></p>
-<p>This file logs:</p>
+<ul>
+<li><strong>Windows</strong>: <code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\logs\modding.log</code></li>
+<li><strong>Linux</strong>: <code>~/.local/share/godot/app_userdata/HOTELZERO/Mods/logs/modding.log</code></li>
+</ul>
+<p>You can also stream logs live from your terminal using:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-bash">hzmod logs
+hzmod logs --level ERROR</code></pre>
+    </div>
+  <p>This file logs:</p>
 <ul>
 <li>Archive discovery and inspection results</li>
 <li>Manifest JSON syntax errors and missing fields</li>
@@ -134,9 +147,98 @@
 </ul>
 <hr>
 
-    <h2 id="2-common-issues-and-solutions">
-      2. Common Issues and Solutions
-      <a href="#2-common-issues-and-solutions" class="header-anchor" aria-label="Link to 2. Common Issues and Solutions">#</a>
+    <h2 id="2-toolkit-hzmod-amp-environment-issues">
+      2. Toolkit (<code>hzmod</code>) &amp; Environment Issues
+      <a href="#2-toolkit-hzmod-amp-environment-issues" class="header-anchor" aria-label="Link to 2. Toolkit (hzmod) &amp; Environment Issues">#</a>
+    </h2>
+  
+    <h3 id="issue-hzmod-command-not-found-or-not-recognized-as-an-operable-program">
+      Issue: <code>hzmod: command not found</code> (or not recognized as an operable program)
+      <a href="#issue-hzmod-command-not-found-or-not-recognized-as-an-operable-program" class="header-anchor" aria-label="Link to Issue: hzmod: command not found (or not recognized as an operable program)">#</a>
+    </h3>
+  <ul>
+<li><strong>Cause</strong>: The <code>tools/</code> folder has not been added to your system&#39;s <code>PATH</code> environment variable, or you haven&#39;t opened a new terminal after updating <code>PATH</code>.</li>
+<li><strong>Solution</strong>:<ul>
+<li><strong>Windows</strong>: Run <code>.\tools\hzmod.exe</code> directly, or add <code>tools\</code> to your user <code>PATH</code> environment variable via PowerShell:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">powershell</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-powershell">[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">&quot;Path&quot;</span>, [<span class="hljs-type">Environment</span>]::GetEnvironmentVariable(<span class="hljs-string">&quot;Path&quot;</span>, [<span class="hljs-type">EnvironmentVariableTarget</span>]::User) + <span class="hljs-string">&quot;;D:\path\to\HOTELZERO_Modding\tools&quot;</span>, [<span class="hljs-type">EnvironmentVariableTarget</span>]::User)</code></pre>
+    </div>
+  </li>
+<li><strong>Linux</strong>: Run <code>./tools/hzmod</code> directly, or add <code>export PATH=&quot;$PATH:/path/to/tools&quot;</code> to <code>~/.bashrc</code> and run <code>source ~/.bashrc</code>.</li>
+</ul>
+</li>
+</ul>
+
+    <h3 id="issue-bash-tools-hzmod-permission-denied-on-linux">
+      Issue: <code>bash: ./tools/hzmod: Permission denied</code> on Linux
+      <a href="#issue-bash-tools-hzmod-permission-denied-on-linux" class="header-anchor" aria-label="Link to Issue: bash: ./tools/hzmod: Permission denied on Linux">#</a>
+    </h3>
+  <ul>
+<li><strong>Cause</strong>: The downloaded binary does not have the executable bit (<code>+x</code>) set by default.</li>
+<li><strong>Solution</strong>: Run:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-bash"><span class="hljs-built_in">chmod</span> +x tools/hzmod tools/hzmod.sh</code></pre>
+    </div>
+  </li>
+</ul>
+<hr>
+
+    <h2 id="3-engine-amp-godot-4-7-setup-issues">
+      3. Engine &amp; Godot 4.7+ Setup Issues
+      <a href="#3-engine-amp-godot-4-7-setup-issues" class="header-anchor" aria-label="Link to 3. Engine &amp; Godot 4.7+ Setup Issues">#</a>
+    </h2>
+  
+    <h3 id="issue-godot-opens-but-fails-to-load-c-scripts-or-throws-quot-mono-net-not-installed-quot">
+      Issue: Godot opens but fails to load C# scripts or throws &quot;Mono / .NET not installed&quot;
+      <a href="#issue-godot-opens-but-fails-to-load-c-scripts-or-throws-quot-mono-net-not-installed-quot" class="header-anchor" aria-label="Link to Issue: Godot opens but fails to load C# scripts or throws &quot;Mono / .NET not installed&quot;">#</a>
+    </h3>
+  <ul>
+<li><strong>Cause</strong>: You are running the standard GDScript build of Godot instead of the <strong>.NET (C#) build</strong>, or .NET 8.0 SDK is missing.</li>
+<li><strong>Solution</strong>:<ol>
+<li>Download the <strong>.NET Edition</strong> of <a href="https://godotengine.org/download">Godot Engine 4.7+</a>.</li>
+<li>Install the <a href="https://dotnet.microsoft.com/download/dotnet/8.0">.NET 8.0 SDK</a>.</li>
+<li>Verify with <code>dotnet --version</code> in your terminal.</li>
+</ol>
+</li>
+</ul>
+<hr>
+
+    <h2 id="4-steam-workshop-amp-uploader-issues">
+      4. Steam Workshop &amp; Uploader Issues
+      <a href="#4-steam-workshop-amp-uploader-issues" class="header-anchor" aria-label="Link to 4. Steam Workshop &amp; Uploader Issues">#</a>
+    </h2>
+  
+    <h3 id="issue-quot-failed-to-get-the-workshop-info-for-the-item-or-failed-to-read-the-preview-file-quot-in-steamworkshopuploader">
+      Issue: &quot;Failed to get the workshop info for the item or failed to read the preview file&quot; in <code>SteamWorkshopUploader</code>
+      <a href="#issue-quot-failed-to-get-the-workshop-info-for-the-item-or-failed-to-read-the-preview-file-quot-in-steamworkshopuploader" class="header-anchor" aria-label="Link to Issue: &quot;Failed to get the workshop info for the item or failed to read the preview file&quot; in SteamWorkshopUploader">#</a>
+    </h3>
+  <ul>
+<li><strong>Cause A</strong>: The <code>publishedfileid</code> inside the <code>.workshop.json</code> file points to an ID that does not exist on Steam or was deleted.<ul>
+<li><strong>Fix</strong>: Open your mod&#39;s <code>.workshop.json</code> file, set <code>&quot;publishedfileid&quot;: &quot;&quot;</code> (empty string), save it, and click <strong>Submit</strong> in the tool. Steam will call <code>CreateItem()</code> to generate a brand new valid item on your Steam account!</li>
+</ul>
+</li>
+<li><strong>Cause B</strong>: The folder specified in <code>contentfolder</code> does not match the actual folder name on disk in <code>WorkshopContent/</code>.<ul>
+<li><strong>Fix</strong>: Verify that the folder inside <code>SteamWorkshopUploader/WorkshopContent/</code> matches <code>contentfolder</code> exactly.</li>
+</ul>
+</li>
+<li><strong>Cause C</strong>: The preview thumbnail image is larger than 1 MB.<ul>
+<li><strong>Fix</strong>: Steam strictly rejects thumbnails over 1,048,576 bytes. Compress the <code>.png</code> or <code>.jpg</code> to be under 1 MB.</li>
+</ul>
+</li>
+</ul>
+<hr>
+
+    <h2 id="5-in-game-mod-loading-issues">
+      5. In-Game Mod Loading Issues
+      <a href="#5-in-game-mod-loading-issues" class="header-anchor" aria-label="Link to 5. In-Game Mod Loading Issues">#</a>
     </h2>
   
     <h3 id="issue-the-quot-mods-quot-button-is-invisible-on-the-main-menu-and-pause-menu">
@@ -144,8 +246,8 @@
       <a href="#issue-the-quot-mods-quot-button-is-invisible-on-the-main-menu-and-pause-menu" class="header-anchor" aria-label="Link to Issue: The &quot;Mods&quot; button is invisible on the Main Menu and Pause Menu.">#</a>
     </h3>
   <ul>
-<li><strong>Cause</strong>: By design (Section 15), the Mods button remains completely hidden if no valid mods are detected in <code>user://Mods/</code>.</li>
-<li><strong>Solution</strong>: Ensure your mod <code>.zip</code> archive is placed directly inside <code>user://Mods/</code> and that the root of the <code>.zip</code> contains a valid <code>mod.json</code>.</li>
+<li><strong>Cause</strong>: By design, the Mods button remains completely hidden if no valid mods are detected in <code>user://Mods/</code>.</li>
+<li><strong>Solution</strong>: Ensure your mod <code>.zip</code> archive is placed directly inside <code>user://Mods/</code> and that the root of the <code>.zip</code> contains a valid <code>mod.json</code>. You can run <code>hzmod install ./my_mod</code> to automate this.</li>
 </ul>
 
     <h3 id="issue-quot-manifest-39-mod-json-39-is-required-but-was-not-found-in-the-archive-root-quot">
@@ -154,7 +256,7 @@
     </h3>
   <ul>
 <li><strong>Cause</strong>: Your archive contains an extra nested directory instead of having <code>mod.json</code> at the archive root.</li>
-<li><strong>Solution</strong>: Open your <code>.zip</code> tool, select the files inside the folder, and archive them directly.</li>
+<li><strong>Solution</strong>: Use <code>hzmod pack ./my_mod</code> to create properly structured archives automatically.</li>
 </ul>
 
     <h3 id="issue-quot-version-39-1-0-39-does-not-conform-to-semver-specifications-quot">
@@ -163,7 +265,7 @@
     </h3>
   <ul>
 <li><strong>Cause</strong>: The version string in <code>mod.json</code> does not comply with SemVer (e.g. <code>1.0</code> instead of <code>v1.0.0</code> or <code>1.0.0</code>).</li>
-<li><strong>Solution</strong>: Update the <code>version</code> field to <code>v1.0.0</code>.</li>
+<li><strong>Solution</strong>: Update the <code>version</code> field to <code>1.0.0</code> or <code>v1.0.0</code>. Run <code>hzmod validate ./my_mod</code> to check for compliance.</li>
 </ul>
 
     <h3 id="issue-achievements-are-disabled-even-though-i-set-quot-achievement-category-quot-quot-cosmetic-quot">
@@ -171,8 +273,8 @@
       <a href="#issue-achievements-are-disabled-even-though-i-set-quot-achievement-category-quot-quot-cosmetic-quot" class="header-anchor" aria-label="Link to Issue: Achievements are disabled even though I set &quot;achievement_category&quot;: &quot;Cosmetic&quot;.">#</a>
     </h3>
   <ul>
-<li><strong>Cause</strong>: The engine&#39;s dynamic anti-tamper system discovered gameplay hooks, infinite stamina requests, or unrestricted DLL code inside your mod.</li>
-<li><strong>Solution</strong>: Check <code>permissions</code> and <code>gameplay_systems</code>. Remove gameplay-altering hooks if the mod is intended to be purely visual.</li>
+<li><strong>Cause</strong>: The engine&#39;s dynamic anti-tamper system discovered gameplay hooks (like jump multipliers, damage overrides, or infinite stamina) inside your mod.</li>
+<li><strong>Solution</strong>: Check <code>permissions</code> and <code>gameplay_systems</code>. Remove gameplay-altering hooks if the mod is intended to be purely visual. Use <code>hzmod check-achievements ./my_mod</code> to inspect your mod&#39;s rating before releasing it.</li>
 </ul>
 
     <h3 id="issue-checkbox-cannot-be-toggled-during-gameplay-in-the-pause-menu">
@@ -180,8 +282,8 @@
       <a href="#issue-checkbox-cannot-be-toggled-during-gameplay-in-the-pause-menu" class="header-anchor" aria-label="Link to Issue: Checkbox cannot be toggled during gameplay in the Pause Menu.">#</a>
     </h3>
   <ul>
-<li><strong>Cause</strong>: By design (Section 11), mod toggling is locked in the Pause Menu to prevent mid-game state exploitation.</li>
-<li><strong>Solution</strong>: Return to the Main Menu to toggle mods.</li>
+<li><strong>Cause</strong>: Mod toggling is locked in the Pause Menu to prevent mid-game state exploitation.</li>
+<li><strong>Solution</strong>: Return to the Main Menu to toggle or re-order mods.</li>
 </ul>
 
         </div>
@@ -207,7 +309,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-inspecting-the-modding-log" class="toc-link ">1. Inspecting the Modding Log</a></li><li><a href="#2-common-issues-and-solutions" class="toc-link ">2. Common Issues and Solutions</a></li><li><a href="#issue-the-mods-button-is-invisible-on-the-main-menu-and-pause-menu" class="toc-link subheading">Issue: The "Mods" button is invisible on the Main Menu and Pause Menu.</a></li><li><a href="#issue-manifest-mod-json-is-required-but-was-not-found-in-the-archive-root" class="toc-link subheading">Issue: "Manifest 'mod.json' is required but was not found in the archive root."</a></li><li><a href="#issue-version-1-0-does-not-conform-to-semver-specifications" class="toc-link subheading">Issue: "Version '1.0' does not conform to SemVer specifications."</a></li><li><a href="#issue-achievements-are-disabled-even-though-i-set-achievementcategory-cosmetic" class="toc-link subheading">Issue: Achievements are disabled even though I set "achievementcategory": "Cosmetic".</a></li><li><a href="#issue-checkbox-cannot-be-toggled-during-gameplay-in-the-pause-menu" class="toc-link subheading">Issue: Checkbox cannot be toggled during gameplay in the Pause Menu.</a></li>
+        <li><a href="#1-inspecting-the-modding-log" class="toc-link ">1. Inspecting the Modding Log</a></li><li><a href="#2-toolkit-hzmod-environment-issues" class="toc-link ">2. Toolkit (hzmod) & Environment Issues</a></li><li><a href="#issue-hzmod-command-not-found-or-not-recognized-as-an-operable-program" class="toc-link subheading">Issue: hzmod: command not found (or not recognized as an operable program)</a></li><li><a href="#issue-bash-tools-hzmod-permission-denied-on-linux" class="toc-link subheading">Issue: bash: ./tools/hzmod: Permission denied on Linux</a></li><li><a href="#3-engine-godot-4-7-setup-issues" class="toc-link ">3. Engine & Godot 4.7+ Setup Issues</a></li><li><a href="#issue-godot-opens-but-fails-to-load-c-scripts-or-throws-mono-net-not-installed" class="toc-link subheading">Issue: Godot opens but fails to load C# scripts or throws "Mono / .NET not installed"</a></li><li><a href="#4-steam-workshop-uploader-issues" class="toc-link ">4. Steam Workshop & Uploader Issues</a></li><li><a href="#issue-failed-to-get-the-workshop-info-for-the-item-or-failed-to-read-the-preview-file-in-steamworkshopuploader" class="toc-link subheading">Issue: "Failed to get the workshop info for the item or failed to read the preview file" in SteamWorkshopUploader</a></li><li><a href="#5-in-game-mod-loading-issues" class="toc-link ">5. In-Game Mod Loading Issues</a></li><li><a href="#issue-the-mods-button-is-invisible-on-the-main-menu-and-pause-menu" class="toc-link subheading">Issue: The "Mods" button is invisible on the Main Menu and Pause Menu.</a></li><li><a href="#issue-manifest-mod-json-is-required-but-was-not-found-in-the-archive-root" class="toc-link subheading">Issue: "Manifest 'mod.json' is required but was not found in the archive root."</a></li><li><a href="#issue-version-1-0-does-not-conform-to-semver-specifications" class="toc-link subheading">Issue: "Version '1.0' does not conform to SemVer specifications."</a></li><li><a href="#issue-achievements-are-disabled-even-though-i-set-achievementcategory-cosmetic" class="toc-link subheading">Issue: Achievements are disabled even though I set "achievementcategory": "Cosmetic".</a></li><li><a href="#issue-checkbox-cannot-be-toggled-during-gameplay-in-the-pause-menu" class="toc-link subheading">Issue: Checkbox cannot be toggled during gameplay in the Pause Menu.</a></li>
       </ul>
     </aside>
   </div>

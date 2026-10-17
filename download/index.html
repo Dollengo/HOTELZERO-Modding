@@ -155,7 +155,7 @@ View GitHub Releases
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Target Engine</span>
-<span class="download-meta-val">.NET 8.0 &bull; Godot 4.3+</span>
+<span class="download-meta-val">.NET 8.0 &bull; Godot 4.7+</span>
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Software License</span>
@@ -181,6 +181,11 @@ View GitHub Releases
 </tr>
 </thead>
         <tbody><tr>
+<td align="left"><strong>CLI Toolkit</strong></td>
+<td align="left"><code>tools/</code></td>
+<td align="left">Pre-compiled <code>hzmod.exe</code> (Win) &amp; <code>hzmod</code> (Linux) ready to use.</td>
+</tr>
+<tr>
 <td align="left"><strong>Reference Assemblies</strong></td>
 <td align="left"><code>lib/</code></td>
 <td align="left"><code>HotelZero.ModAPI.dll</code>, <code>GodotSharp.dll</code> for building C# mods.</td>
@@ -189,11 +194,6 @@ View GitHub Releases
 <td align="left"><strong>ModAPI Source</strong></td>
 <td align="left"><code>sdk/</code></td>
 <td align="left"><code>HotelZero.ModAPI.csproj</code> and interface definitions for IDE intellisense.</td>
-</tr>
-<tr>
-<td align="left"><strong>CLI Toolkit</strong></td>
-<td align="left"><code>tools/</code></td>
-<td align="left"><code>HOTELZERO-Modding-Toolkit</code> (<code>hzmod</code>) for scaffolding and packaging.</td>
 </tr>
 <tr>
 <td align="left"><strong>Sample Mods</strong></td>
@@ -229,33 +229,45 @@ View GitHub Releases
 <li><strong>Linux/macOS:</strong> <code>~/HOTELZERO_Modding</code></li>
 </ul>
 
-    <h3 id="2-configure-environment-variable">
-      2. Configure Environment Variable
-      <a href="#2-configure-environment-variable" class="header-anchor" aria-label="Link to 2. Configure Environment Variable">#</a>
+    <h3 id="2-add-hzmod-to-system-path-recommended">
+      2. Add <code>hzmod</code> to System PATH (Recommended)
+      <a href="#2-add-hzmod-to-system-path-recommended" class="header-anchor" aria-label="Link to 2. Add hzmod to System PATH (Recommended)">#</a>
     </h3>
-  <p>To ensure automated build scripts and your IDE always find the HotelZero ModAPI DLLs, set the <code>HOTELZERO_MOD_SDK</code> environment variable to your extracted folder:</p>
-<p><strong>Windows PowerShell:</strong></p>
+  <p><strong>Windows (PowerShell):</strong></p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">powershell</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-powershell">[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">&quot;HOTELZERO_MOD_SDK&quot;</span>, <span class="hljs-string">&quot;C:\HOTELZERO_Modding&quot;</span>, <span class="hljs-string">&quot;User&quot;</span>)</code></pre>
+      <pre><code class="hljs language-powershell"><span class="hljs-comment"># Point to your extracted tools folder:</span>
+<span class="hljs-variable">$ToolsDir</span> = <span class="hljs-string">&quot;C:\HOTELZERO_Modding\tools&quot;</span>
+[<span class="hljs-type">Environment</span>]::SetEnvironmentVariable(<span class="hljs-string">&quot;Path&quot;</span>, [<span class="hljs-type">Environment</span>]::GetEnvironmentVariable(<span class="hljs-string">&quot;Path&quot;</span>, [<span class="hljs-type">EnvironmentVariableTarget</span>]::User) + <span class="hljs-string">&quot;;<span class="hljs-variable">$ToolsDir</span>&quot;</span>, [<span class="hljs-type">EnvironmentVariableTarget</span>]::User)</code></pre>
     </div>
-  <p><strong>Linux / macOS (Bash / Zsh):</strong></p>
+  <p><strong>Linux / macOS (Terminal):</strong></p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">bash</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;export HOTELZERO_MOD_SDK=&quot;$HOME/HOTELZERO_Modding&quot;&#x27;</span> &gt;&gt; ~/.bashrc</code></pre>
+      <pre><code class="hljs language-bash"><span class="hljs-built_in">chmod</span> +x ~/HOTELZERO_Modding/tools/hzmod ~/HOTELZERO_Modding/tools/hzmod.sh
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;export PATH=&quot;$PATH:$HOME/HOTELZERO_Modding/tools&quot;&#x27;</span> &gt;&gt; ~/.bashrc
+<span class="hljs-built_in">source</span> ~/.bashrc</code></pre>
     </div>
   
-    <h3 id="3-start-modding">
-      3. Start Modding
-      <a href="#3-start-modding" class="header-anchor" aria-label="Link to 3. Start Modding">#</a>
+    <h3 id="3-prerequisites">
+      3. Prerequisites
+      <a href="#3-prerequisites" class="header-anchor" aria-label="Link to 3. Prerequisites">#</a>
+    </h3>
+  <ul>
+<li><strong>.NET 8.0 SDK:</strong> <a href="https://dotnet.microsoft.com/download/dotnet/8.0">Download .NET SDK</a></li>
+<li><strong>Godot Engine 4.7+ (.NET / C# Edition):</strong> <a href="https://godotengine.org/download">Download Godot Engine</a></li>
+</ul>
+
+    <h3 id="4-start-modding">
+      4. Start Modding
+      <a href="#4-start-modding" class="header-anchor" aria-label="Link to 4. Start Modding">#</a>
     </h3>
   <p>Navigate to the <a href="/HOTELZERO-Modding/getting-started/">Getting Started Guide</a> to build your first mod in minutes!</p>
 
@@ -282,7 +294,7 @@ View GitHub Releases
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#package-contents" class="toc-link ">Package Contents</a></li><li><a href="#quick-setup-guide" class="toc-link ">Quick Setup Guide</a></li><li><a href="#1-extract-the-archive" class="toc-link subheading">1. Extract the Archive</a></li><li><a href="#2-configure-environment-variable" class="toc-link subheading">2. Configure Environment Variable</a></li><li><a href="#3-start-modding" class="toc-link subheading">3. Start Modding</a></li>
+        <li><a href="#package-contents" class="toc-link ">Package Contents</a></li><li><a href="#quick-setup-guide" class="toc-link ">Quick Setup Guide</a></li><li><a href="#1-extract-the-archive" class="toc-link subheading">1. Extract the Archive</a></li><li><a href="#2-add-hzmod-to-system-path-recommended" class="toc-link subheading">2. Add hzmod to System PATH (Recommended)</a></li><li><a href="#3-prerequisites" class="toc-link subheading">3. Prerequisites</a></li><li><a href="#4-start-modding" class="toc-link subheading">4. Start Modding</a></li>
       </ul>
     </aside>
   </div>

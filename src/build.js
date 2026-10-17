@@ -356,7 +356,7 @@ View GitHub Releases
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Target Engine</span>
-<span class="download-meta-val">.NET 8.0 &bull; Godot 4.3+</span>
+<span class="download-meta-val">.NET 8.0 &bull; Godot 4.7+</span>
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Software License</span>
@@ -372,9 +372,9 @@ The downloaded package is clean of any website source or git tracking files, and
 
 | Component | Path | Description |
 | :--- | :--- | :--- |
+| **CLI Toolkit** | \`tools/\` | Pre-compiled \`hzmod.exe\` (Win) & \`hzmod\` (Linux) ready to use. |
 | **Reference Assemblies** | \`lib/\` | \`HotelZero.ModAPI.dll\`, \`GodotSharp.dll\` for building C# mods. |
 | **ModAPI Source** | \`sdk/\` | \`HotelZero.ModAPI.csproj\` and interface definitions for IDE intellisense. |
-| **CLI Toolkit** | \`tools/\` | \`HOTELZERO-Modding-Toolkit\` (\`hzmod\`) for scaffolding and packaging. |
 | **Sample Mods** | \`examples/\` | 3 complete working mods (Showcase, DevTools Demo, RetroHotel Cosmetic). |
 | **Offline Guides** | \`*.md\` | Full technical documentation and API reference for offline use. |
 | **License** | \`LICENSE_HZML.txt\` | Official HOTELZERO Modding License agreements and guidelines. |
@@ -386,20 +386,27 @@ Extract \`${versionedZip}\` to a permanent folder on your computer, for example:
 - **Windows:** \`C:\\HOTELZERO_Modding\` or \`D:\\Modding\\HOTELZERO_Modding\`
 - **Linux/macOS:** \`~/HOTELZERO_Modding\`
 
-### 2. Configure Environment Variable
-To ensure automated build scripts and your IDE always find the HotelZero ModAPI DLLs, set the \`HOTELZERO_MOD_SDK\` environment variable to your extracted folder:
+### 2. Add \`hzmod\` to System PATH (Recommended)
 
-**Windows PowerShell:**
+**Windows (PowerShell):**
 \`\`\`powershell
-[Environment]::SetEnvironmentVariable("HOTELZERO_MOD_SDK", "C:\\HOTELZERO_Modding", "User")
+# Point to your extracted tools folder:
+$ToolsDir = "C:\\HOTELZERO_Modding\\tools"
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", [EnvironmentVariableTarget]::User) + ";$ToolsDir", [EnvironmentVariableTarget]::User)
 \`\`\`
 
-**Linux / macOS (Bash / Zsh):**
+**Linux / macOS (Terminal):**
 \`\`\`bash
-echo 'export HOTELZERO_MOD_SDK="$HOME/HOTELZERO_Modding"' >> ~/.bashrc
+chmod +x ~/HOTELZERO_Modding/tools/hzmod ~/HOTELZERO_Modding/tools/hzmod.sh
+echo 'export PATH="$PATH:$HOME/HOTELZERO_Modding/tools"' >> ~/.bashrc
+source ~/.bashrc
 \`\`\`
 
-### 3. Start Modding
+### 3. Prerequisites
+- **.NET 8.0 SDK:** [Download .NET SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- **Godot Engine 4.7+ (.NET / C# Edition):** [Download Godot Engine](https://godotengine.org/download)
+
+### 4. Start Modding
 Navigate to the [Getting Started Guide](${BASE_PATH}/getting-started/) to build your first mod in minutes!
 `;
 }
