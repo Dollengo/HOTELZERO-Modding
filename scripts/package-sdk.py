@@ -120,31 +120,21 @@ def build_package():
             sha256.update(chunk)
     digest = sha256.hexdigest()
 
-    # Destination directories to sync
-    target_dirs = [
-        os.path.join(repo_dir, 'public', 'downloads'),
-        os.path.join(repo_dir, 'dist', 'downloads'),
-        os.path.join(repo_dir, 'downloads'),
-    ]
-
-    for d in target_dirs:
-        os.makedirs(d, exist_ok=True)
-        # Copy versioned file
-        v_dest = os.path.join(d, versioned_filename)
-        shutil.copy2(temp_zip_path, v_dest)
-        # Copy generic file
-        g_dest = os.path.join(d, generic_filename)
-        shutil.copy2(temp_zip_path, g_dest)
-
-    # Also copy to parent directory (workspace root) for user convenience
+    # Determine single output location (workspace root)
     workspace_root = os.path.abspath(os.path.join(repo_dir, '..'))
-    if os.path.isdir(workspace_root):
-        try:
-            ws_dest = os.path.join(workspace_root, versioned_filename)
-            shutil.copy2(temp_zip_path, ws_dest)
-            print(f"Copied release archive to workspace: {ws_dest}")
-        except Exception:
-            pass
+    if os.path.isdir(workspace_root) and os.path.exists(os.path.join(workspace_root, 'project.godot')):
+        single_output_path = os.path.join(workspace_root, versioned_filename)
+    else:
+        single_output_path = os.path.join(repo_dir, versioned_filename)
+
+    shutil.copy2(temp_zip_path, single_output_path)
+
+    # For CI build verification only, if dist exists
+    dist_dir = os.path.join(repo_dir, 'dist', 'downloads')
+    if os.path.exists(os.path.join(repo_dir, 'dist')):
+        os.makedirs(dist_dir, exist_ok=True)
+        shutil.copy2(temp_zip_path, os.path.join(dist_dir, generic_filename))
+        shutil.copy2(temp_zip_path, os.path.join(dist_dir, versioned_filename))
 
     # Clean up temp build zip
     os.remove(temp_zip_path)
@@ -153,7 +143,7 @@ def build_package():
     print(f" - Included Files: {included_count}")
     print(f" - Archive Size:   {size_mb:.2f} MB ({size_bytes:,} bytes)")
     print(f" - SHA-256:        {digest}")
-    print(f" - Deployed to:    public/downloads/, dist/downloads/, downloads/")
+    print(f" - Output Location: {single_output_path}")
 
 if __name__ == '__main__':
     build_package()

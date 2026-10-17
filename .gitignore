@@ -4,7 +4,8 @@ node_modules/
 # Build output
 dist/
 .tmp_sdk/
-public/downloads/*.zip
+downloads/
+*.zip
 **/bin/
 **/obj/
 
