@@ -389,7 +389,7 @@
     "section": "Developer Kit Download",
     "category": "Getting Started",
     "url": "/download/",
-    "content": "Welcome to the official developer distribution portal for HOTELZERO. The developer kit contains the C SDK contracts, the hzmod CLI toolkit, reference sample mods, and offline specifications. > !TIP > No Git Clone Required > > You do not need to install Git or clone this repository. The standalone .zip distribution package below contains everything required to develop, compile, test, and package mods for HOTELZERO. <div class=\"download-portal\"> <div class=\"download-hero-card\"> <div class=\"download-hero-header\"> <div class=\"download-hero-titles\"> <h3 class=\"download-hero-title\">HOTELZERO Modding Developer SDK</h3> <p class=\"download-hero-subtitle\">Standalone developer suite &middot; Offline Reference &amp; CLI Toolkit &middot; Sample Mods</p> </div> <div class=\"download-hero-badge\"> <span class=\"download-hero-badge-dot\"></span> v1.1.1 STABLE </div> </div> <div class=\"download-hero-actions\"> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases/download/v1.1.1/HOTELZERO Modding SDK v1.1.1.zip\" class=\"download-btn-primary\" target=\" blank\" rel=\"noopener\"> <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"></line></svg> Download Developer SDK .ZIP </a> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases\" target=\" blank\" rel=\"noopener\" class=\"download-btn-secondary\"> <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z\"/></svg> View GitHub Releases </a> </div> <div class=\"download-meta-grid\"> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Package Name</span> <span class=\"download-meta-val\"><code>HOTELZERO Modding SDK v1.1.1.zip</code></span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Archive Size</span> <span class=\"download-meta-val\">~8.1 MB</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Target Engine</span> <span class=\"download-meta-val\">.NET 8.0 &bull; Godot 4.7+</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Software License</span> <span class=\"download-meta-val\">HZML v1.0 Modding </span> </div> </div> </div> </div>"
+    "content": "Welcome to the official developer distribution portal for HOTELZERO. The developer kit contains the C SDK contracts, the hzmod CLI toolkit, reference sample mods, and offline specifications. > !TIP > No Git Clone Required > > You do not need to install Git or clone this repository. The standalone .zip distribution package below contains everything required to develop, compile, test, and package mods for HOTELZERO. <div class=\"download-portal\"> <div class=\"download-hero-card\"> <div class=\"download-hero-header\"> <div class=\"download-hero-titles\"> <h3 class=\"download-hero-title\">HOTELZERO Modding Developer SDK</h3> <p class=\"download-hero-subtitle\">Standalone developer suite &middot; Offline Reference &amp; CLI Toolkit &middot; Sample Mods</p> </div> <div class=\"download-hero-badge\"> <span class=\"download-hero-badge-dot\"></span> v1.2.0 STABLE </div> </div> <div class=\"download-hero-actions\"> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases/download/v1.2.0/HOTELZERO Modding SDK v1.2.0.zip\" class=\"download-btn-primary\" target=\" blank\" rel=\"noopener\"> <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"></line></svg> Download Developer SDK .ZIP </a> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases\" target=\" blank\" rel=\"noopener\" class=\"download-btn-secondary\"> <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z\"/></svg> View GitHub Releases </a> </div> <div class=\"download-meta-grid\"> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Package Name</span> <span class=\"download-meta-val\"><code>HOTELZERO Modding SDK v1.2.0.zip</code></span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Archive Size</span> <span class=\"download-meta-val\">~8.1 MB</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Target Engine</span> <span class=\"download-meta-val\">.NET 8.0 &bull; Godot 4.7+</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Software License</span> <span class=\"download-meta-val\">HZML v1.0 Modding </span> </div> </div> </div> </div>"
   },
   {
     "title": "Developer Kit Download",
@@ -410,7 +410,7 @@
     "section": "1. Extract the Archive",
     "category": "Getting Started",
     "url": "/download/#1-extract-the-archive",
-    "content": "Extract HOTELZERO Modding SDK v1.1.1.zip to a permanent folder on your computer, for example: - Windows: C:\\HOTELZERO Modding or D:\\Modding\\HOTELZERO Modding - Linux/macOS: ~/HOTELZERO Modding"
+    "content": "Extract HOTELZERO Modding SDK v1.2.0.zip to a permanent folder on your computer, for example: - Windows: C:\\HOTELZERO Modding or D:\\Modding\\HOTELZERO Modding - Linux/macOS: ~/HOTELZERO Modding"
   },
   {
     "title": "Developer Kit Download",
@@ -690,7 +690,63 @@
     "section": "6. Graphics Modding API (IModGraphicsService)",
     "category": "C# Modding API",
     "url": "/api/#6-graphics-modding-api-imodgraphicsservice",
-    "content": "Allows registering post-processing profiles, environment parameters, and shader/material overrides: csharp public interface IModGraphicsService { void RegisterProfile ModGraphicsProfile profile ; ModGraphicsProfile GetProfile string key ; void UnregisterProfile string modId ; void RegisterShaderOverride string modId, string targetResPath, Shader shader ; Shader GetShaderOverride string targetResPath ; void RegisterMaterialOverride string modId, string targetResPath, Material material ; Material GetMaterialOverride string targetResPath ; void ApplyToEnvironment Godot.Environment environment ; void RefreshActiveEnvironment SceneTree tree ; void UnregisterAllForMod string modId ; } See Graphics Modding API file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GRAPHICS MODDING.md for full guide and shader overrides."
+    "content": "Allows registering post-processing profiles, environment parameters, and shader/material overrides: csharp public interface IModGraphicsService { void RegisterProfile ModGraphicsProfile profile ; ModGraphicsProfile GetProfile string key ; void UnregisterProfile string modId ; void RegisterShaderOverride string modId, string targetResPath, Shader shader ; Shader GetShaderOverride string targetResPath ; void RegisterMaterialOverride string modId, string targetResPath, Material material ; Material GetMaterialOverride string targetResPath ; void ApplyToEnvironment Godot.Environment environment ; void RefreshActiveEnvironment SceneTree tree ; void UnregisterAllForMod string modId ; } See Graphics Modding API file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GRAPHICS MODDING.md for full guide and shader overrides. ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "7. Interaction System (IModInteractionService)",
+    "category": "C# Modding API",
+    "url": "/api/#7-interaction-system-imodinteractionservice",
+    "content": "Allows registering 3D interactable objects, door triggers, investigation terminals, and prompt ranges: csharp public interface IModInteractionService { void RegisterInteractable IModInteractable interactable ; void UnregisterInteractable string interactableId ; Area3D CreateInteractableArea Node3D parent, string prompt, Action<Node3D> onInteract, float radius = 2.5f ; void UnregisterAllForMod string modId ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "Example: Interactive Secret Console",
+    "category": "C# Modding API",
+    "url": "/api/#example-interactive-secret-console",
+    "content": "csharp context.Interactions.CreateInteractableArea consoleNode, \"Press E Access Security Terminal\", player => { context.Logger.Info \"Player interacted with terminal!\" ; context.Scenes.TransitionToScene \"secret surveillance room\" ; }, radius: 3.0f ; ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "8. NPCs, Dialogue & Mission Boards (IModNpcService)",
+    "category": "C# Modding API",
+    "url": "/api/#8-npcs-dialogue-mission-boards-imodnpcservice",
+    "content": "Provides full support for spawning animated NPCs with dialogue trees, branching choices, and functional quest boards: csharp public interface IModNpcService { void RegisterNpc ModNpcDefinition npc ; Node3D SpawnNpc string npcId, Vector3 globalPosition, Transform3D? transform = null ; void OpenDialogue string npcId, Node3D player ; void OpenMissionBoard ModMissionPanelDefinition board, Node3D player ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "Example: Quest Giver NPC with Dialogue & Buttons",
+    "category": "C# Modding API",
+    "url": "/api/#example-quest-giver-npc-with-dialogue-buttons",
+    "content": "csharp var dialogue = new ModDialogueTree ; dialogue.AddNode new ModDialogueNode { NodeId = \"start\", SpeakerName = \"Hotel Concierge\", MessageText = \"Welcome to the Obsidian Wing. Are you looking for assignments?\", Choices = new List<ModDialogueChoice> { new ModDialogueChoice { Text = \"View Available Missions\", OnSelected = player => context.Npcs.OpenMissionBoard missionBoard, player }, new ModDialogueChoice { Text = \"Nothing for now, thanks.\", ClosesDialogue = true } } } ; context.Npcs.RegisterNpc new ModNpcDefinition { NpcId = \"obsidian concierge\", DisplayName = \"Obsidian Concierge\", DialogueTree = dialogue, InteractionRadius = 3.0f } ; ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "9. Scenes, Transitions & Secret Rooms (IModSceneService)",
+    "category": "C# Modding API",
+    "url": "/api/#9-scenes-transitions-secret-rooms-imodsceneservice",
+    "content": "Allows mods to load Godot .tscn packed scenes, inject procedural room variations, and transition between levels: csharp public interface IModSceneService { void RegisterScene string sceneId, PackedScene scene, ModSceneCategory category = ModSceneCategory.Standard ; void RegisterSecretRoom string secretRoomId, PackedScene roomScene, SecretRoomTrigger trigger = null ; void RegisterRoomVariation RoomVariationDefinition variation ; bool TransitionToScene string sceneId, SceneTransitionParameters parameters = null ; bool ReturnToPreviousScene ; } ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "10. 3D Entity & Node Factory (IModEntityService)",
+    "category": "C# Modding API",
+    "url": "/api/#10-3d-entity-node-factory-imodentityservice",
+    "content": "Safe utilities to construct Godot 3D nodes Sprite3D, Area3D, CollisionShape3D, AnimatedSprite3D : csharp public interface IModEntityService { Area3D CreateArea3D Vector3 boxExtents, Action<Node3D> onBodyEntered = null, Action<Node3D> onBodyExited = null ; CollisionShape3D CreateBoxCollision Vector3 size ; Sprite3D CreateSprite3D Texture2D texture, float pixelSize = 0.01f, bool billboard = true ; AnimatedSprite3D CreateAnimatedSprite3D SpriteFrames frames, bool billboard = true ; Node3D InstantiateScene PackedScene packedScene ; } ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "11. Custom Weapons & Combat Mechanics (IModWeaponService)",
+    "category": "C# Modding API",
+    "url": "/api/#11-custom-weapons-combat-mechanics-imodweaponservice",
+    "content": "Enables creating firearms, melee weapons, and custom combat tools with verified shop pricing: csharp public interface IModWeaponService { void RegisterWeapon ModWeaponDefinition weapon ; ModWeaponDefinition GetWeapon string weaponId ; IEnumerable<ModWeaponDefinition> GetAllWeapons ; } > Balance Note : Mod weapons with ShopPrice == 0 or IsFree == true are automatically flagged by the Achievement Integrity Auditor as cheats. ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "12. Multiplayer Modding Architecture (IModMultiplayerService)",
+    "category": "C# Modding API",
+    "url": "/api/#12-multiplayer-modding-architecture-imodmultiplayerservice",
+    "content": "Coordinates custom RPC channels, NPC states, and mission synchronization across multiplayer sessions: csharp public interface IModMultiplayerService { bool IsMultiplayerActive { get; } bool IsServer { get; } int LocalPeerId { get; } void RegisterPacketHandler<T> string channel, Action<int, T> handler ; void SendPacketToAll<T> string channel, T data, bool reliable = true ; void SendPacketToServer<T> string channel, T data, bool reliable = true ; void SyncNpcState string npcId, Dictionary<string, object> state ; void SyncMissionProgress string missionId, int progress, MissionStatus status ; }"
   },
   {
     "title": "Gameplay Modding Guide",
@@ -1229,14 +1285,21 @@
     "section": "2. Anti-Tamper Verification Rules",
     "category": "Integrity, Saves & Legal",
     "url": "/achievements/#2-anti-tamper-verification-rules",
-    "content": "The engine does not trust self-declarations in mod.json . Even if a mod writes: json { \"achievement category\": \"Cosmetic\" } The engine evaluates the effective capabilities: 1. Stamina Manipulation : Any use of stamina.infinite , IStaminaHook , or /stamina overrides self-declared cosmetic status to CheatOrTamper . 2. Infinite Jumps / Air Sprint : Any hook providing unlimited vertical movement is classified as GameplayImpact . 3. Cheat Commands & Inputs : Custom chat commands or custom input actions that manipulate player stats flag the mod as CheatOrTamper ."
+    "content": "The engine does not trust self-declarations in mod.json . Even if a mod writes: json { \"achievement category\": \"Cosmetic\" } The engine evaluates the effective capabilities: 1. Economic Cheats : Any mod granting free shop items, free weapons, or infinite currency immediately flags as CheatOrTamper \"this mod grants infinite money or free shop items and weapons.\" . 2. Mobility Exploits Flight, Noclip, Speedhacks : Permitting flight, passing through walls noclip , or altering locomotion speed triggers CheatOrTamper \"this mod enables flight, noclip wall-penetration, or alters movement speed.\" . 3. Enemy Nerfs & Freezes : Reducing enemy movement speed, freezing AI, or nerfing monster attack power triggers CheatOrTamper \"this mod slows down, freezes, or weakens enemies.\" . 4. Combat Hacks : Invulnerability god mode or one-hit kill weapons trigger CheatOrTamper \"this mod grants invulnerability or overpowered one-hit kills.\" . 5. Anti-Tamper Spoofing : Attempting to declare a mod as Cosmetic while registering combat hooks, damage multipliers, or stamina overrides is detected as spoofing and triggers CheatOrTamper ."
+  },
+  {
+    "title": "Achievements & Mod Eligibility Specification",
+    "section": "What Keeps Achievements 100% Eligible:",
+    "category": "Integrity, Saves & Legal",
+    "url": "/achievements/#what-keeps-achievements-100-eligible",
+    "content": "- 3D World Decorations : Adding new furniture, lights, rugs, props, and decorative assets to rooms. - Narrative NPCs & Quest Boards : Spawning story NPCs, dialogue trees, button choices, and mission logs that follow standard progression. - Exploratory Secret Rooms : Adding hidden decorative rooms or visual corridor variations that do not bypass puzzle locks. - Custom UI & Tools : Diagnostic overlays, FPS counters, and custom keybinding options in Godot's InputMap. - Aesthetic Shaders & Sound : Film grain, ACES color grading, vignette, ambient sounds, and custom voice tracks."
   },
   {
     "title": "Achievements & Mod Eligibility Specification",
     "section": "Generated Justification Messages",
     "category": "Integrity, Saves & Legal",
     "url": "/achievements/#generated-justification-messages",
-    "content": "The engine provides transparent, human-readable explanations displayed in the sample mod.tscn tooltip: - \"this mod grants infinite stamina or alters stamina consumption.\" - \"the command '/...' alters gameplay attributes or provides cheat mechanisms.\" - \"this mod grants mid-air multi-jumps or unconstrained mobility.\" - \"this mod alters player damage, armor, or combat stats.\" ---"
+    "content": "The engine provides transparent, human-readable explanations displayed in the DangerIcon tooltip: - \"this mod grants infinite money or free shop items and weapons.\" - \"this mod enables flight, noclip wall-penetration, or alters movement speed.\" - \"this mod slows down, freezes, or weakens enemies.\" - \"this mod grants invulnerability or overpowered one-hit kills.\" - \"this mod was falsely marked as cosmetic but modifies combat or physics.\" ---"
   },
   {
     "title": "Achievements & Mod Eligibility Specification",
@@ -1461,6 +1524,20 @@
     "category": "Examples & Maintenance",
     "url": "/changelog/",
     "content": "All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here. The format is based on Keep a Changelog https://keepachangelog.com/en/1.0.0/ , and this project adheres to Semantic Versioning https://semver.org/spec/v2.0.0.html . ---"
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "[v1.2.0] - 2026-10-17",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#v1-2-0-2026-10-17",
+    "content": ""
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "Added",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#added",
+    "content": "- Interactive World & Trigger System IModInteractionService : - Dynamic registration of 3D interactable objects, prompt texts, interaction radii, hold duration, and callbacks. - Utility factory to create and attach interactive Area3D nodes with collision shapes to any 3D node. - NPC, Dialogue Trees & Functional Mission Boards IModNpcService : - Complete NPC definitions ModNpcDefinition supporting 3D visual models, skeletons, and procedural characters. - Branching dialogue trees ModDialogueTree with interactive choice buttons ModDialogueChoice that execute real C actions accept quests, give items, open panels . - Mission and Quest Board panels ModMissionPanelDefinition with objective tracking and interactive accept/turn-in buttons. - Scene Management, Transitions & Secret Rooms IModSceneService : - Registration of custom Godot .tscn packed scenes exported from the Godot Editor. - Secret room system RegisterSecretRoom with procedural hidden wall triggers and chance modifiers. - Procedural room variation injection RegisterRoomVariation with weight-based procedural selection. - Scene transition manager with fade effects and scene history TransitionToScene , ReturnToPreviousScene . - Godot 3D Node Factory IModEntityService : - Safe programmatic instantiation of Area3D , CollisionShape3D , Sprite3D , AnimatedSprite3D , and packed scenes. - Custom Weapon & Firearm System IModWeaponService : - Full weapon definitions ModWeaponDefinition with custom models, firing sounds, reload triggers, fire rates, base damage, and shop prices. - Multiplayer Modding Architecture IModMultiplayerService : - Cross-peer network RPCs and custom packet channels RegisterPacketHandler , SendPacketToAll . - Network state synchronization for custom NPCs and mission progress across clients and host. - High-Precision Achievement Integrity & Anti-Cheat Auditor : - High-precision balance analysis: automatically detects and flags gameplay-breaking cheats speedhacks, noclip/flight, infinite money, free shop items, free weapons, enemy slowdowns, one-hit kills, anti-tamper spoofing . - Preserves 100% achievement eligibility CompatibleContent / Cosmetic for custom 3D decor, narrative NPCs, interactive dialogues, quest boards, and decorative secret scenes."
   },
   {
     "title": "Modding API Changelog",

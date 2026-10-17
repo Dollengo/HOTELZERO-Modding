@@ -119,6 +119,54 @@
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <hr>
 
+    <h2 id="v1-2-0-2026-10-17">
+      [v1.2.0] - 2026-10-17
+      <a href="#v1-2-0-2026-10-17" class="header-anchor" aria-label="Link to [v1.2.0] - 2026-10-17">#</a>
+    </h2>
+  
+    <h3 id="added">
+      Added
+      <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
+    </h3>
+  <ul>
+<li><strong>Interactive World &amp; Trigger System (<code>IModInteractionService</code>)</strong>:<ul>
+<li>Dynamic registration of 3D interactable objects, prompt texts, interaction radii, hold duration, and callbacks.</li>
+<li>Utility factory to create and attach interactive <code>Area3D</code> nodes with collision shapes to any 3D node.</li>
+</ul>
+</li>
+<li><strong>NPC, Dialogue Trees &amp; Functional Mission Boards (<code>IModNpcService</code>)</strong>:<ul>
+<li>Complete NPC definitions (<code>ModNpcDefinition</code>) supporting 3D visual models, skeletons, and procedural characters.</li>
+<li>Branching dialogue trees (<code>ModDialogueTree</code>) with interactive choice buttons (<code>ModDialogueChoice</code>) that execute real C# actions (accept quests, give items, open panels).</li>
+<li>Mission and Quest Board panels (<code>ModMissionPanelDefinition</code>) with objective tracking and interactive accept/turn-in buttons.</li>
+</ul>
+</li>
+<li><strong>Scene Management, Transitions &amp; Secret Rooms (<code>IModSceneService</code>)</strong>:<ul>
+<li>Registration of custom Godot <code>.tscn</code> packed scenes exported from the Godot Editor.</li>
+<li>Secret room system (<code>RegisterSecretRoom</code>) with procedural hidden wall triggers and chance modifiers.</li>
+<li>Procedural room variation injection (<code>RegisterRoomVariation</code>) with weight-based procedural selection.</li>
+<li>Scene transition manager with fade effects and scene history (<code>TransitionToScene</code>, <code>ReturnToPreviousScene</code>).</li>
+</ul>
+</li>
+<li><strong>Godot 3D Node Factory (<code>IModEntityService</code>)</strong>:<ul>
+<li>Safe programmatic instantiation of <code>Area3D</code>, <code>CollisionShape3D</code>, <code>Sprite3D</code>, <code>AnimatedSprite3D</code>, and packed scenes.</li>
+</ul>
+</li>
+<li><strong>Custom Weapon &amp; Firearm System (<code>IModWeaponService</code>)</strong>:<ul>
+<li>Full weapon definitions (<code>ModWeaponDefinition</code>) with custom models, firing sounds, reload triggers, fire rates, base damage, and shop prices.</li>
+</ul>
+</li>
+<li><strong>Multiplayer Modding Architecture (<code>IModMultiplayerService</code>)</strong>:<ul>
+<li>Cross-peer network RPCs and custom packet channels (<code>RegisterPacketHandler</code>, <code>SendPacketToAll</code>).</li>
+<li>Network state synchronization for custom NPCs and mission progress across clients and host.</li>
+</ul>
+</li>
+<li><strong>High-Precision Achievement Integrity &amp; Anti-Cheat Auditor</strong>:<ul>
+<li>High-precision balance analysis: automatically detects and flags gameplay-breaking cheats (speedhacks, noclip/flight, infinite money, free shop items, free weapons, enemy slowdowns, one-hit kills, anti-tamper spoofing).</li>
+<li>Preserves 100% achievement eligibility (<code>CompatibleContent</code> / <code>Cosmetic</code>) for custom 3D decor, narrative NPCs, interactive dialogues, quest boards, and decorative secret scenes.</li>
+</ul>
+</li>
+</ul>
+
     <h2 id="v1-1-1-2026-10-17">
       [v1.1.1] - 2026-10-17
       <a href="#v1-1-1-2026-10-17" class="header-anchor" aria-label="Link to [v1.1.1] - 2026-10-17">#</a>
@@ -263,7 +311,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
+        <li><a href="#v1-2-0-2026-10-17" class="toc-link ">[v1.2.0] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
       </ul>
     </aside>
   </div>

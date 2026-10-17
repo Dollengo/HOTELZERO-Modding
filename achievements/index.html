@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Achievements & Mod Eligibility Specification — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="1. Stamina Manipulation: Any use of stamina.infinite, IStaminaHook, or /stamina overrides self-declared cosmetic status to CheatOrTamper.">
+  <meta name="description" content="1. Economic Cheats: Any mod granting free shop items, free weapons, or infinite currency immediately flags as CheatOrTamper "this mod grants infinite money or free shop items and weapons.".">
   <meta name="author" content="Dollengo">
   <meta property="og:title" content="Achievements & Mod Eligibility Specification — HOTELZERO Modding">
-  <meta property="og:description" content="1. Stamina Manipulation: Any use of stamina.infinite, IStaminaHook, or /stamina overrides self-declared cosmetic status to CheatOrTamper.">
+  <meta property="og:description" content="1. Economic Cheats: Any mod granting free shop items, free weapons, or infinite currency immediately flags as CheatOrTamper "this mod grants infinite money or free shop items and weapons.".">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -109,7 +109,7 @@
           </nav>
           <h1 class="article-title">Achievements & Mod Eligibility Specification</h1>
           
-          <p class="article-lead">1. Stamina Manipulation: Any use of stamina.infinite, IStaminaHook, or /stamina overrides self-declared cosmetic status to CheatOrTamper.</p>
+          <p class="article-lead">1. Economic Cheats: Any mod granting free shop items, free weapons, or infinite currency immediately flags as CheatOrTamper "this mod grants infinite money or free shop items and weapons.".</p>
           
         </header>
 
@@ -176,21 +176,36 @@
     </div>
   <p>The engine evaluates the effective capabilities:</p>
 <ol>
-<li><strong>Stamina Manipulation</strong>: Any use of <code>stamina.infinite</code>, <code>IStaminaHook</code>, or <code>/stamina</code> overrides self-declared cosmetic status to <code>CheatOrTamper</code>.</li>
-<li><strong>Infinite Jumps / Air Sprint</strong>: Any hook providing unlimited vertical movement is classified as <code>GameplayImpact</code>.</li>
-<li><strong>Cheat Commands &amp; Inputs</strong>: Custom chat commands or custom input actions that manipulate player stats flag the mod as <code>CheatOrTamper</code>.</li>
+<li><strong>Economic Cheats</strong>: Any mod granting free shop items, free weapons, or infinite currency immediately flags as <code>CheatOrTamper</code> (<em>&quot;this mod grants infinite money or free shop items and weapons.&quot;</em>).</li>
+<li><strong>Mobility Exploits (Flight, Noclip, Speedhacks)</strong>: Permitting flight, passing through walls (noclip), or altering locomotion speed triggers <code>CheatOrTamper</code> (<em>&quot;this mod enables flight, noclip wall-penetration, or alters movement speed.&quot;</em>).</li>
+<li><strong>Enemy Nerfs &amp; Freezes</strong>: Reducing enemy movement speed, freezing AI, or nerfing monster attack power triggers <code>CheatOrTamper</code> (<em>&quot;this mod slows down, freezes, or weakens enemies.&quot;</em>).</li>
+<li><strong>Combat Hacks</strong>: Invulnerability (god mode) or one-hit kill weapons trigger <code>CheatOrTamper</code> (<em>&quot;this mod grants invulnerability or overpowered one-hit kills.&quot;</em>).</li>
+<li><strong>Anti-Tamper Spoofing</strong>: Attempting to declare a mod as <code>Cosmetic</code> while registering combat hooks, damage multipliers, or stamina overrides is detected as spoofing and triggers <code>CheatOrTamper</code>.</li>
 </ol>
+
+    <h3 id="what-keeps-achievements-100-eligible">
+      What Keeps Achievements 100% Eligible:
+      <a href="#what-keeps-achievements-100-eligible" class="header-anchor" aria-label="Link to What Keeps Achievements 100% Eligible:">#</a>
+    </h3>
+  <ul>
+<li><strong>3D World Decorations</strong>: Adding new furniture, lights, rugs, props, and decorative assets to rooms.</li>
+<li><strong>Narrative NPCs &amp; Quest Boards</strong>: Spawning story NPCs, dialogue trees, button choices, and mission logs that follow standard progression.</li>
+<li><strong>Exploratory Secret Rooms</strong>: Adding hidden decorative rooms or visual corridor variations that do not bypass puzzle locks.</li>
+<li><strong>Custom UI &amp; Tools</strong>: Diagnostic overlays, FPS counters, and custom keybinding options in Godot&#39;s InputMap.</li>
+<li><strong>Aesthetic Shaders &amp; Sound</strong>: Film grain, ACES color grading, vignette, ambient sounds, and custom voice tracks.</li>
+</ul>
 
     <h3 id="generated-justification-messages">
       Generated Justification Messages
       <a href="#generated-justification-messages" class="header-anchor" aria-label="Link to Generated Justification Messages">#</a>
     </h3>
-  <p>The engine provides transparent, human-readable explanations displayed in the <code>sample_mod.tscn</code> tooltip:</p>
+  <p>The engine provides transparent, human-readable explanations displayed in the <code>DangerIcon</code> tooltip:</p>
 <ul>
-<li><code>&quot;this mod grants infinite stamina or alters stamina consumption.&quot;</code></li>
-<li><code>&quot;the command &#39;/...&#39; alters gameplay attributes or provides cheat mechanisms.&quot;</code></li>
-<li><code>&quot;this mod grants mid-air multi-jumps or unconstrained mobility.&quot;</code></li>
-<li><code>&quot;this mod alters player damage, armor, or combat stats.&quot;</code></li>
+<li><code>&quot;this mod grants infinite money or free shop items and weapons.&quot;</code></li>
+<li><code>&quot;this mod enables flight, noclip wall-penetration, or alters movement speed.&quot;</code></li>
+<li><code>&quot;this mod slows down, freezes, or weakens enemies.&quot;</code></li>
+<li><code>&quot;this mod grants invulnerability or overpowered one-hit kills.&quot;</code></li>
+<li><code>&quot;this mod was falsely marked as cosmetic but modifies combat or physics.&quot;</code></li>
 </ul>
 <hr>
 
@@ -227,7 +242,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-classification-algorithm-hierarchy" class="toc-link ">1. Classification Algorithm & Hierarchy</a></li><li><a href="#2-anti-tamper-verification-rules" class="toc-link ">2. Anti-Tamper Verification Rules</a></li><li><a href="#generated-justification-messages" class="toc-link subheading">Generated Justification Messages</a></li><li><a href="#3-per-session-state-immutability" class="toc-link ">3. Per-Session State & Immutability</a></li>
+        <li><a href="#1-classification-algorithm-hierarchy" class="toc-link ">1. Classification Algorithm & Hierarchy</a></li><li><a href="#2-anti-tamper-verification-rules" class="toc-link ">2. Anti-Tamper Verification Rules</a></li><li><a href="#what-keeps-achievements-100-eligible" class="toc-link subheading">What Keeps Achievements 100% Eligible:</a></li><li><a href="#generated-justification-messages" class="toc-link subheading">Generated Justification Messages</a></li><li><a href="#3-per-session-state-immutability" class="toc-link ">3. Per-Session State & Immutability</a></li>
       </ul>
     </aside>
   </div>

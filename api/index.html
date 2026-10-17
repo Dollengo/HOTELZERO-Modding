@@ -458,7 +458,204 @@ Node3D? anyModel = ModAssetLoader.Load3DModel(absoluteModelPath);</code></pre>
 }</code></pre>
     </div>
   <p>See <a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GRAPHICS_MODDING.md">Graphics Modding API</a> for full guide and shader overrides.</p>
+<hr>
 
+    <h2 id="7-interaction-system-imodinteractionservice">
+      7. Interaction System (<code>IModInteractionService</code>)
+      <a href="#7-interaction-system-imodinteractionservice" class="header-anchor" aria-label="Link to 7. Interaction System (IModInteractionService)">#</a>
+    </h2>
+  <p>Allows registering 3D interactable objects, door triggers, investigation terminals, and prompt ranges:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModInteractionService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterInteractable</span>(<span class="hljs-params">IModInteractable interactable</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterInteractable</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> interactableId</span>)</span>;
+    <span class="hljs-function">Area3D <span class="hljs-title">CreateInteractableArea</span>(<span class="hljs-params">Node3D parent, <span class="hljs-built_in">string</span> prompt, Action&lt;Node3D&gt; onInteract, <span class="hljs-built_in">float</span> radius = <span class="hljs-number">2.5f</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterAllForMod</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="example-interactive-secret-console">
+      Example: Interactive Secret Console
+      <a href="#example-interactive-secret-console" class="header-anchor" aria-label="Link to Example: Interactive Secret Console">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp">context.Interactions.CreateInteractableArea(
+    consoleNode,
+    <span class="hljs-string">&quot;Press [E] Access Security Terminal&quot;</span>,
+    (player) =&gt;
+    {
+        context.Logger.Info(<span class="hljs-string">&quot;Player interacted with terminal!&quot;</span>);
+        context.Scenes.TransitionToScene(<span class="hljs-string">&quot;secret_surveillance_room&quot;</span>);
+    },
+    radius: <span class="hljs-number">3.0f</span>
+);</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="8-npcs-dialogue-amp-mission-boards-imodnpcservice">
+      8. NPCs, Dialogue &amp; Mission Boards (<code>IModNpcService</code>)
+      <a href="#8-npcs-dialogue-amp-mission-boards-imodnpcservice" class="header-anchor" aria-label="Link to 8. NPCs, Dialogue &amp; Mission Boards (IModNpcService)">#</a>
+    </h2>
+  <p>Provides full support for spawning animated NPCs with dialogue trees, branching choices, and functional quest boards:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModNpcService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterNpc</span>(<span class="hljs-params">ModNpcDefinition npc</span>)</span>;
+    <span class="hljs-function">Node3D <span class="hljs-title">SpawnNpc</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> npcId, Vector3 globalPosition, Transform3D? transform = <span class="hljs-literal">null</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OpenDialogue</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> npcId, Node3D player</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OpenMissionBoard</span>(<span class="hljs-params">ModMissionPanelDefinition board, Node3D player</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="example-quest-giver-npc-with-dialogue-amp-buttons">
+      Example: Quest Giver NPC with Dialogue &amp; Buttons
+      <a href="#example-quest-giver-npc-with-dialogue-amp-buttons" class="header-anchor" aria-label="Link to Example: Quest Giver NPC with Dialogue &amp; Buttons">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> dialogue = <span class="hljs-keyword">new</span> ModDialogueTree();
+dialogue.AddNode(<span class="hljs-keyword">new</span> ModDialogueNode
+{
+    NodeId = <span class="hljs-string">&quot;start&quot;</span>,
+    SpeakerName = <span class="hljs-string">&quot;Hotel Concierge&quot;</span>,
+    MessageText = <span class="hljs-string">&quot;Welcome to the Obsidian Wing. Are you looking for assignments?&quot;</span>,
+    Choices = <span class="hljs-keyword">new</span> List&lt;ModDialogueChoice&gt;
+    {
+        <span class="hljs-keyword">new</span> ModDialogueChoice
+        {
+            Text = <span class="hljs-string">&quot;View Available Missions&quot;</span>,
+            OnSelected = (player) =&gt; context.Npcs.OpenMissionBoard(missionBoard, player)
+        },
+        <span class="hljs-keyword">new</span> ModDialogueChoice
+        {
+            Text = <span class="hljs-string">&quot;Nothing for now, thanks.&quot;</span>,
+            ClosesDialogue = <span class="hljs-literal">true</span>
+        }
+    }
+});
+
+context.Npcs.RegisterNpc(<span class="hljs-keyword">new</span> ModNpcDefinition
+{
+    NpcId = <span class="hljs-string">&quot;obsidian_concierge&quot;</span>,
+    DisplayName = <span class="hljs-string">&quot;Obsidian Concierge&quot;</span>,
+    DialogueTree = dialogue,
+    InteractionRadius = <span class="hljs-number">3.0f</span>
+});</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="9-scenes-transitions-amp-secret-rooms-imodsceneservice">
+      9. Scenes, Transitions &amp; Secret Rooms (<code>IModSceneService</code>)
+      <a href="#9-scenes-transitions-amp-secret-rooms-imodsceneservice" class="header-anchor" aria-label="Link to 9. Scenes, Transitions &amp; Secret Rooms (IModSceneService)">#</a>
+    </h2>
+  <p>Allows mods to load Godot <code>.tscn</code> packed scenes, inject procedural room variations, and transition between levels:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModSceneService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterScene</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> sceneId, PackedScene scene, ModSceneCategory category = ModSceneCategory.Standard</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSecretRoom</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> secretRoomId, PackedScene roomScene, SecretRoomTrigger trigger = <span class="hljs-literal">null</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterRoomVariation</span>(<span class="hljs-params">RoomVariationDefinition variation</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">TransitionToScene</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> sceneId, SceneTransitionParameters parameters = <span class="hljs-literal">null</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">ReturnToPreviousScene</span>()</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="10-3d-entity-amp-node-factory-imodentityservice">
+      10. 3D Entity &amp; Node Factory (<code>IModEntityService</code>)
+      <a href="#10-3d-entity-amp-node-factory-imodentityservice" class="header-anchor" aria-label="Link to 10. 3D Entity &amp; Node Factory (IModEntityService)">#</a>
+    </h2>
+  <p>Safe utilities to construct Godot 3D nodes (Sprite3D, Area3D, CollisionShape3D, AnimatedSprite3D):</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModEntityService</span>
+{
+    <span class="hljs-function">Area3D <span class="hljs-title">CreateArea3D</span>(<span class="hljs-params">Vector3 boxExtents, Action&lt;Node3D&gt; onBodyEntered = <span class="hljs-literal">null</span>, Action&lt;Node3D&gt; onBodyExited = <span class="hljs-literal">null</span></span>)</span>;
+    <span class="hljs-function">CollisionShape3D <span class="hljs-title">CreateBoxCollision</span>(<span class="hljs-params">Vector3 size</span>)</span>;
+    <span class="hljs-function">Sprite3D <span class="hljs-title">CreateSprite3D</span>(<span class="hljs-params">Texture2D texture, <span class="hljs-built_in">float</span> pixelSize = <span class="hljs-number">0.01f</span>, <span class="hljs-built_in">bool</span> billboard = <span class="hljs-literal">true</span></span>)</span>;
+    <span class="hljs-function">AnimatedSprite3D <span class="hljs-title">CreateAnimatedSprite3D</span>(<span class="hljs-params">SpriteFrames frames, <span class="hljs-built_in">bool</span> billboard = <span class="hljs-literal">true</span></span>)</span>;
+    <span class="hljs-function">Node3D <span class="hljs-title">InstantiateScene</span>(<span class="hljs-params">PackedScene packedScene</span>)</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="11-custom-weapons-amp-combat-mechanics-imodweaponservice">
+      11. Custom Weapons &amp; Combat Mechanics (<code>IModWeaponService</code>)
+      <a href="#11-custom-weapons-amp-combat-mechanics-imodweaponservice" class="header-anchor" aria-label="Link to 11. Custom Weapons &amp; Combat Mechanics (IModWeaponService)">#</a>
+    </h2>
+  <p>Enables creating firearms, melee weapons, and custom combat tools with verified shop pricing:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModWeaponService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterWeapon</span>(<span class="hljs-params">ModWeaponDefinition weapon</span>)</span>;
+    <span class="hljs-function">ModWeaponDefinition <span class="hljs-title">GetWeapon</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> weaponId</span>)</span>;
+    <span class="hljs-function">IEnumerable&lt;ModWeaponDefinition&gt; <span class="hljs-title">GetAllWeapons</span>()</span>;
+}</code></pre>
+    </div>
+  <blockquote>
+<p><strong>Balance Note</strong>: Mod weapons with <code>ShopPrice == 0</code> or <code>IsFree == true</code> are automatically flagged by the Achievement Integrity Auditor as cheats.</p>
+</blockquote>
+<hr>
+
+    <h2 id="12-multiplayer-modding-architecture-imodmultiplayerservice">
+      12. Multiplayer Modding Architecture (<code>IModMultiplayerService</code>)
+      <a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="header-anchor" aria-label="Link to 12. Multiplayer Modding Architecture (IModMultiplayerService)">#</a>
+    </h2>
+  <p>Coordinates custom RPC channels, NPC states, and mission synchronization across multiplayer sessions:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModMultiplayerService</span>
+{
+    <span class="hljs-built_in">bool</span> IsMultiplayerActive { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-built_in">bool</span> IsServer { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-built_in">int</span> LocalPeerId { <span class="hljs-keyword">get</span>; }
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterPacketHandler</span>&lt;<span class="hljs-title">T</span>&gt;(<span class="hljs-params"><span class="hljs-built_in">string</span> channel, Action&lt;<span class="hljs-built_in">int</span>, T&gt; handler</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SendPacketToAll</span>&lt;<span class="hljs-title">T</span>&gt;(<span class="hljs-params"><span class="hljs-built_in">string</span> channel, T data, <span class="hljs-built_in">bool</span> reliable = <span class="hljs-literal">true</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SendPacketToServer</span>&lt;<span class="hljs-title">T</span>&gt;(<span class="hljs-params"><span class="hljs-built_in">string</span> channel, T data, <span class="hljs-built_in">bool</span> reliable = <span class="hljs-literal">true</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SyncNpcState</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> npcId, Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; state</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SyncMissionProgress</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> missionId, <span class="hljs-built_in">int</span> progress, MissionStatus status</span>)</span>;
+}</code></pre>
+    </div>
+  
         </div>
 
         <!-- Next / Previous Page Navigation -->
@@ -482,7 +679,7 @@ Node3D? anyModel = ModAssetLoader.Load3DModel(absoluteModelPath);</code></pre>
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li>
+        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li><li><a href="#7-interaction-system-imodinteractionservice" class="toc-link ">7. Interaction System (IModInteractionService)</a></li><li><a href="#example-interactive-secret-console" class="toc-link subheading">Example: Interactive Secret Console</a></li><li><a href="#8-npcs-dialogue-mission-boards-imodnpcservice" class="toc-link ">8. NPCs, Dialogue & Mission Boards (IModNpcService)</a></li><li><a href="#example-quest-giver-npc-with-dialogue-buttons" class="toc-link subheading">Example: Quest Giver NPC with Dialogue & Buttons</a></li><li><a href="#9-scenes-transitions-secret-rooms-imodsceneservice" class="toc-link ">9. Scenes, Transitions & Secret Rooms (IModSceneService)</a></li><li><a href="#10-3d-entity-node-factory-imodentityservice" class="toc-link ">10. 3D Entity & Node Factory (IModEntityService)</a></li><li><a href="#11-custom-weapons-combat-mechanics-imodweaponservice" class="toc-link ">11. Custom Weapons & Combat Mechanics (IModWeaponService)</a></li><li><a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="toc-link ">12. Multiplayer Modding Architecture (IModMultiplayerService)</a></li>
       </ul>
     </aside>
   </div>
