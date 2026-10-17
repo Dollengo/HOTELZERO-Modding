@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOTELZERO Extensible Mod Settings System — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="1. Declarative Architecture: Mods declare their settings during IMod.OnLoadIModContext context. The engine handles UI generation, layout, and event wiring.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="HOTELZERO Extensible Mod Settings System — HOTELZERO Modding">
+  <meta property="og:description" content="1. Declarative Architecture: Mods declare their settings during IMod.OnLoadIModContext context. The engine handles UI generation, layout, and event wiring.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link active">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>Systems & Configuration</span>
+            <span class="separator">/</span>
+            <span class="current">HOTELZERO Extensible Mod Settings System</span>
+          </nav>
+          <h1 class="article-title">HOTELZERO Extensible Mod Settings System</h1>
+          
+          <p class="article-lead">1. Declarative Architecture: Mods declare their settings during IMod.OnLoadIModContext context. The engine handles UI generation, layout, and event wiring.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>The HOTELZERO Modding Framework provides an extensible, declarative settings system that allows C# mods to define configurable options. The game automatically generates an interactive in-engine UI inside the Mod Manager, validates player inputs, clamps numeric boundaries, and persists configuration per-mod to disk.</p>
+<hr>
+
+    <h2 id="1-core-principles">
+      1. Core Principles
+      <a href="#1-core-principles" class="header-anchor" aria-label="Link to 1. Core Principles">#</a>
+    </h2>
+  <ol>
+<li><strong>Declarative Architecture</strong>: Mods declare their settings during <code>IMod.OnLoad(IModContext context)</code>. The engine handles UI generation, layout, and event wiring.</li>
+<li><strong>Type Safety &amp; Validation</strong>: All settings are strongly typed (<code>ModBoolSetting</code>, <code>ModTextSetting</code>, <code>ModNumericSetting</code>, <code>ModChoiceSetting</code>) with built-in constraints (character filters, regex, min/max ranges, options lists).</li>
+<li><strong>Per-Mod Isolation</strong>: Settings are saved in a structured JSON database keyed by mod ID (<code>mod_settings.json</code>), ensuring zero namespace collisions.</li>
+<li><strong>Match Safety</strong>: Settings editing is guarded by <code>IModSettingsService.IsEditable</code>. Modifications are permitted only from the <strong>Main Menu</strong> to prevent mid-game state desynchronization and multiplayer exploits.</li>
+<li><strong>Full Accessibility</strong>: The generated settings UI supports mouse, keyboard navigation (<code>Space</code>, <code>Enter</code>, arrow keys), and gamepad controls without breaking menu focus flow.</li>
+</ol>
+<hr>
+
+    <h2 id="2-available-setting-types">
+      2. Available Setting Types
+      <a href="#2-available-setting-types" class="header-anchor" aria-label="Link to 2. Available Setting Types">#</a>
+    </h2>
+  
+    <div class="table-wrapper">
+      <table>
+        <thead><tr>
+<th>Setting Class</th>
+<th>UI Control</th>
+<th>Description</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td><code>ModBoolSetting</code></td>
+<td><code>CheckBox</code></td>
+<td>Simple toggle for boolean features (e.g. enabling kinetic effects).</td>
+</tr>
+<tr>
+<td><code>ModTextSetting</code></td>
+<td><code>LineEdit</code></td>
+<td>Text input supporting live character filtering, regex validation, and max length.</td>
+</tr>
+<tr>
+<td><code>ModNumericSetting</code></td>
+<td><code>SpinBox</code></td>
+<td>Integer or floating-point number with automatic clamping between <code>MinValue</code> and <code>MaxValue</code>.</td>
+</tr>
+<tr>
+<td><code>ModChoiceSetting</code></td>
+<td><code>OptionButton</code></td>
+<td>Dropdown menu allowing selection from a predefined list of valid options.</td>
+</tr>
+</tbody>
+      </table>
+    </div>
+  <hr>
+
+    <h2 id="3-registering-settings-in-c">
+      3. Registering Settings in C#
+      <a href="#3-registering-settings-in-c" class="header-anchor" aria-label="Link to 3. Registering Settings in C#">#</a>
+    </h2>
+  <p>Settings are typically registered in your mod&#39;s <code>OnLoad</code> lifecycle method:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> System.Collections.Generic;
+<span class="hljs-keyword">using</span> HotelZero.Modding;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MyMod</span> : <span class="hljs-title">IMod</span>
+{
+    <span class="hljs-keyword">private</span> IModContext _context;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
+    {
+        _context = context;
+
+        <span class="hljs-keyword">var</span> settings = <span class="hljs-keyword">new</span> List&lt;ModSettingDefinition&gt;
+        {
+            <span class="hljs-comment">// 1. Boolean Toggle</span>
+            <span class="hljs-keyword">new</span> ModBoolSetting(
+                key: <span class="hljs-string">&quot;enable_hud_overlay&quot;</span>,
+                displayName: <span class="hljs-string">&quot;Enable HUD Overlay&quot;</span>,
+                defaultValue: <span class="hljs-literal">true</span>,
+                description: <span class="hljs-string">&quot;Toggles the custom tactical HUD element.&quot;</span>
+            ),
+
+            <span class="hljs-comment">// 2. Text Input with Character &amp; Regex Constraints</span>
+            <span class="hljs-keyword">new</span> ModTextSetting(
+                key: <span class="hljs-string">&quot;player_callsign&quot;</span>,
+                displayName: <span class="hljs-string">&quot;Tactical Callsign&quot;</span>,
+                defaultValue: <span class="hljs-string">&quot;Viper-1&quot;</span>,
+                description: <span class="hljs-string">&quot;Radio callsign (alphanumeric and underscores only, max 16 chars).&quot;</span>,
+                allowedCharactersRegex: <span class="hljs-string">@&quot;^[a-zA-Z0-9_]*{{ARTICLE_CONTENT}}quot;</span>,
+                maxLength: <span class="hljs-number">16</span>
+            ),
+
+            <span class="hljs-comment">// 3. Numeric Setting with Clamped Range (e.g. 10 to 20)</span>
+            <span class="hljs-keyword">new</span> ModNumericSetting(
+                key: <span class="hljs-string">&quot;battery_capacity&quot;</span>,
+                displayName: <span class="hljs-string">&quot;Battery Capacity&quot;</span>,
+                defaultValue: <span class="hljs-number">15.0f</span>,
+                minValue: <span class="hljs-number">10.0f</span>,
+                maxValue: <span class="hljs-number">20.0f</span>,
+                step: <span class="hljs-number">1.0f</span>,
+                description: <span class="hljs-string">&quot;Overdrive battery storage (clamped between 10.0 and 20.0 units).&quot;</span>
+            ),
+
+            <span class="hljs-comment">// 4. Multiple Choice Dropdown</span>
+            <span class="hljs-keyword">new</span> ModChoiceSetting(
+                key: <span class="hljs-string">&quot;crosshair_style&quot;</span>,
+                displayName: <span class="hljs-string">&quot;Crosshair Style&quot;</span>,
+                options: <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;Dot&quot;</span>, <span class="hljs-string">&quot;Cross&quot;</span>, <span class="hljs-string">&quot;Circle&quot;</span>, <span class="hljs-string">&quot;Dynamic&quot;</span> },
+                defaultOption: <span class="hljs-string">&quot;Dynamic&quot;</span>,
+                description: <span class="hljs-string">&quot;Visual reticle design rendered in first-person mode.&quot;</span>
+            )
+        };
+
+        <span class="hljs-comment">// Register with the game settings service</span>
+        context.Settings.RegisterSettings(context.Manifest.Id, settings);
+
+        <span class="hljs-comment">// Listen for player changes</span>
+        context.Settings.SettingChanged += OnSettingChanged;
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnSettingChanged</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId, <span class="hljs-built_in">string</span> key, <span class="hljs-built_in">object</span> newValue</span>)</span>
+    {
+        <span class="hljs-keyword">if</span> (modId != _context.Manifest.Id) <span class="hljs-keyword">return</span>;
+
+        _context.Logger.Info(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Setting &#x27;<span class="hljs-subst">{key}</span>&#x27; updated to: <span class="hljs-subst">{newValue}</span>&quot;</span>);
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span>
+    {
+        <span class="hljs-keyword">if</span> (_context != <span class="hljs-literal">null</span>)
+        {
+            _context.Settings.SettingChanged -= OnSettingChanged;
+        }
+    }
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="4-reading-settings-at-runtime">
+      4. Reading Settings at Runtime
+      <a href="#4-reading-settings-at-runtime" class="header-anchor" aria-label="Link to 4. Reading Settings at Runtime">#</a>
+    </h2>
+  <p>You can query current values at any time using <code>context.Settings.GetValue&lt;T&gt;</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// Reading a boolean</span>
+<span class="hljs-built_in">bool</span> hudEnabled = _context.Settings.GetValue&lt;<span class="hljs-built_in">bool</span>&gt;(_context.Manifest.Id, <span class="hljs-string">&quot;enable_hud_overlay&quot;</span>);
+
+<span class="hljs-comment">// Reading a string</span>
+<span class="hljs-built_in">string</span> callsign = _context.Settings.GetValue&lt;<span class="hljs-built_in">string</span>&gt;(_context.Manifest.Id, <span class="hljs-string">&quot;player_callsign&quot;</span>);
+
+<span class="hljs-comment">// Reading a float (automatically clamped to [10.0, 20.0])</span>
+<span class="hljs-built_in">float</span> capacity = _context.Settings.GetValue&lt;<span class="hljs-built_in">float</span>&gt;(_context.Manifest.Id, <span class="hljs-string">&quot;battery_capacity&quot;</span>);
+
+<span class="hljs-comment">// Reading a choice</span>
+<span class="hljs-built_in">string</span> reticle = _context.Settings.GetValue&lt;<span class="hljs-built_in">string</span>&gt;(_context.Manifest.Id, <span class="hljs-string">&quot;crosshair_style&quot;</span>);</code></pre>
+    </div>
+  <p>If the player has not customized a value, <code>GetValue&lt;T&gt;</code> returns the <code>defaultValue</code> defined in the setting definition.</p>
+<hr>
+
+    <h2 id="5-input-validation-amp-clamping-behavior">
+      5. Input Validation &amp; Clamping Behavior
+      <a href="#5-input-validation-amp-clamping-behavior" class="header-anchor" aria-label="Link to 5. Input Validation &amp; Clamping Behavior">#</a>
+    </h2>
+  
+    <h3 id="numeric-clamp-modnumericsetting">
+      Numeric Clamp (<code>ModNumericSetting</code>)
+      <a href="#numeric-clamp-modnumericsetting" class="header-anchor" aria-label="Link to Numeric Clamp (ModNumericSetting)">#</a>
+    </h3>
+  <ul>
+<li>If a player or script attempts to assign a value below <code>MinValue</code> or above <code>MaxValue</code>, the service automatically clamps the value to the boundary:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">Value = 5.0f   --&gt; Clamped to 10.0f
+Value = 25.0f  --&gt; Clamped to 20.0f</code></pre>
+    </div>
+  </li>
+<li>The in-game <code>SpinBox</code> respects these boundaries directly and will not allow the user to increment or scroll outside this range.</li>
+</ul>
+
+    <h3 id="text-filtering-modtextsetting">
+      Text Filtering (<code>ModTextSetting</code>)
+      <a href="#text-filtering-modtextsetting" class="header-anchor" aria-label="Link to Text Filtering (ModTextSetting)">#</a>
+    </h3>
+  <ul>
+<li><code>AllowedCharactersRegex</code>: If specified, the text box filters invalid keystrokes in real time.</li>
+<li><code>MaxLength</code>: Input longer than <code>MaxLength</code> is automatically truncated.</li>
+</ul>
+<hr>
+
+    <h2 id="6-persistence-amp-file-storage">
+      6. Persistence &amp; File Storage
+      <a href="#6-persistence-amp-file-storage" class="header-anchor" aria-label="Link to 6. Persistence &amp; File Storage">#</a>
+    </h2>
+  <p>Settings are saved in the game&#39;s user data directory upon modification:</p>
+<ul>
+<li><strong>Windows</strong>: <code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\metadata\mod_settings.json</code></li>
+<li><strong>Linux</strong>: <code>~/.local/share/godot/app_userdata/HOTELZERO/Mods/metadata/mod_settings.json</code></li>
+<li><strong>macOS</strong>: <code>~/Library/Application Support/Godot/app_userdata/HOTELZERO/Mods/metadata/mod_settings.json</code></li>
+</ul>
+
+    <h3 id="json-structure-example">
+      JSON Structure Example
+      <a href="#json-structure-example" class="header-anchor" aria-label="Link to JSON Structure Example">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">json</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;modding_showcase&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;enable_kinetic_jump&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;battery_capacity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">15.0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;custom_radio_tag&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ECHO_01&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tactical_lighting_mod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;flashlight_intensity&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1.8</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;color_mode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;WarmWhite&quot;</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div>
+  <hr>
+
+    <h2 id="7-in-game-ui-amp-expandable-cards">
+      7. In-Game UI &amp; Expandable Cards
+      <a href="#7-in-game-ui-amp-expandable-cards" class="header-anchor" aria-label="Link to 7. In-Game UI &amp; Expandable Cards">#</a>
+    </h2>
+  <p>Inside the <strong>Mod Manager</strong> menu:</p>
+<ol>
+<li>Each mod card (<code>sample_mod.tscn</code>) contains an expandable arrow icon (<code>Arrow</code>).</li>
+<li>Clicking the arrow (or pressing <code>Enter</code>/<code>Right Arrow</code> when focused) rotates the arrow from <strong>90°</strong> (collapsed) to <strong>-90°</strong> (expanded).</li>
+<li>The card dynamically animates its height from standard (89.77px) to include all settings controls, smoothly shifting all subsequent mod cards downwards without overlapping.</li>
+<li>Collapsing the card (clicking again or pressing <code>Left Arrow</code>) returns it to standard height and smoothly repositions the list.</li>
+<li>All UI controls support gamepad stick/d-pad navigation and trigger focus events cleanly.</li>
+</ol>
+<hr>
+
+    <h2 id="8-in-match-lock-guard">
+      8. In-Match Lock Guard
+      <a href="#8-in-match-lock-guard" class="header-anchor" aria-label="Link to 8. In-Match Lock Guard">#</a>
+    </h2>
+  <p>To maintain simulation stability and prevent multiplayer cheating, <code>ModSettingsService.IsEditable</code> is set to <code>false</code> whenever a match is loaded or running:</p>
+<ul>
+<li>Mod configuration changes are rejected while <code>IsEditable == false</code>.</li>
+<li>Any attempt to write settings while in-game logs a warning: <code>[MODS][WARN] Edição de configurações bloqueada fora do Menu Principal para o mod &#39;{modId}&#39;.</code></li>
+<li>Players must adjust mod settings from the <strong>Main Menu</strong> before embarking into an active hotel run.</li>
+</ul>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/commands/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Chat Commands</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/graphics/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Graphics & Visual Profiles</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#1-core-principles" class="toc-link ">1. Core Principles</a></li><li><a href="#2-available-setting-types" class="toc-link ">2. Available Setting Types</a></li><li><a href="#3-registering-settings-in-c" class="toc-link ">3. Registering Settings in C#</a></li><li><a href="#4-reading-settings-at-runtime" class="toc-link ">4. Reading Settings at Runtime</a></li><li><a href="#5-input-validation-clamping-behavior" class="toc-link ">5. Input Validation & Clamping Behavior</a></li><li><a href="#numeric-clamp-modnumericsetting" class="toc-link subheading">Numeric Clamp (ModNumericSetting)</a></li><li><a href="#text-filtering-modtextsetting" class="toc-link subheading">Text Filtering (ModTextSetting)</a></li><li><a href="#6-persistence-file-storage" class="toc-link ">6. Persistence & File Storage</a></li><li><a href="#json-structure-example" class="toc-link subheading">JSON Structure Example</a></li><li><a href="#7-in-game-ui-expandable-cards" class="toc-link ">7. In-Game UI & Expandable Cards</a></li><li><a href="#8-in-match-lock-guard" class="toc-link ">8. In-Match Lock Guard</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

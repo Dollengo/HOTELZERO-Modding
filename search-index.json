@@ -1,0 +1,1199 @@
+[
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "HOTELZERO Modding Documentation & API Reference",
+    "category": "Getting Started",
+    "url": "/",
+    "content": "Welcome to the official HOTELZERO Modding Guide and API Documentation . HOTELZERO features a modular, secure, and extensible modding architecture designed for Godot 4.x .NET 8 C . This framework empowers creators to build everything from subtle visual overhauls to deep gameplay mechanics, custom enemies, procedural generation hooks, and unique weapons—all without requiring access to the game's internal source code or proprietary cryptographic assets. ---"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "Key Features of the Modding System",
+    "category": "Getting Started",
+    "url": "/#key-features-of-the-modding-system",
+    "content": "1. Zero-Configuration .zip Packages : Players install mods simply by placing .zip archives into user://Mods/ . The engine handles inspection, validation, extraction, and loading automatically. 2. Deep Extensibility : Extend or replace mechanics through typed hook interfaces IStaminaHook , IJumpHook , IMovementHook , ICombatHook , IEnemyHook , ILevelGenHook , IGameEventHook . 3. Asset & Resource Loading : Load textures, audio OGG/MP3/WAV , and 3D models GLTF/GLB at runtime into game scenes safely. 4. Achievement Integrity Protection : Protects game accomplishments using an automated 5-tier classification algorithm Cosmetic , CompatibleContent , GameplayImpact , CheatOrTamper , Unverifiable . Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator DangerIcon with clear explanatory tooltips. 5. Session-Level Integrity : Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements. 6. Native Menu Integration : Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips. ---"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "Directory Layout for Players",
+    "category": "Getting Started",
+    "url": "/#directory-layout-for-players",
+    "content": "Mods are stored in the user data directory: - Windows : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\ - Linux : ~/.local/share/godot/app userdata/HOTELZERO/Mods/ - macOS : ~/Library/Application Support/Godot/app userdata/HOTELZERO/Mods/ text user://Mods/ ├── ModdingShowcase.zip ├── ModdingDeveloperToolsDemo.zip ├── Installed/ │ ├── modding showcase/ │ └── modding devtools demo/ ├── metadata/ │ ├── installed cache.json │ ├── enabled mods.json │ ├── mod settings.json │ ├── input bindings.json │ └── session world snapshot.json └── logs/ └── modding.log ---"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "Documentation Roadmap",
+    "category": "Getting Started",
+    "url": "/#documentation-roadmap",
+    "content": "| Guide | Description | |---|---| | Modding Toolkit CLI file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/TOOLKIT.md | Official developer CLI tool hzmod : creation, validation, build, pack, and in-game diagnostics | | Getting Started file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GETTING STARTED.md | Step-by-step tutorial to create and package your first mod | | Mod Structure file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/MOD STRUCTURE.md | .zip archive layout, mod.json schema, and SemVer specifications | | API Reference file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/API REFERENCE.md | Full C public API specifications, namespaces, and types | | Mod Settings System file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/MOD SETTINGS.md | Extensible per-mod configuration, typed settings bool, text, numeric, choice , and dynamic UI | | Graphics Modding API file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GRAPHICS MODDING.md | Lighting profiles, bloom, ACES tonemapper, volumetric fog, and shader/material overrides | | Steam Workshop UGC file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/STEAM WORKSHOP.md | Subscriptions, download tracking, auto-staging, and publishing via hzmod | | Gameplay Modding file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GAMEPLAY MODDING.md | Player locomotion, jumping, stamina modifiers, and combat logic | | Enemies & AI file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/ENEMIES AND AI.md | Custom enemy behavior, boss attacks, and stat multipliers | | Items & Abilities file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/ITEMS AND ABILITIES.md | Custom weapons, equipment stats, and item drops | | Maps & Procedural Gen file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/MAPS AND PROCEDURAL GENERATION.md | Room generation interception, floor themes, and corridor layouts | | Story & Events file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/STORY AND EVENTS.md | Game lifecycle events, triggers, and quest narratives | | Assets & Resources file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/ASSETS AND RESOURCES.md | Importing textures, 3D models, sound effects, and shaders safely | | UI & Input file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/UI AND INPUT.md | HUD elements, controller device glyphs, and menu transitions | | Chat Commands file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/CHAT COMMANDS.md | Custom chat commands, standard / syntax, quote parsing, and contextual autocomplete | | Input Actions & Rebinding file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/INPUT ACTIONS AND REBINDING.md | Custom Godot InputMap actions, keyboard/joypad rebinding, and persistence | | Hooks & Overrides file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/HOOKS AND OVERRIDES.md | Interception points, priority ordering, and replacing vanilla mechanics | | Load Order & Dependencies file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/LOAD ORDER AND DEPENDENCIES.md | Declaring dependencies, version constraints, and conflict resolution | | Security Model file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/SECURITY.md | Path traversal protection, Zip Bomb safeguards, and sandboxing rules | | Achievements & Eligibility file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/ACHIEVEMENTS AND ELIGIBILITY.md | Anti-tamper inspection, per-session integrity, and justification tooltips | | Save Data & Mod Persistence file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/SAVE DATA AND MOD PERSISTENCE.md | World snapshots, room alterations, and future floor restore compatibility | | Compatibility file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/COMPATIBILITY.md | Engine API versioning, deprecation policies, and migration notes | | Troubleshooting file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/TROUBLESHOOTING.md | Common errors, log inspections, and debugging workflows | | Changelog file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/CHANGELOG.md | Historical version tracking of the Modding API | | Official Modding License HZML file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/LICENSE HZML.txt | Official HOTELZERO Modding License terms required for all mods | ---"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "Official Remote Repository",
+    "category": "Getting Started",
+    "url": "/#official-remote-repository",
+    "content": "This documentation and sample code is maintained independently at: https://github.com/Dollengo/HOTELZERO-Modding.git"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "Getting Started: Creating Your First HOTELZERO Mod",
+    "category": "Getting Started",
+    "url": "/getting-started/",
+    "content": "Welcome to the beginner's guide for creating, building, and installing mods for HOTELZERO . This tutorial walks you through everything you need to know to scaffold a simple, working mod template, customize its behavior, and test it immediately by running the game directly from the Godot Engine Editor . ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "1. Prerequisites",
+    "category": "Getting Started",
+    "url": "/getting-started/#1-prerequisites",
+    "content": "Before you start, make sure you have: 1. .NET 8.0 SDK installed Download .NET 8.0 SDK https://dotnet.microsoft.com/download/dotnet/8.0 . 2. Godot Engine 4.x with .NET C support. 3. The HOTELZERO project repository open on your computer. ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "2. Recommended Method: Using the HOTELZERO Modding Toolkit (hzmod)",
+    "category": "Getting Started",
+    "url": "/getting-started/#2-recommended-method-using-the-hotelzero-modding-toolkit-hzmod",
+    "content": "The fastest and most reliable way to start modding is with the official HOTELZERO Modding Toolkit CLI . It automatically configures dependencies, generates compliant manifests with the official HZML license, and compiles and deploys your mod directly to Godot's mod directory in a single command."
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "How to Run the Toolkit CLI",
+    "category": "Getting Started",
+    "url": "/getting-started/#how-to-run-the-toolkit-cli",
+    "content": "From a terminal in the root directory of the HOTELZERO repository, you can invoke the toolkit directly with: powershell"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "Windows PowerShell",
+    "category": "Getting Started",
+    "url": "/getting-started/#windows-powershell",
+    "content": "dotnet run --project HOTELZERO Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- <command> options Optional Tip: You can alias this command to hzmod in your terminal for faster typing : powershell Set-Alias hzmod \"dotnet run --project D:\\Projetos\\Godot\\HOTELZERO\\HOTELZERO Modding\\tools\\HOTELZERO-Modding-Toolkit\\HotelZero.Modding.Toolkit.csproj --\" ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "Step 1: Scaffold a New Mod Template",
+    "category": "Getting Started",
+    "url": "/getting-started/#step-1-scaffold-a-new-mod-template",
+    "content": "To create a brand-new, ready-to-compile mod project: powershell dotnet run --project HOTELZERO Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- new MyFirstMod --id my first mod --author \"YourName\" --template gameplay This immediately creates a my first mod/ directory with the following structure: text my first mod/ ├── mod.json Manifest metadata pre-configured with HZML v1.0 ├── LICENSE.txt Official HOTELZERO Modding License required ├── my first mod.csproj C project referencing HotelZero.ModAPI.dll ├── README.md Project documentation ├── icon.png Default mod icon └── src/ └── ModEntry.cs Main C lifecycle logic IMod ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "Step 2: Understanding the Template Files",
+    "category": "Getting Started",
+    "url": "/getting-started/#step-2-understanding-the-template-files",
+    "content": "1. mod.json : The manifest file identifies your mod to the engine: json { \"id\": \"my first mod\", \"name\": \"MyFirstMod\", \"version\": \"1.0.0\", \"min api version\": \"1.0.0\", \"game version\": \"0.1. \", \"description\": \"Custom mod created with the HOTELZERO Modding Toolkit.\", \"author\": \"YourName\", \"icon\": \"icon.png\", \"entry dll\": \"assemblies/my first mod.dll\", \"entry class\": \"my first mod.ModEntry\", \"license id\": \"HZML\", \"license version\": \"1.0\", \"achievement category\": \"GameplayImpact\" } > Important : All HOTELZERO mods must specify \"license id\": \"HZML\" and \"license version\": \"1.0\" . 2. LICENSE.txt : Contains the full terms of the official HOTELZERO Modding License HZML v1.0 . The toolkit automatically copies this file into your mod folder. 3. src/ModEntry.cs : The entry point implementing IMod . The generated file looks like this: csharp using HotelZero.Modding; namespace my first mod { public class ModEntry : IMod { private IModContext context; public void OnLoad IModContext context { context = context; context.Logger.Info \"MyFirstMod initialized successfully!\" ; // Register a chat command: /hello var cmd = new ModCommand { Name = \"hello\", Description = \"Greeting command from MyFirstMod.\", Category = \"General\", ModId = context.Manifest.Id, Handler = ctx => { string caller = ctx.GetArg 0, \"Survivor\" ; ctx.SendReply $\" MyFirstMod Welcome to HOTELZERO, {caller}!\" ; return true; } }; context.Commands.RegisterCommand cmd ; } public void OnUnload { context?.Commands.UnregisterCommandsForMod context.Manifest.Id ; } } } ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "Step 3: Install the Mod Directly into the Game",
+    "category": "Getting Started",
+    "url": "/getting-started/#step-3-install-the-mod-directly-into-the-game",
+    "content": "The toolkit has a built-in install command that performs all compilation, packaging, and staging automatically: powershell dotnet run --project HOTELZERO Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- install ./my first mod This single command: 1. Validates mod.json syntax and HZML license presence. 2. Compiles your C code into assemblies/my first mod.dll . 3. Packages everything into my first mod.zip . 4. Installs the .zip directly into Godot's user mods directory: - Windows : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\MyFirstMod.zip - Linux : ~/.local/share/godot/app userdata/HOTELZERO/Mods/MyFirstMod.zip 5. Clears any stale cache so the game recognizes your changes immediately. ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "Step 4: Testing Your Mod Inside Godot",
+    "category": "Getting Started",
+    "url": "/getting-started/#step-4-testing-your-mod-inside-godot",
+    "content": "1. Open the project in the Godot Editor . 2. Press F5 or click the Play button in the top-right corner to run the game. 3. In the Main Menu, click MODS : - You will see MyFirstMod listed with its checkmark enabled. - Hovering over the item or selecting it reveals the description and author details. 4. Start a game match. 5. Press T or Enter to open the in-game chat, type: text /hello Explorer 6. Press Enter. The chat will immediately reply: text MyFirstMod Welcome to HOTELZERO, Explorer! You have now created, compiled, and verified your first C gameplay mod! ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "3. Alternative: Manual Creation (Asset / Pure Cosmetic Mods)",
+    "category": "Getting Started",
+    "url": "/getting-started/#3-alternative-manual-creation-asset-pure-cosmetic-mods",
+    "content": "If you are only creating a texture replacement, audio mod, or cosmetic overhaul that doesn't need C code: 1. Create a workspace folder: MyCosmeticMod/ . 2. Add your custom textures or audio under an assets/ subfolder. 3. Copy HOTELZERO Modding/LICENSE HZML.txt into your folder and name it LICENSE.txt . 4. Create mod.json : json { \"id\": \"my cosmetic mod\", \"name\": \"My Cosmetic Overhaul\", \"version\": \"1.0.0\", \"license id\": \"HZML\", \"license version\": \"1.0\", \"author\": \"YourName\", \"description\": \"Custom visual corridor overhaul.\", \"achievement category\": \"Cosmetic\" } 5. Compress the contents of MyCosmeticMod/ into MyCosmeticMod.zip . 6. Copy MyCosmeticMod.zip to: - %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\ 7. Launch the game in Godot F5 to test. Pure cosmetic mods leave Steam achievements fully enabled . ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "4. Next Steps & Advanced Topics",
+    "category": "Getting Started",
+    "url": "/getting-started/#4-next-steps-advanced-topics",
+    "content": "Now that you know how to create and install mods, explore the advanced features of the HOTELZERO Modding API: - Custom Mod Settings UI file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/MOD SETTINGS.md : Add interactive checkboxes, sliders with min/max clamps , and text boxes to the in-game mod menu. - Graphics Modding API file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GRAPHICS MODDING.md : Customize ACES tone mapping, bloom, exposure, and atmospheric volumetric fog. - Chat Commands & Autocomplete file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/CHAT COMMANDS.md : Build multi-parameter contextual chat commands with argument suggestions. - Gameplay Modding file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GAMEPLAY MODDING.md : Hook into player jumping, stamina depletion, locomotion, and enemy AI. - Steam Workshop file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/STEAM WORKSHOP.md : Publish your creation to the Steam Workshop using the toolkit."
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "category": "Getting Started",
+    "url": "/toolkit/",
+    "content": "The HOTELZERO Modding Toolkit hzmod is the official standalone command-line developer suite for authoring, compiling, validating, packaging, diagnosing, and testing C mods for HOTELZERO without requiring access to the game's private source code. ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "1. System Requirements & Installation",
+    "category": "Getting Started",
+    "url": "/toolkit/#1-system-requirements-installation",
+    "content": "- Runtime : .NET 8.0 SDK https://dotnet.microsoft.com/download/dotnet/8.0 or higher. - Operating System : Windows 10/11, Linux x64 , or macOS Apple Silicon/Intel . - Game Engine : Godot Engine 4.x with .NET C support."
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Running hzmod Directly (Recommended)",
+    "category": "Getting Started",
+    "url": "/toolkit/#running-hzmod-directly-recommended",
+    "content": "You can invoke the CLI toolkit directly from anywhere within the repository without building or setting up aliases first: bash dotnet run --project HOTELZERO Modding/tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.csproj -- <command> options"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Or Building a Standalone Executable",
+    "category": "Getting Started",
+    "url": "/toolkit/#or-building-a-standalone-executable",
+    "content": "Navigate to HOTELZERO Modding/tools/HOTELZERO-Modding-Toolkit/ and run: bash dotnet build HotelZero.Modding.Toolkit.csproj -c Release This produces bin/Release/net8.0/hzmod.dll or hzmod.exe on Windows . You can alias hzmod in your terminal: bash"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Windows PowerShell (alias to toolkit binary)",
+    "category": "Getting Started",
+    "url": "/toolkit/#windows-powershell-alias-to-toolkit-binary",
+    "content": "Set-Alias hzmod \"%USERPROFILE%\\path\\to\\HOTELZERO Modding\\tools\\HOTELZERO-Modding-Toolkit\\bin\\Release\\net8.0\\hzmod.exe\""
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Bash / Zsh",
+    "category": "Getting Started",
+    "url": "/toolkit/#bash-zsh",
+    "content": "alias hzmod=\"dotnet /path/to/HOTELZERO Modding/tools/HOTELZERO-Modding-Toolkit/bin/Release/net8.0/hzmod.dll\" ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "2. Command Reference",
+    "category": "Getting Started",
+    "url": "/toolkit/#2-command-reference",
+    "content": "| Command | Syntax | Description | |---|---|---| | detect | hzmod detect --game-path <path> | Locates and validates the local HOTELZERO installation, game version, and mod directory. | | new | hzmod new <Name> --id <id> --author <name> --template <gameplay\\|tools> | Generates a compilable, ready-to-build mod project from official templates. | | validate | hzmod validate path | Validates mod.json , checks required files, SemVer syntax, and anti-tamper classification. | | build | hzmod build path --release\\|--debug | Compiles the mod's C project using dotnet build with compiler error line reporting. | | pack | hzmod pack path --output <archive.zip> | Compiles and packages the mod into an official .zip ready for distribution. | | install | hzmod install path --game-path <path> | Compiles, packages, and deploys the mod directly into user://Mods/ , invalidating cache. | | diag | hzmod diag --game-path <path> | Prints real-time diagnostics: installed mods, session persistence snapshot, input bindings. | | logs | hzmod logs --level <INFO\\|WARN\\|ERROR> --mod <id> | Tails and filters the official modding.log file with severity and mod ID filters. | | check-achievements | hzmod check-achievements path | Evaluates manifest permissions and capabilities to predict achievement classification. | | test | hzmod test | Runs the automated test suite verifying all toolkit subsystems and sample mods. | ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "3. Detecting HOTELZERO Installation",
+    "category": "Getting Started",
+    "url": "/toolkit/#3-detecting-hotelzero-installation",
+    "content": "The toolkit automatically discovers the game by probing well-known directories: bash hzmod detect Output: text HOTELZERO installation detected at: 'D:\\Games\\HOTELZERO' Game Version: 0.2.5.0 API Version: 1.0.0 Mods Folder: %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods If your installation is in a custom folder: bash hzmod detect --game-path \"D:\\Games\\HOTELZERO\" ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "4. Creating a New Mod Project",
+    "category": "Getting Started",
+    "url": "/toolkit/#4-creating-a-new-mod-project",
+    "content": "To scaffold a complete, compilable mod: bash hzmod new SuperLantern --id super lantern --author \"Alice\" --template gameplay This generates: text super lantern/ ├── mod.json ├── super lantern.csproj ├── README.md ├── icon.png ├── src/ │ └── ModEntry.cs └── assemblies/ The generated project is immediately compilable out of the box against HotelZero.ModAPI.dll . ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "5. Development Workflow: Build, Pack, & Install",
+    "category": "Getting Started",
+    "url": "/toolkit/#5-development-workflow-build-pack-install",
+    "content": ""
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Step 1: Validate Project",
+    "category": "Getting Started",
+    "url": "/toolkit/#step-1-validate-project",
+    "content": "bash hzmod validate ./super lantern Verifies required fields, SemVer format, entry DLL configuration, and anti-tamper permissions."
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Step 2: Compile C# Assembly",
+    "category": "Getting Started",
+    "url": "/toolkit/#step-2-compile-c-assembly",
+    "content": "bash hzmod build ./super lantern Compiles src/ .cs and outputs assemblies/super lantern.dll ."
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Step 3: Fast Install for Testing",
+    "category": "Getting Started",
+    "url": "/toolkit/#step-3-fast-install-for-testing",
+    "content": "bash hzmod install ./super lantern This single command: 1. Validates the project. 2. Compiles super lantern.csproj . 3. Packages super lantern.zip . 4. Copies the archive to user://Mods/SuperLantern.zip . 5. Removes any cached extraction in user://Mods/Installed/super lantern/ so the game unpacks the fresh build. ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "6. In-Game Developer Console (/dev)",
+    "category": "Getting Started",
+    "url": "/toolkit/#6-in-game-developer-console-dev",
+    "content": "HOTELZERO features a privileged in-game diagnostic console activated when launching with --dev-console or running in a debug development build: In chat press T or Enter : - /dev mods : Lists all loaded mods, versions, states, and entrypoint types. - /dev commands : Lists registered mod commands and parameter syntax hints. - /dev inputs : Inspects registered custom input actions, current keybindings, and gamepad buttons. - /dev achievements : Displays current session achievement eligibility and exact disqualification reasons. - /dev snapshot : Inspects active world snapshot metadata and world-altering mod flags. - /dev autocomplete <query> : Tests autocomplete suggestion providers for the given query. ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "7. Verifying Achievement Eligibility",
+    "category": "Getting Started",
+    "url": "/toolkit/#7-verifying-achievement-eligibility",
+    "content": "Before releasing a mod, evaluate how the engine's integrity system will classify it: bash hzmod check-achievements ./super lantern Output for a gameplay mod: text Achievement Eligibility Evaluation for: 'Super Lantern' - Observed Category: GameplayImpact - Achievement Status: DISQUALIFIED DangerIcon visible - Official Justification: Mod modifies player survival mechanics or balance. ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "8. Automated Testing",
+    "category": "Getting Started",
+    "url": "/toolkit/#8-automated-testing",
+    "content": "Run the toolkit's test suite at any time to verify system integrity: bash hzmod test Verifies game detection, project templating, compilation, ZIP packaging, official sample validation, and anti-tamper detection."
+  },
+  {
+    "title": "Developer Kit Download",
+    "section": "Developer Kit Download",
+    "category": "Getting Started",
+    "url": "/download/",
+    "content": "<p>To start creating mods for HOTELZERO, you only need the official development kit, which includes the C SDK contracts, the <code>hzmod</code> CLI toolkit, and reference examples. <strong>You do not need to download the documentation website source code or web dependencies.</strong></p> <h2>Option 1: Quick Download Bundle Standalone ZIP </h2> <p>Download the standalone developer distribution package containing the complete SDK, toolkit binaries, and offline reference guides:</p> <div class=\"callout tip\"> <div class=\"callout-title\">Official Developer Bundle</div> <p>Download <strong>HOTELZERO Modding SDK.zip</strong> containing:</p> <ul> <li><code>lib/HotelZero.ModAPI.dll</code> & <code>lib/GodotSharp.dll</code></li> <li><code>tools/HOTELZERO-Modding-Toolkit/</code> hzmod CLI </li> <li><code>examples/</code> ModdingShowcase, DevToolsDemo, RetroHotel </li> <li>Offline Markdown Documentation Guides</li> </ul> <p style=\"margin-top: 1rem;\"> <a href=\"https://github.com/Dollengo/HOTELZERO Modding/archive/refs/heads/main.zip\" class=\"nav-action-btn primary\" target=\" blank\" rel=\"noopener\">Download Official Repository ZIP main </a> </p> </div> <h2>Option 2: Clone via Git Recommended for Modders </h2> <p>If you have Git installed, clone the official repository directly:</p> <div class=\"code-block-wrapper\"> <div class=\"code-header\"><span class=\"code-lang\">bash</span><button class=\"copy-btn\">Copy</button></div> <pre><code class=\"hljs language-bash\">git clone https://github.com/Dollengo/HOTELZERO Modding.git</code></pre> </div> <h2>Directory Layout for Modders</h2> <p>Once cloned or unzipped, your development folder is organized as follows:</p> <div class=\"code-block-wrapper\"> <div class=\"code-header\"><span class=\"code-lang\">text</span><button class=\"copy-btn\">Copy</button></div> <pre><code class=\"hljs language-text\">HOTELZERO Modding/ ├── lib/ Reference DLLs HotelZero.ModAPI.dll, GodotSharp.dll ├── sdk/ HotelZero.ModAPI C project source ├── tools/ HOTELZERO-Modding-Toolkit hzmod command-line tool ├── examples/ Fully functional sample mods Showcase, DevTools, RetroHotel ├── LICENSE HZML.txt Official HOTELZERO Modding License v1.0 └── .md Complete offline technical documentation</code></pre> </div> <h2>Setting the Environment Variable</h2> <p>To ensure automated build scripts and your IDE always locate the HotelZero ModAPI DLLs, set the <code>HOTELZERO MOD SDK</code> environment variable to your cloned folder:</p> <div class=\"code-block-wrapper\"> <div class=\"code-header\"><span class=\"code-lang\">powershell</span><button class=\"copy-btn\">Copy</button></div> <pre><code class=\"hljs language-powershell\"> Environment ::SetEnvironmentVariable \"HOTELZERO MOD SDK\", \"C:\\Projetos\\HOTELZERO Modding\", \"User\" </code></pre> </div> <h2>Next Steps</h2> <p>Follow the <a href=\"/HOTELZERO-Modding/getting-started/\">Getting Started Guide</a> to create and test your very first mod in less than 5 minutes!</p>"
+  },
+  {
+    "title": "Mod Structure and Manifest Schema",
+    "section": "Mod Structure and Manifest Schema",
+    "category": "Architecture & Packaging",
+    "url": "/mod-structure/",
+    "content": "All HOTELZERO mods are distributed as standard .zip archives. The game inspects, validates, and extracts them safely at runtime. ---"
+  },
+  {
+    "title": "Mod Structure and Manifest Schema",
+    "section": "1. Archive Directory Layout",
+    "category": "Architecture & Packaging",
+    "url": "/mod-structure/#1-archive-directory-layout",
+    "content": "A typical mod .zip archive must follow this layout: text MyMod.zip ├── mod.json REQUIRED: manifest metadata ├── LICENSE.txt REQUIRED: full text of HZML v1.0 license ├── icon.png OPTIONAL: 64x64 to 256x256 PNG display icon ├── README.md OPTIONAL: release notes or instructions ├── bin/ OPTIONAL: for compiled .NET 8 assemblies │ └── MyMod.dll └── assets/ OPTIONAL: runtime textures, audio, 3D models ├── textures/ │ └── custom wallpaper.png ├── audio/ │ └── ambient drone.ogg └── models/ └── custom prop.glb ---"
+  },
+  {
+    "title": "Mod Structure and Manifest Schema",
+    "section": "2. Complete Manifest Schema (mod.json)",
+    "category": "Architecture & Packaging",
+    "url": "/mod-structure/#2-complete-manifest-schema-mod-json",
+    "content": "The mod.json file must be encoded in UTF-8 without BOM. json { \"$schema\": \"https://raw.githubusercontent.com/Dollengo/HOTELZERO-Modding/main/schemas/mod.schema.json\", \"id\": \"my unique mod id\", \"name\": \"My Mod Display Name\", \"version\": \"v1.2.0\", \"license id\": \"HZML\", \"license version\": \"1.0\", \"min api version\": \"v1.0.0\", \"max api version\": \"\", \"game version\": \" \", \"description\": \"A detailed description of the mod displayed on hover.\", \"author\": \"ModderName\", \"icon\": \"icon.png\", \"dependencies\": { \"core lib mod\": \"v1.0.0\" }, \"incompatibilities\": \"conflicting mod id\" , \"extension points\": \"gameplay.stamina\", \"assets.texture\" , \"permissions\": \"asset override\" , \"achievement category\": \"Cosmetic\", \"achievement restriction reason\": \"\", \"gameplay systems\": \"textures\" , \"entry dll\": \"bin/MyMod.dll\", \"entry class\": \"MyNamespace.MyModEntry\" }"
+  },
+  {
+    "title": "Mod Structure and Manifest Schema",
+    "section": "Field Definitions",
+    "category": "Architecture & Packaging",
+    "url": "/mod-structure/#field-definitions",
+    "content": "| Field | Type | Required | Description | |---|---|:---:|---| | id | string | Yes | Unique identifier using alphanumeric characters, underscores, hyphens, and dots ^ a-zA-Z0-9 \\-\\. +$ . | | name | string | Yes | Human-readable title displayed in the Mods menu. | | version | string | Yes | Semantic version matching vMAJOR.MINOR.PATCH e.g. v1.0.0 . The engine automatically normalizes non-prefixed versions. | | license id | string | Yes | Official license identifier. Must be \"HZML\" HOTELZERO Modding License . | | license version | string | Yes | Official license version string e.g. \"1.0\" . | | min api version | string | No | Minimum supported HOTELZERO Modding API version default: v1.0.0 . | | max api version | string | No | Maximum supported API version. Leave empty for forward-compatibility. | | game version | string | No | Target game version string or for all versions. | | description | string | No | Explanation shown in the 2-second hover tooltip. Displays default localized empty text if omitted. | | author | string | No | Author or studio attribution. | | icon | string | No | Relative path inside the zip to a PNG image file. | | dependencies | object | No | Key-value pairs of required mod IDs and their minimum SemVer versions. | | incompatibilities | array | No | List of mod IDs that cannot be active concurrently. | | extension points | array | No | Extension points touched e.g. gameplay.stamina , gameplay.jump , levelgen.rooms . | | permissions | array | No | Required system capabilities e.g. asset override , gameplay hook , stamina.infinite . | | achievement category | string | No | Author self-declaration Cosmetic , CompatibleContent , GameplayImpact , CheatOrTamper . | | achievement restriction reason | string | No | Explanatory note displayed when achievements are disqualified. | | gameplay systems | array | No | Specific game mechanics modified e.g. stamina , movement , combat , weapons . | | entry dll | string | No | Relative path to compiled C .dll entry point. | | entry class | string | No | Fully-qualified C class name implementing IModEntry or hook interfaces. | ---"
+  },
+  {
+    "title": "Mod Structure and Manifest Schema",
+    "section": "3. Versioning Specifications (SemVer)",
+    "category": "Architecture & Packaging",
+    "url": "/mod-structure/#3-versioning-specifications-semver",
+    "content": "HOTELZERO strictly enforces Semantic Versioning SemVer 2.0.0 : - Format : vMAJOR.MINOR.PATCH e.g. v1.0.0 , v2.4.12 . - Major : Incremented for breaking changes or incompatible API overhauls. - Minor : Incremented for backward-compatible new features. - Patch : Incremented for backward-compatible bug fixes. ---"
+  },
+  {
+    "title": "Mod Structure and Manifest Schema",
+    "section": "4. Archive Safety Rules",
+    "category": "Architecture & Packaging",
+    "url": "/mod-structure/#4-archive-safety-rules",
+    "content": "The HOTELZERO Mod Loader enforces strict security constraints during zip extraction: - Zip Slip Prevention : Archives with paths containing .. or absolute prefixes e.g., C:\\ or /etc/ are rejected immediately. - Zip Bomb Safeguards : Maximum file count is capped at 2,000 files; individual file size cannot exceed 100 MB; total uncompressed size cannot exceed 500 MB; compression ratios over 100:1 are aborted. - Atomic Extraction : Mod archives are extracted into isolated directories under user://Mods/Installed/<mod id>/ ."
+  },
+  {
+    "title": "Assets and Resources Modding",
+    "section": "Assets and Resources Modding",
+    "category": "Architecture & Packaging",
+    "url": "/assets/",
+    "content": "HOTELZERO features a protected PCK export structure. To allow creators to introduce new visual and acoustic assets without tampering with internal package cryptography, the engine provides ModAssetLoader . ---"
+  },
+  {
+    "title": "Assets and Resources Modding",
+    "section": "1. Supported Asset Formats",
+    "category": "Architecture & Packaging",
+    "url": "/assets/#1-supported-asset-formats",
+    "content": "| Asset Type | Supported File Formats | Loader Method | |---|---|---| | Textures | .png , .jpg , .jpeg , .webp | ModAssetLoader.LoadTexture path | | Audio | .ogg Vorbis , .mp3 , .wav | ModAssetLoader.LoadAudio path | | 3D Models | .gltf , .glb | ModAssetLoader.LoadGltfModel path | ---"
+  },
+  {
+    "title": "Assets and Resources Modding",
+    "section": "2. Loading External Textures",
+    "category": "Architecture & Packaging",
+    "url": "/assets/#2-loading-external-textures",
+    "content": "csharp using Godot; using HotelZero.Modding; string filePath = System.IO.Path.Combine context.ModDirectory, \"assets/textures/custom wall.png\" ; Texture2D? texture = ModAssetLoader.LoadTexture filePath ; if texture != null { // Apply texture to materials or UI material.AlbedoTexture = texture; } ---"
+  },
+  {
+    "title": "Assets and Resources Modding",
+    "section": "3. Loading External Audio Streams",
+    "category": "Architecture & Packaging",
+    "url": "/assets/#3-loading-external-audio-streams",
+    "content": "csharp string audioPath = System.IO.Path.Combine context.ModDirectory, \"assets/audio/spooky ambient.ogg\" ; AudioStream? stream = ModAssetLoader.LoadAudio audioPath ; if stream != null { var player = new AudioStreamPlayer ; player.Stream = stream; AddChild player ; player.Play ; } ---"
+  },
+  {
+    "title": "Assets and Resources Modding",
+    "section": "4. Loading External 3D Models (.glb / .gltf)",
+    "category": "Architecture & Packaging",
+    "url": "/assets/#4-loading-external-3d-models-glb-gltf",
+    "content": "HOTELZERO uses Godot's built-in GltfDocument and GltfState to safely parse external 3D geometry into scene nodes: csharp string modelPath = System.IO.Path.Combine context.ModDirectory, \"assets/models/statue.glb\" ; Node3D? modelInstance = ModAssetLoader.LoadGltfModel modelPath ; if modelInstance != null { GetParent .AddChild modelInstance ; modelInstance.GlobalPosition = new Vector3 0, 0, -5 ; } ---"
+  },
+  {
+    "title": "Assets and Resources Modding",
+    "section": "5. Security & Isolation",
+    "category": "Architecture & Packaging",
+    "url": "/assets/#5-security-isolation",
+    "content": "External assets are loaded from memory buffers or file streams within the mod's extracted folder user://Mods/Installed/<mod id>/ . They cannot overwrite internal res:// assets or access private export keys."
+  },
+  {
+    "title": "Load Order, Dependencies, and Conflicts",
+    "section": "Load Order, Dependencies, and Conflicts",
+    "category": "Architecture & Packaging",
+    "url": "/dependencies/",
+    "content": "When multiple mods are installed, HOTELZERO ensures reliable execution order and validates compatibility requirements before loading. ---"
+  },
+  {
+    "title": "Load Order, Dependencies, and Conflicts",
+    "section": "1. Declaring Dependencies",
+    "category": "Architecture & Packaging",
+    "url": "/dependencies/#1-declaring-dependencies",
+    "content": "In mod.json , specify dependencies as a dictionary of mod IDs and minimum SemVer strings: json { \"id\": \"advanced combat expansion\", \"name\": \"Advanced Combat Expansion\", \"version\": \"v1.4.0\", \"dependencies\": { \"hotelzero core api\": \"v1.0.0\", \"weapon framework\": \"v2.1.0\" } } If a required dependency is missing or its version is lower than specified: 1. The dependent mod is marked invalid IsValid = false . 2. An error is written to user://Mods/logs/modding.log . 3. The mod is skipped to prevent engine crashes or runtime exceptions. ---"
+  },
+  {
+    "title": "Load Order, Dependencies, and Conflicts",
+    "section": "2. Incompatibilities and Conflicts",
+    "category": "Architecture & Packaging",
+    "url": "/dependencies/#2-incompatibilities-and-conflicts",
+    "content": "Declare conflicting mod IDs in the incompatibilities array: json { \"id\": \"alternative physics mod\", \"name\": \"Alternative Physics\", \"version\": \"v1.0.0\", \"incompatibilities\": \"realistic movement mod\" } If an incompatible mod is detected and active, the loader disables the conflicting mod and logs a clear warning. ---"
+  },
+  {
+    "title": "Load Order, Dependencies, and Conflicts",
+    "section": "3. Dependency-Ordered Loading",
+    "category": "Architecture & Packaging",
+    "url": "/dependencies/#3-dependency-ordered-loading",
+    "content": "HOTELZERO sorts active mods using topological sorting based on their dependency graph: 1. Independent mods and libraries load first. 2. Dependent mods load subsequently. 3. Cyclic dependencies are detected and halted gracefully with an error entry in the log."
+  },
+  {
+    "title": "Security Model and Sandboxing",
+    "section": "Security Model and Sandboxing",
+    "category": "Architecture & Packaging",
+    "url": "/security/",
+    "content": "HOTELZERO implements robust security boundaries to protect the player's system, ensure engine stability, and safeguard the game's proprietary assets. ---"
+  },
+  {
+    "title": "Security Model and Sandboxing",
+    "section": "1. ZIP File Safety Controls (ModSecurity.cs)",
+    "category": "Architecture & Packaging",
+    "url": "/security/#1-zip-file-safety-controls-modsecurity-cs",
+    "content": "Before any archive is opened or unpacked, the security subsystem performs strict checks: 1. Zip Slip Prevention : - Every file entry's target path is checked using canonical full paths. - Any path escaping the designated extraction directory via .. or drive letters is rejected immediately. 2. Zip Bomb Defense : - Maximum allowed entries: 2,000 files per archive. - Maximum uncompressed single file size: 100 MB . - Maximum cumulative uncompressed size: 500 MB . - Compression ratio limit: entries with a compression ratio exceeding 100:1 are flagged and aborted. 3. Restricted File Types : - Archives containing batch scripts .bat , .cmd , .ps1 , shell scripts .sh , executable binaries .exe , or system libraries .so , .dylib are rejected. Only standard assets and managed .NET assemblies targeting the modding API are admitted. ---"
+  },
+  {
+    "title": "Security Model and Sandboxing",
+    "section": "2. Protection of Game Assets and Cryptography",
+    "category": "Architecture & Packaging",
+    "url": "/security/#2-protection-of-game-assets-and-cryptography",
+    "content": "1. Zero Access to Encryption Keys : The internal PCK encryption key and proprietary .pck structure remain completely isolated within the engine runtime. 2. Non-Writable res:// : The mod loader strictly operates in user://Mods/ . External mods cannot alter or overwrite the read-only exported res:// tree. 3. No Unpacking Required : Modders never need to unpack the game's internal .pck to create or test mods. ---"
+  },
+  {
+    "title": "Security Model and Sandboxing",
+    "section": "3. Achievement Integrity & Tamper Resistance",
+    "category": "Architecture & Packaging",
+    "url": "/security/#3-achievement-integrity-tamper-resistance",
+    "content": "1. Non-Self-Reported Classification : The mod loader dynamically analyzes requested permissions, modified systems, and assemblies. Declaring a mod as \"Cosmetic\" in mod.json will not bypass checks if the mod implements gameplay or stamina hooks. 2. Session Freezing : Once a session begins with a cheat mod enabled, that run is permanently disqualified from achievements. Disabling the mod mid-run does not retroactively restore eligibility. 3. Internal Auth Tokens : The AchievementManager requires an internal engine authentication GUID token to register progress, preventing external assemblies from calling achievement unlocks directly."
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "HOTELZERO Modding API Reference",
+    "category": "C# Modding API",
+    "url": "/api/",
+    "content": "This document provides technical documentation of the C interfaces, classes, and namespaces exposed by the HOTELZERO Modding API. ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "Namespaces Overview",
+    "category": "C# Modding API",
+    "url": "/api/#namespaces-overview",
+    "content": "- HotelZero.Modding : Core engine loader, manifests, registries, and security. - HotelZero.Modding.API : Public lifecycle interfaces and mod entry points. - HotelZero.Modding.API.Hooks : Gameplay extension hooks for stamina, movement, jumping, combat, enemies, level generation, and events. - HotelZero.Modding.Achievements : Integrity verification and session tracking. ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "1. Lifecycle Interface: IMod",
+    "category": "C# Modding API",
+    "url": "/api/#1-lifecycle-interface-imod",
+    "content": "The main entry point for compiled C mods. csharp namespace HotelZero.Modding { public interface IMod { /// <summary> /// Called when the mod is loaded and activated by the ModManager. /// Register all hooks, commands, inputs, items, scenarios, and listeners here. /// </summary> void OnLoad IModContext context ; /// <summary> /// Called when the mod is deactivated or unloaded. /// Clean up hooks, listeners, and registrations to avoid leaks. /// </summary> void OnUnload ; } }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "IModContext Services & Properties",
+    "category": "C# Modding API",
+    "url": "/api/#imodcontext-services-properties",
+    "content": "- ModManifest Manifest { get; } : Full manifest configuration mod.json . - string ModDirectory { get; } : Absolute path to extracted mod folder in user://Mods/Installed/<id>/ . - ModLogger Logger { get; } : Scoped logger writing to console and user://Mods/logs/modding.log . - IModRegistry Registry { get; } : Registry for gameplay hooks and assets. - IModCommandService Commands { get; } : Service for registering custom chat commands and autocomplete. - IModInputService Input { get; } : Service for registering Godot InputMap actions and keybindings. - IModScenarioService Scenario { get; } : Service for injecting 3D props and custom rooms into procedural generation. - IModItemService Items { get; } : Service for registering custom usable and equipable items. - IModNarrativeService Stories { get; } : Service for registering custom story quests, dialogues, and narratives. - IModSaveService Save { get; } : Service for recording world persistence and run snapshot metadata. - IModSettingsService Settings { get; } : Service for declaring, reading, and handling configurable mod settings. - IModGraphicsService Graphics { get; } : Service for post-processing profiles, bloom, ACES tonemapper, and shader overrides. ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2. Gameplay Hook Interfaces",
+    "category": "C# Modding API",
+    "url": "/api/#2-gameplay-hook-interfaces",
+    "content": "All gameplay hooks implement IGameplayHook : csharp public interface IGameplayHook { string ModId { get; } int Priority { get; } // Higher priority hooks execute first }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2.1. IStaminaHook",
+    "category": "C# Modding API",
+    "url": "/api/#2-1-istaminahook",
+    "content": "Intercepts player stamina consumption and sprint mechanics. csharp public interface IStaminaHook : IGameplayHook { // Return true to enable infinite sprint stamina disqualifies achievements bool IsInfiniteStaminaRequested ; // Modify stamina consumption rate e.g. 0.5f for half drain float ModifyStaminaCost float baseCost, string actionType ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2.2. IJumpHook",
+    "category": "C# Modding API",
+    "url": "/api/#2-2-ijumphook",
+    "content": "Intercepts jumping mechanics and mid-air jumps. csharp public interface IJumpHook : IGameplayHook { // Return true to allow infinite or multi-jumps in mid-air bool CanAirJump int currentAirJumps, bool isGrounded ; // Modify vertical impulse velocity float ModifyJumpForce float baseForce ; // Notification fired on jump execution void OnJump Node3D player, bool wasAirJump ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2.3. IMovementHook",
+    "category": "C# Modding API",
+    "url": "/api/#2-3-imovementhook",
+    "content": "Alters horizontal velocity, walk speeds, and crouch parameters. csharp public interface IMovementHook : IGameplayHook { float ModifyWalkSpeed float baseSpeed ; float ModifySprintSpeed float baseSpeed ; float ModifyCrouchSpeed float baseSpeed ; Vector3 ModifyVelocity Vector3 currentVelocity, float delta ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2.4. ICombatHook",
+    "category": "C# Modding API",
+    "url": "/api/#2-4-icombathook",
+    "content": "Modifies incoming and outgoing damage, invulnerability, and weapon stats. csharp public interface ICombatHook : IGameplayHook { // Return true to make player completely invulnerable bool IsInvulnerabilityRequested ; // Modify damage applied to player float ModifyDamageReceived float incomingDamage, Node3D? attacker ; // Modify weapon damage dealt to enemies float ModifyDamageDealt float baseDamage, Node3D target, string weaponId ; // Notification on bullet impact void OnHitLanded Node3D victim, float finalDamage, bool isHeadshot ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2.5. IEnemyHook",
+    "category": "C# Modding API",
+    "url": "/api/#2-5-ienemyhook",
+    "content": "Intercepts enemy spawning, AI behaviors, and death drops. csharp public interface IEnemyHook : IGameplayHook { void OnEnemySpawned Node3D enemy, string enemyType ; void ModifyEnemyStats string enemyType, ref float health, ref float speed, ref float damage ; void OnEnemyKilled Node3D enemy, Node3D? killer ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2.6. ILevelGenHook",
+    "category": "C# Modding API",
+    "url": "/api/#2-6-ilevelgenhook",
+    "content": "Intercepts procedural floor generation, room placement, and obstacle spawning. csharp public interface ILevelGenHook : IGameplayHook { void BeforeGenerateLevel int floorNumber, Godot.Collections.Dictionary<string, Variant> parameters ; void OnRoomSpawned Node3D roomNode, string roomType, int floorNumber ; void AfterGenerateLevel int floorNumber, Node3D levelRoot ; }"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "2.7. IGameEventHook",
+    "category": "C# Modding API",
+    "url": "/api/#2-7-igameeventhook",
+    "content": "Observes global game lifecycle and session transitions. csharp public interface IGameEventHook : IGameplayHook { void OnSessionStarted string sessionId ; void OnFloorChanged int newFloor ; void OnPlayerSpawned Node3D player ; void OnPlayerDied Node3D player, string cause ; void OnSessionEnded string sessionId, bool completed ; } ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "3. Safe Runtime Asset Loading (ModAssetLoader)",
+    "category": "C# Modding API",
+    "url": "/api/#3-safe-runtime-asset-loading-modassetloader",
+    "content": "The ModAssetLoader provides safe methods to load external files into Godot objects without unpacking protected package resources: csharp // Load external PNG/JPG textures safely Texture2D? tex = ModAssetLoader.LoadTexture absoluteImagePath ; // Load external OGG Vorbis, MP3, or WAV sound files AudioStream? audio = ModAssetLoader.LoadAudio absoluteAudioPath ; // Instantiate external GLTF/GLB 3D models safely Node3D? model = ModAssetLoader.LoadGltfModel absoluteGltfPath ; ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "4. ModRegistry API",
+    "category": "C# Modding API",
+    "url": "/api/#4-modregistry-api",
+    "content": "Mods register their implementations via ModRegistry : csharp public class ModRegistry { // Register gameplay hooks public void RegisterHook<T> T hook where T : class, IGameplayHook; public void UnregisterHook<T> T hook where T : class, IGameplayHook; // Register texture replacements public void RegisterAssetOverride string targetVirtualPath, Texture2D customTexture, string modId ; // Register custom items and weapons public void RegisterCustomItem string itemId, CustomItemDefinition itemDef ; // Clean unregistration of all elements by ModId public void UnregisterAllForMod string modId ; } ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "5. Mod Settings API (IModSettingsService)",
+    "category": "C# Modding API",
+    "url": "/api/#5-mod-settings-api-imodsettingsservice",
+    "content": "Declared settings automatically appear in the Mod Manager UI and persist per-mod across sessions: csharp public interface IModSettingsService { bool IsEditable { get; set; } // Guarded: false during active matches void RegisterSettings string modId, IEnumerable<ModSettingDefinition> definitions ; IReadOnlyList<ModSettingDefinition> GetDefinitions string modId ; T GetValue<T> string modId, string key ; bool SetValue string modId, string key, object value ; event Action<string, string, object> SettingChanged; } See Mod Settings System file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/MOD SETTINGS.md for full guide and UI integration. ---"
+  },
+  {
+    "title": "HOTELZERO Modding API Reference",
+    "section": "6. Graphics Modding API (IModGraphicsService)",
+    "category": "C# Modding API",
+    "url": "/api/#6-graphics-modding-api-imodgraphicsservice",
+    "content": "Allows registering post-processing profiles, environment parameters, and shader/material overrides: csharp public interface IModGraphicsService { void RegisterProfile ModGraphicsProfile profile ; ModGraphicsProfile GetProfile string key ; void UnregisterProfile string modId ; void RegisterShaderOverride string modId, string targetResPath, Shader shader ; Shader GetShaderOverride string targetResPath ; void RegisterMaterialOverride string modId, string targetResPath, Material material ; Material GetMaterialOverride string targetResPath ; void ApplyToEnvironment Godot.Environment environment ; void RefreshActiveEnvironment SceneTree tree ; void UnregisterAllForMod string modId ; } See Graphics Modding API file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO Modding/GRAPHICS MODDING.md for full guide and shader overrides."
+  },
+  {
+    "title": "Gameplay Modding Guide",
+    "section": "Gameplay Modding Guide",
+    "category": "C# Modding API",
+    "url": "/gameplay/",
+    "content": "HOTELZERO provides an extensible architecture where all core mechanics—movement, stamina, jump physics, and combat—can be customized or augmented via typed C hooks. ---"
+  },
+  {
+    "title": "Gameplay Modding Guide",
+    "section": "1. Creating a Gameplay Hook Class",
+    "category": "C# Modding API",
+    "url": "/gameplay/#1-creating-a-gameplay-hook-class",
+    "content": "To modify gameplay, your mod assembly must implement one or more of the interfaces in HotelZero.Modding.API.Hooks . Here is a complete example of a mod that implements a Double Jump mechanic: csharp using Godot; using HotelZero.Modding.API; using HotelZero.Modding.API.Hooks; namespace DoubleJumpMod { public class DoubleJumpEntry : IModEntry { private DoubleJumpHook? hook; public void OnModLoaded ModContext context { hook = new DoubleJumpHook context.ModId ; context.Registry.RegisterHook<IJumpHook> hook ; context.Logger.Info \"Double Jump hook registered successfully.\" ; } public void OnModUnloaded { // Clean unregistration prevents memory leaks hook = null; } } public class DoubleJumpHook : IJumpHook { public string ModId { get; } public int Priority => 10; // Executes with priority 10 public DoubleJumpHook string modId { ModId = modId; } public bool CanAirJump int currentAirJumps, bool isGrounded { // Allow 1 extra jump in mid-air return !isGrounded && currentAirJumps < 1; } public float ModifyJumpForce float baseForce { return baseForce 1.1f; // 10% higher jump } public void OnJump Node3D player, bool wasAirJump { if wasAirJump { GD.Print \"Player executed an air jump!\" ; } } } } ---"
+  },
+  {
+    "title": "Gameplay Modding Guide",
+    "section": "2. Modifying Stamina Consumption",
+    "category": "C# Modding API",
+    "url": "/gameplay/#2-modifying-stamina-consumption",
+    "content": "You can make stamina consumption more forgiving or completely infinite: csharp public class EnduranceHook : IStaminaHook { public string ModId { get; } public int Priority => 0; public EnduranceHook string modId => ModId = modId; public bool IsInfiniteStaminaRequested { // Return false for balanced mods to preserve achievements return false; } public float ModifyStaminaCost float baseCost, string actionType { // Reduce sprint stamina drain by 50% if actionType == \"sprint\" return baseCost 0.5f; return baseCost; } } > Notice : Returning true from IsInfiniteStaminaRequested or declaring stamina.infinite in mod.json will trigger the DangerIcon and disqualify achievements for that game session. ---"
+  },
+  {
+    "title": "Gameplay Modding Guide",
+    "section": "3. Custom Movement Mechanics",
+    "category": "C# Modding API",
+    "url": "/gameplay/#3-custom-movement-mechanics",
+    "content": "Adjust walk, sprint, and crouch velocities using IMovementHook : csharp public class SpeedHook : IMovementHook { public string ModId { get; } public int Priority => 5; public SpeedHook string modId => ModId = modId; public float ModifyWalkSpeed float baseSpeed => baseSpeed 1.25f; public float ModifySprintSpeed float baseSpeed => baseSpeed 1.35f; public float ModifyCrouchSpeed float baseSpeed => baseSpeed 1.5f; public Vector3 ModifyVelocity Vector3 currentVelocity, float delta { // Optional custom physics or drift adjustments return currentVelocity; } } ---"
+  },
+  {
+    "title": "Gameplay Modding Guide",
+    "section": "4. Priority Resolution",
+    "category": "C# Modding API",
+    "url": "/gameplay/#4-priority-resolution",
+    "content": "When multiple active mods implement the same hook: - Hooks are executed in descending order of Priority 100 executes before 10 , which executes before 0 . - If one hook requests IsInfiniteStaminaRequested == true , the engine grants infinite stamina immediately. - Speed and damage multipliers chain progressively across registered hooks."
+  },
+  {
+    "title": "Hooks and Overrides Architecture",
+    "section": "Hooks and Overrides Architecture",
+    "category": "C# Modding API",
+    "url": "/hooks/",
+    "content": "This document describes how HOTELZERO enables replacing, extending, or removing mechanics without altering core engine scripts directly. ---"
+  },
+  {
+    "title": "Hooks and Overrides Architecture",
+    "section": "1. Extensibility Architecture",
+    "category": "C# Modding API",
+    "url": "/hooks/#1-extensibility-architecture",
+    "content": "HOTELZERO uses an event-driven and interface-driven inversion-of-control pattern: 1. Core game systems e.g. Player.cs , Enemy.cs , HotelCorridors.cs do not implement hard-coded logic exclusively. 2. At key execution points, systems query ModManager.Instance for registered hooks. 3. If no hooks are registered, the engine falls back to standard vanilla mechanics with zero performance overhead. ---"
+  },
+  {
+    "title": "Hooks and Overrides Architecture",
+    "section": "2. Replacing vs. Extending Mechanics",
+    "category": "C# Modding API",
+    "url": "/hooks/#2-replacing-vs-extending-mechanics",
+    "content": ""
+  },
+  {
+    "title": "Hooks and Overrides Architecture",
+    "section": "Extending a Mechanic",
+    "category": "C# Modding API",
+    "url": "/hooks/#extending-a-mechanic",
+    "content": "An extending hook modifies variables or performs secondary actions while preserving the original system: csharp // Example: Modifying jump force while keeping standard jump logic public float ModifyJumpForce float baseForce => baseForce 1.2f;"
+  },
+  {
+    "title": "Hooks and Overrides Architecture",
+    "section": "Replacing a Mechanic",
+    "category": "C# Modding API",
+    "url": "/hooks/#replacing-a-mechanic",
+    "content": "A replacing hook consumes the event entirely or overrides the engine's default logic: csharp // Example: Bypassing standard stamina consumption completely public bool IsInfiniteStaminaRequested => true; ---"
+  },
+  {
+    "title": "Hooks and Overrides Architecture",
+    "section": "3. Removing an Unwanted Mechanic",
+    "category": "C# Modding API",
+    "url": "/hooks/#3-removing-an-unwanted-mechanic",
+    "content": "If a mod aims to remove a feature for instance, removing sprint exhaustion or disabling specific enemy types : csharp public class DisableEnemyTypeHook : IEnemyHook { public string ModId { get; } public int Priority => 100; public DisableEnemyTypeHook string modId => ModId = modId; public void OnEnemySpawned Node3D enemy, string enemyType { if enemyType == \"Crawler\" { // Remove the enemy from the scene tree safely enemy.QueueFree ; } } public void ModifyEnemyStats string enemyType, ref float health, ref float speed, ref float damage { } public void OnEnemyKilled Node3D enemy, Node3D? killer { } } ---"
+  },
+  {
+    "title": "Hooks and Overrides Architecture",
+    "section": "4. Priority and Multiple Hooks",
+    "category": "C# Modding API",
+    "url": "/hooks/#4-priority-and-multiple-hooks",
+    "content": "Hooks can specify a numeric Priority : - Range: any integer default is 0 . - Hooks with higher priority values execute first. - Modders can use priority values e.g. 100 or -50 to ensure compatibility with other mods."
+  },
+  {
+    "title": "Items and Abilities Modding",
+    "section": "Items and Abilities Modding",
+    "category": "C# Modding API",
+    "url": "/items/",
+    "content": "HOTELZERO features modular weapon handling and item definitions that can be extended or overridden via the modding API. ---"
+  },
+  {
+    "title": "Items and Abilities Modding",
+    "section": "1. Registering Custom Items",
+    "category": "C# Modding API",
+    "url": "/items/#1-registering-custom-items",
+    "content": "You can register custom items into ModRegistry during OnModLoaded : csharp using HotelZero.Modding; using HotelZero.Modding.API; public class CustomWeaponMod : IModEntry { public void OnModLoaded ModContext context { // Define item properties var itemDef = new CustomItemDefinition { Id = \"revolver incendiary\", DisplayName = \"Incendiary Revolver\", ItemType = \"Weapon\", Description = \"A custom revolver loaded with incendiary hollow-point rounds.\", MaxStack = 1, CustomProperties = new Dictionary<string, object> { { \"Damage\", 45f }, { \"FireRate\", 1.8f }, { \"BurnDuration\", 3.0f } } }; context.Registry.RegisterCustomItem itemDef.Id, itemDef ; context.Logger.Info $\"Registered custom weapon: {itemDef.DisplayName}\" ; } public void OnModUnloaded { // Handled automatically by ModRegistry.UnregisterAllForMod } } ---"
+  },
+  {
+    "title": "Items and Abilities Modding",
+    "section": "2. Modifying Weapon Damage at Runtime",
+    "category": "C# Modding API",
+    "url": "/items/#2-modifying-weapon-damage-at-runtime",
+    "content": "Using ICombatHook , you can dynamically modify the damage inflicted by specific weapons or create custom status effects: csharp public class FireDamageCombatHook : ICombatHook { public string ModId { get; } public int Priority => 10; public FireDamageCombatHook string modId => ModId = modId; public bool IsInvulnerabilityRequested => false; public float ModifyDamageReceived float incomingDamage, Node3D? attacker => incomingDamage; public float ModifyDamageDealt float baseDamage, Node3D target, string weaponId { if weaponId == \"revolver incendiary\" { return baseDamage 1.3f; // 30% additional incendiary blast damage } return baseDamage; } public void OnHitLanded Node3D victim, float finalDamage, bool isHeadshot { if isHeadshot { GD.Print $\"Critical headshot registered: {finalDamage} damage!\" ; } } } ---"
+  },
+  {
+    "title": "Items and Abilities Modding",
+    "section": "3. Custom Item Icons and Visuals",
+    "category": "C# Modding API",
+    "url": "/items/#3-custom-item-icons-and-visuals",
+    "content": "Store custom item icons in assets/textures/ inside your .zip . Load them at runtime: csharp string iconPath = System.IO.Path.Combine context.ModDirectory, \"assets/textures/weapon icon.png\" ; var iconTexture = ModAssetLoader.LoadTexture iconPath ;"
+  },
+  {
+    "title": "Maps and Procedural Generation Modding",
+    "section": "Maps and Procedural Generation Modding",
+    "category": "C# Modding API",
+    "url": "/scenarios/",
+    "content": "The hotel's endless corridors and rooms are generated procedurally per floor. The ILevelGenHook interface allows modders to intercept room layouts, alter floor difficulty, and inject custom rooms. ---"
+  },
+  {
+    "title": "Maps and Procedural Generation Modding",
+    "section": "1. Intercepting Level Generation",
+    "category": "C# Modding API",
+    "url": "/scenarios/#1-intercepting-level-generation",
+    "content": "Implement ILevelGenHook to observe and modify the level generation pipeline: csharp using Godot; using Godot.Collections; using HotelZero.Modding.API.Hooks; public class CustomLevelGenHook : ILevelGenHook { public string ModId { get; } public int Priority => 5; public CustomLevelGenHook string modId => ModId = modId; public void BeforeGenerateLevel int floorNumber, Dictionary<string, Variant> parameters { GD.Print $\" CustomLevelGen Generating Floor {floorNumber}\" ; // Adjust room count or hazard density if floorNumber > 5 { parameters \"ExtraHazardDensity\" = 1.25f; parameters \"DarknessLevel\" = 0.8f; } } public void OnRoomSpawned Node3D roomNode, string roomType, int floorNumber { // Intercept room placement to add custom props or decals if roomType == \"Corridor\" { // Spawn flickering light effect or custom floor decals } } public void AfterGenerateLevel int floorNumber, Node3D levelRoot { GD.Print $\" CustomLevelGen Completed procedural build of Floor {floorNumber}. Total nodes: {levelRoot.GetChildCount }\" ; } } ---"
+  },
+  {
+    "title": "Maps and Procedural Generation Modding",
+    "section": "2. Room Types and Anchors",
+    "category": "C# Modding API",
+    "url": "/scenarios/#2-room-types-and-anchors",
+    "content": "Standard procedural rooms include: - Corridor : Connecting hallways. - GuestRoom : Side bedrooms containing loot or hazards. - Elevator : Entrance and exit transitions between floors. - Lobby : Wide initial staging ground. Custom models and scenes placed inside spawned rooms should align with the standard 4-meter corridor grid."
+  },
+  {
+    "title": "Story, Dialogue, and Game Events",
+    "section": "Story, Dialogue, and Game Events",
+    "category": "C# Modding API",
+    "url": "/narrative/",
+    "content": "HOTELZERO exposes global game lifecycle events via IGameEventHook , enabling narrative mods, custom radio broadcasts, and objective triggers. ---"
+  },
+  {
+    "title": "Story, Dialogue, and Game Events",
+    "section": "1. Subscribing to Game Lifecycle Events",
+    "category": "C# Modding API",
+    "url": "/narrative/#1-subscribing-to-game-lifecycle-events",
+    "content": "Implement IGameEventHook to react to key gameplay transitions: csharp using Godot; using HotelZero.Modding.API.Hooks; public class NarrativeEventHook : IGameEventHook { public string ModId { get; } public int Priority => 0; public NarrativeEventHook string modId => ModId = modId; public void OnSessionStarted string sessionId { GD.Print $\" StoryMod New investigation session started: {sessionId}\" ; // Trigger opening voice line or narrative subtitle } public void OnFloorChanged int newFloor { GD.Print $\" StoryMod Player descended to Floor {newFloor}\" ; if newFloor == 13 { // Trigger ominous lore whisper or radio static } } public void OnPlayerSpawned Node3D player { // Attach story trackers or diary item } public void OnPlayerDied Node3D player, string cause { GD.Print $\" StoryMod Player perished due to: {cause}\" ; } public void OnSessionEnded string sessionId, bool completed { GD.Print $\" StoryMod Session ended. Escaped: {completed}\" ; } } ---"
+  },
+  {
+    "title": "Story, Dialogue, and Game Events",
+    "section": "2. Audio Broadcasts and Radio Static",
+    "category": "C# Modding API",
+    "url": "/narrative/#2-audio-broadcasts-and-radio-static",
+    "content": "To play custom voice recordings or dialogues: 1. Place audio files in .ogg or .mp3 format inside assets/audio/ . 2. Load the audio stream at runtime using ModAssetLoader.LoadAudio . 3. Play it via Godot's AudioStreamPlayer3D or AudioStreamPlayer ."
+  },
+  {
+    "title": "Enemies and AI Modding",
+    "section": "Enemies and AI Modding",
+    "category": "C# Modding API",
+    "url": "/enemies/",
+    "content": "HOTELZERO allows modders to intercept monster spawning, modify existing enemy stats, and create custom AI behaviors through IEnemyHook . ---"
+  },
+  {
+    "title": "Enemies and AI Modding",
+    "section": "1. Intercepting Enemy Stats",
+    "category": "C# Modding API",
+    "url": "/enemies/#1-intercepting-enemy-stats",
+    "content": "Using IEnemyHook.ModifyEnemyStats , you can tune the difficulty of hotel threats, scale health per floor, or create nightmare variants: csharp using Godot; using HotelZero.Modding.API.Hooks; public class NightmareEnemyHook : IEnemyHook { public string ModId { get; } public int Priority => 10; public NightmareEnemyHook string modId => ModId = modId; public void OnEnemySpawned Node3D enemy, string enemyType { GD.Print $\" NightmareMod Spawned enemy of type: {enemyType}\" ; // Attach custom particle VFX, audio emitters, or secondary scripts } public void ModifyEnemyStats string enemyType, ref float health, ref float speed, ref float damage { // Buff all standard stalkers if enemyType == \"Stalker\" || enemyType == \"Crawler\" { health = 1.5f; // 50% more health speed = 1.2f; // 20% faster movement damage = 1.3f; // 30% more lethal } } public void OnEnemyKilled Node3D enemy, Node3D? killer { // Custom drop logic or explosion effects GD.Print $\" NightmareMod Enemy eliminated by: {killer?.Name ?? \"environment\"}\" ; } } ---"
+  },
+  {
+    "title": "Enemies and AI Modding",
+    "section": "2. Spawning Custom 3D Monster Models",
+    "category": "C# Modding API",
+    "url": "/enemies/#2-spawning-custom-3d-monster-models",
+    "content": "You can load a custom 3D model at runtime using ModAssetLoader.LoadGltfModel and attach it to an enemy instance: csharp public void OnEnemySpawned Node3D enemy, string enemyType { if enemyType == \"Boss\" { string customModelPath = System.IO.Path.Combine ModDir, \"assets/models/custom boss.glb\" ; var customVisual = HotelZero.Modding.ModAssetLoader.LoadGltfModel customModelPath ; if customVisual != null { // Replace or hide default mesh var defaultMesh = enemy.FindChild \"MeshInstance3D\", true, false as VisualInstance3D; if defaultMesh != null defaultMesh.Visible = false; enemy.AddChild customVisual ; } } } ---"
+  },
+  {
+    "title": "Enemies and AI Modding",
+    "section": "3. Best Practices",
+    "category": "C# Modding API",
+    "url": "/enemies/#3-best-practices",
+    "content": "- Always check for null when accessing nodes in OnEnemySpawned . - Use ModLogger to output informative debug messages. - Clean up any spawned audio emitters or custom timers in OnModUnloaded ."
+  },
+  {
+    "title": "Custom Input Actions & Rebinding API Guide",
+    "section": "Custom Input Actions & Rebinding API Guide",
+    "category": "C# Modding API",
+    "url": "/input/",
+    "content": "HOTELZERO allows C mods to register custom input actions into Godot's native InputMap , associate them with keyboard keys and controller buttons, support player remapping, and persist user bindings across game sessions. ---"
+  },
+  {
+    "title": "Custom Input Actions & Rebinding API Guide",
+    "section": "1. Registering a Custom Input Action",
+    "category": "C# Modding API",
+    "url": "/input/#1-registering-a-custom-input-action",
+    "content": "In your IMod.OnLoad IModContext context method, use context.Input.RegisterAction ... : csharp using Godot; using HotelZero.Modding; public class MyMod : IMod { private IModContext context; public void OnLoad IModContext context { context = context; var inspectAction = new ModInputAction { ActionName = \"dev inspect trigger\", DisplayName = \"Developer Inspection Overlay\", Category = \"Diagnostics\", Description = \"Toggles entity inspect overlay and dumps room state.\", DefaultKey = Key.F8, DefaultJoyButton = JoyButton.Back, IsRebindable = true, ModId = context.Manifest.Id, DisablesAchievements = false // Non-altering inspection tool }; inspectAction.OnTriggered += HandleDevInspect; context.Input.RegisterAction inspectAction ; } private void HandleDevInspect { context.Logger.Info \"Developer inspect triggered via custom input action!\" ; // Execute diagnostic inspect... } public void OnUnload { context?.Input.UnregisterActionsForMod context.Manifest.Id ; } } ---"
+  },
+  {
+    "title": "Custom Input Actions & Rebinding API Guide",
+    "section": "2. Protected Action Safeguards",
+    "category": "C# Modding API",
+    "url": "/input/#2-protected-action-safeguards",
+    "content": "To prevent mods from breaking core gameplay or locking players out of menus, the engine enforces strict protection on critical actions: The following actions cannot be hijacked, replaced, or overridden by mod actions: - ui cancel , escape menu , pause - ui accept , ui select - move forward , move backward , move left , move right - look up , look down , look left , look right If a mod attempts to register an action using one of these protected names, registration will be rejected with an error logged to logs/modding.log . ---"
+  },
+  {
+    "title": "Custom Input Actions & Rebinding API Guide",
+    "section": "3. Querying & Remapping in Gameplay",
+    "category": "C# Modding API",
+    "url": "/input/#3-querying-remapping-in-gameplay",
+    "content": "Mods or UI screens can inspect and modify keybindings dynamically using IModInputService : csharp // 1. Query current key or controller button Key boundKey = context.Input.GetBoundKey \"dev inspect trigger\" ; JoyButton boundJoy = context.Input.GetBoundJoyButton \"dev inspect trigger\" ; // 2. Rebind key to another button e.g., from player settings menu bool success = context.Input.RebindKey \"dev inspect trigger\", Key.F9 ; // 3. Rebind controller button context.Input.RebindJoyButton \"dev inspect trigger\", JoyButton.Start ; // 4. Reset to mod default context.Input.ResetToDefault \"dev inspect trigger\" ; ---"
+  },
+  {
+    "title": "Custom Input Actions & Rebinding API Guide",
+    "section": "4. Input Persistence",
+    "category": "C# Modding API",
+    "url": "/input/#4-input-persistence",
+    "content": "When a player rebinds a mod's custom input action, the configuration is saved to: user://Mods/metadata/input bindings.json Format: json { \"dev inspect trigger\": { \"key\": 4194340, \"joy button\": 5, \"mod id\": \"modding devtools demo\" } } When the game launches, ModInputService automatically restores saved bindings. If a mod is uninstalled or deactivated, its bindings are safely detached from InputMap without deleting other player settings. ---"
+  },
+  {
+    "title": "Custom Input Actions & Rebinding API Guide",
+    "section": "5. Polling in Custom Scripts",
+    "category": "C# Modding API",
+    "url": "/input/#5-polling-in-custom-scripts",
+    "content": "Because custom actions are registered into Godot's InputMap , you can also poll them using standard Godot Input methods anywhere in C : csharp public override void Process double delta { if Input.IsActionJustPressed \"dev inspect trigger\" { // Custom input event triggered } }"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "category": "Systems & Configuration",
+    "url": "/commands/",
+    "content": "HOTELZERO features a programmable chat command system that allows C mods to register custom commands with full multi-parameter, contextual autocomplete, quote-aware parsing, server authority checks, and achievement integrity validation. Commands can be invoked in the game chat using either the / or - prefix for example, /stamina or -stamina . ---"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "1. Registering a Chat Command",
+    "category": "Systems & Configuration",
+    "url": "/commands/#1-registering-a-chat-command",
+    "content": "Mods register commands during their IMod.OnLoad IModContext context lifecycle hook using context.Commands.RegisterCommand ... : csharp using HotelZero.Modding; public class MyMod : IMod { private IModContext context; public void OnLoad IModContext context { context = context; var cmd = new ModCommand { Name = \"devtools\", Aliases = new List<string> { \"dt\", \"inspect\" }, Description = \"Developer diagnostic utilities and entity inspection.\", Category = \"Diagnostics\", ModId = context.Manifest.Id, RequiresServerAuthority = false, DisablesAchievements = false, // Clean developer inspection tool Parameters = new List<ModCommandParameter> { new ModCommandParameter { Name = \"subcommand\", Type = ModCommandParameterType.Choice, IsOptional = false, Choices = new List<string> { \"inspect\", \"metrics\", \"log\" }, AutocompleteProvider = new ChoiceAutocompleteProvider new { \"inspect\", \"metrics\", \"log\" } }, new ModCommandParameter { Name = \"target\", Type = ModCommandParameterType.String, IsOptional = true, AutocompleteProvider = new TargetAutocompleteProvider }, new ModCommandParameter { Name = \"format\", Type = ModCommandParameterType.Choice, IsOptional = true, AutocompleteProvider = new ContextualFormatAutocompleteProvider } }, Handler = ExecuteDevToolsCommand }; context.Commands.RegisterCommand cmd ; } public void OnUnload { context?.Commands.UnregisterCommandsForMod context.Manifest.Id ; } } ---"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "2. Parameter Specifications & Types",
+    "category": "Systems & Configuration",
+    "url": "/commands/#2-parameter-specifications-types",
+    "content": "Each parameter in ModCommand.Parameters defines its behavior, type, and autocomplete capabilities: | Property | Type | Description | |---|---|---| | Name | string | Display name of the parameter in the chat syntax hint e.g. <mode> . | | Type | ModCommandParameterType | Data type String , Number , Boolean , Choice , PlayerName , ItemId , EntityId , Custom . | | IsOptional | bool | Whether the parameter is optional param or required <param> . | | DefaultValue | string | Default value applied if the argument is omitted. | | Choices | List<string> | Static list of valid choices if Type == Choice . | | AutocompleteProvider | IModCommandAutocompleteProvider | Provider returning contextual suggestions for this specific parameter. | ---"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "3. Contextual Multi-Parameter Autocomplete",
+    "category": "Systems & Configuration",
+    "url": "/commands/#3-contextual-multi-parameter-autocomplete",
+    "content": "The autocomplete engine does not stop at command names—every parameter can provide dynamic suggestions based on cursor position and previous arguments. Implement the IModCommandAutocompleteProvider interface: csharp public interface IModCommandAutocompleteProvider { List<string> GetSuggestions ModCommandAutocompleteContext context ; } The ModCommandAutocompleteContext provides: - CommandName : The active command. - ParameterIndex : The 0-based index of the parameter being edited. - ParameterName : The parameter definition name. - CurrentToken : The text currently typed for this parameter. - PreviousArguments : List of all tokens typed prior to this parameter. - RawInput : The complete raw chat line. - CursorPosition : Character index of the cursor in the input field."
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "Example: Static Choice Provider",
+    "category": "Systems & Configuration",
+    "url": "/commands/#example-static-choice-provider",
+    "content": "csharp public class ChoiceAutocompleteProvider : IModCommandAutocompleteProvider { private readonly string choices; public ChoiceAutocompleteProvider string choices => choices = choices; public List<string> GetSuggestions ModCommandAutocompleteContext context { if string.IsNullOrWhiteSpace context.CurrentToken return choices.ToList ; return choices .Where c => c.StartsWith context.CurrentToken, StringComparison.OrdinalIgnoreCase .ToList ; } }"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "Example: Contextual Dynamic Provider (Dependent on Prior Arguments)",
+    "category": "Systems & Configuration",
+    "url": "/commands/#example-contextual-dynamic-provider-dependent-on-prior-arguments",
+    "content": "csharp public class ContextualFormatAutocompleteProvider : IModCommandAutocompleteProvider { public List<string> GetSuggestions ModCommandAutocompleteContext context { // Parameter 2 suggestions depend on the value chosen for Parameter 0 subcommand ! string subcommand = context.PreviousArguments.Count > 0 ? context.PreviousArguments 0 .ToLowerInvariant : \"\"; if subcommand == \"inspect\" return new List<string> { \"json\", \"summary\", \"verbose\" }; if subcommand == \"metrics\" return new List<string> { \"fps\", \"memory\", \"nodes\", \"all\" }; return new List<string> { \"plain\" }; } } ---"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "4. Quote-Aware Argument Parsing",
+    "category": "Systems & Configuration",
+    "url": "/commands/#4-quote-aware-argument-parsing",
+    "content": "The command parser supports quoted arguments containing spaces: text /devtools inspect \"Living Room Table\" \"json\" The arguments will correctly parse into: - Argument 0: inspect - Argument 1: Living Room Table - Argument 2: json ---"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "5. Execution Handler & Authority",
+    "category": "Systems & Configuration",
+    "url": "/commands/#5-execution-handler-authority",
+    "content": "csharp private bool ExecuteDevToolsCommand ModCommandExecutionContext ctx { string subcommand = ctx.GetArg 0, \"inspect\" .ToLowerInvariant ; string target = ctx.GetArg 1, \"all\" ; string format = ctx.GetArg 2, \"summary\" ; ctx.Logger.Info $\"Executing devtools: subcommand={subcommand}, target={target}, format={format}\" ; // Inform the player in chat ctx.SendReply $\" DevTools Subcommand '{subcommand}' executed for '{target}' format: {format} .\" ; return true; }"
+  },
+  {
+    "title": "Custom Chat Commands & Contextual Autocomplete Guide",
+    "section": "Multiplayer & Authority Rules",
+    "category": "Systems & Configuration",
+    "url": "/commands/#multiplayer-authority-rules",
+    "content": "- If RequiresServerAuthority = true , the command is rejected on multiplayer clients and can only be executed by the host or server. - If DisablesAchievements = true , executing the command immediately flags the current game run in SessionIntegrity as modified by cheats."
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "HOTELZERO Extensible Mod Settings System",
+    "category": "Systems & Configuration",
+    "url": "/settings/",
+    "content": "The HOTELZERO Modding Framework provides an extensible, declarative settings system that allows C mods to define configurable options. The game automatically generates an interactive in-engine UI inside the Mod Manager, validates player inputs, clamps numeric boundaries, and persists configuration per-mod to disk. ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "1. Core Principles",
+    "category": "Systems & Configuration",
+    "url": "/settings/#1-core-principles",
+    "content": "1. Declarative Architecture : Mods declare their settings during IMod.OnLoad IModContext context . The engine handles UI generation, layout, and event wiring. 2. Type Safety & Validation : All settings are strongly typed ModBoolSetting , ModTextSetting , ModNumericSetting , ModChoiceSetting with built-in constraints character filters, regex, min/max ranges, options lists . 3. Per-Mod Isolation : Settings are saved in a structured JSON database keyed by mod ID mod settings.json , ensuring zero namespace collisions. 4. Match Safety : Settings editing is guarded by IModSettingsService.IsEditable . Modifications are permitted only from the Main Menu to prevent mid-game state desynchronization and multiplayer exploits. 5. Full Accessibility : The generated settings UI supports mouse, keyboard navigation Space , Enter , arrow keys , and gamepad controls without breaking menu focus flow. ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "2. Available Setting Types",
+    "category": "Systems & Configuration",
+    "url": "/settings/#2-available-setting-types",
+    "content": "| Setting Class | UI Control | Description | |---|---|---| | ModBoolSetting | CheckBox | Simple toggle for boolean features e.g. enabling kinetic effects . | | ModTextSetting | LineEdit | Text input supporting live character filtering, regex validation, and max length. | | ModNumericSetting | SpinBox | Integer or floating-point number with automatic clamping between MinValue and MaxValue . | | ModChoiceSetting | OptionButton | Dropdown menu allowing selection from a predefined list of valid options. | ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "3. Registering Settings in C#",
+    "category": "Systems & Configuration",
+    "url": "/settings/#3-registering-settings-in-c",
+    "content": "Settings are typically registered in your mod's OnLoad lifecycle method: csharp using System.Collections.Generic; using HotelZero.Modding; public class MyMod : IMod { private IModContext context; public void OnLoad IModContext context { context = context; var settings = new List<ModSettingDefinition> { // 1. Boolean Toggle new ModBoolSetting key: \"enable hud overlay\", displayName: \"Enable HUD Overlay\", defaultValue: true, description: \"Toggles the custom tactical HUD element.\" , // 2. Text Input with Character & Regex Constraints new ModTextSetting key: \"player callsign\", displayName: \"Tactical Callsign\", defaultValue: \"Viper-1\", description: \"Radio callsign alphanumeric and underscores only, max 16 chars .\", allowedCharactersRegex: @\"^ a-zA-Z0-9 $\", maxLength: 16 , // 3. Numeric Setting with Clamped Range e.g. 10 to 20 new ModNumericSetting key: \"battery capacity\", displayName: \"Battery Capacity\", defaultValue: 15.0f, minValue: 10.0f, maxValue: 20.0f, step: 1.0f, description: \"Overdrive battery storage clamped between 10.0 and 20.0 units .\" , // 4. Multiple Choice Dropdown new ModChoiceSetting key: \"crosshair style\", displayName: \"Crosshair Style\", options: new List<string> { \"Dot\", \"Cross\", \"Circle\", \"Dynamic\" }, defaultOption: \"Dynamic\", description: \"Visual reticle design rendered in first-person mode.\" }; // Register with the game settings service context.Settings.RegisterSettings context.Manifest.Id, settings ; // Listen for player changes context.Settings.SettingChanged += OnSettingChanged; } private void OnSettingChanged string modId, string key, object newValue { if modId != context.Manifest.Id return; context.Logger.Info $\"Setting '{key}' updated to: {newValue}\" ; } public void OnUnload { if context != null { context.Settings.SettingChanged -= OnSettingChanged; } } } ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "4. Reading Settings at Runtime",
+    "category": "Systems & Configuration",
+    "url": "/settings/#4-reading-settings-at-runtime",
+    "content": "You can query current values at any time using context.Settings.GetValue<T> : csharp // Reading a boolean bool hudEnabled = context.Settings.GetValue<bool> context.Manifest.Id, \"enable hud overlay\" ; // Reading a string string callsign = context.Settings.GetValue<string> context.Manifest.Id, \"player callsign\" ; // Reading a float automatically clamped to 10.0, 20.0 float capacity = context.Settings.GetValue<float> context.Manifest.Id, \"battery capacity\" ; // Reading a choice string reticle = context.Settings.GetValue<string> context.Manifest.Id, \"crosshair style\" ; If the player has not customized a value, GetValue<T> returns the defaultValue defined in the setting definition. ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "5. Input Validation & Clamping Behavior",
+    "category": "Systems & Configuration",
+    "url": "/settings/#5-input-validation-clamping-behavior",
+    "content": ""
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "Numeric Clamp (ModNumericSetting)",
+    "category": "Systems & Configuration",
+    "url": "/settings/#numeric-clamp-modnumericsetting",
+    "content": "- If a player or script attempts to assign a value below MinValue or above MaxValue , the service automatically clamps the value to the boundary: text Value = 5.0f --> Clamped to 10.0f Value = 25.0f --> Clamped to 20.0f - The in-game SpinBox respects these boundaries directly and will not allow the user to increment or scroll outside this range."
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "Text Filtering (ModTextSetting)",
+    "category": "Systems & Configuration",
+    "url": "/settings/#text-filtering-modtextsetting",
+    "content": "- AllowedCharactersRegex : If specified, the text box filters invalid keystrokes in real time. - MaxLength : Input longer than MaxLength is automatically truncated. ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "6. Persistence & File Storage",
+    "category": "Systems & Configuration",
+    "url": "/settings/#6-persistence-file-storage",
+    "content": "Settings are saved in the game's user data directory upon modification: - Windows : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\metadata\\mod settings.json - Linux : ~/.local/share/godot/app userdata/HOTELZERO/Mods/metadata/mod settings.json - macOS : ~/Library/Application Support/Godot/app userdata/HOTELZERO/Mods/metadata/mod settings.json"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "JSON Structure Example",
+    "category": "Systems & Configuration",
+    "url": "/settings/#json-structure-example",
+    "content": "json { \"modding showcase\": { \"enable kinetic jump\": true, \"battery capacity\": 15.0, \"custom radio tag\": \"ECHO 01\" }, \"tactical lighting mod\": { \"flashlight intensity\": 1.8, \"color mode\": \"WarmWhite\" } } ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "7. In-Game UI & Expandable Cards",
+    "category": "Systems & Configuration",
+    "url": "/settings/#7-in-game-ui-expandable-cards",
+    "content": "Inside the Mod Manager menu: 1. Each mod card sample mod.tscn contains an expandable arrow icon Arrow . 2. Clicking the arrow or pressing Enter / Right Arrow when focused rotates the arrow from 90° collapsed to -90° expanded . 3. The card dynamically animates its height from standard 89.77px to include all settings controls, smoothly shifting all subsequent mod cards downwards without overlapping. 4. Collapsing the card clicking again or pressing Left Arrow returns it to standard height and smoothly repositions the list. 5. All UI controls support gamepad stick/d-pad navigation and trigger focus events cleanly. ---"
+  },
+  {
+    "title": "HOTELZERO Extensible Mod Settings System",
+    "section": "8. In-Match Lock Guard",
+    "category": "Systems & Configuration",
+    "url": "/settings/#8-in-match-lock-guard",
+    "content": "To maintain simulation stability and prevent multiplayer cheating, ModSettingsService.IsEditable is set to false whenever a match is loaded or running: - Mod configuration changes are rejected while IsEditable == false . - Any attempt to write settings while in-game logs a warning: MODS WARN Edição de configurações bloqueada fora do Menu Principal para o mod '{modId}'. - Players must adjust mod settings from the Main Menu before embarking into an active hotel run."
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "HOTELZERO Graphics Modding API",
+    "category": "Systems & Configuration",
+    "url": "/graphics/",
+    "content": "HOTELZERO includes a native graphics customization API for mod developers. Through IModGraphicsService , mods can inject post-processing profiles, customize lighting, tonemapping, and volumetric fog, and register custom shader or material overrides with automatic, safe lifecycle cleanup. ---"
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "1. Overview & Architecture",
+    "category": "Systems & Configuration",
+    "url": "/graphics/#1-overview-architecture",
+    "content": "The graphics API is accessible via IModGraphicsService available through ModGraphicsService.Instance or service registration ."
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "Core Features",
+    "category": "Systems & Configuration",
+    "url": "/graphics/#core-features",
+    "content": "- Post-Processing Profiles : Define high-level lighting, bloom, tonemapping, and exposure presets using ModGraphicsProfile . - Shader & Material Overrides : Safely replace game shaders and materials using resource path intercepts e.g. res://Shaders/... . - Dynamic Scene Injection : Changes can be applied immediately to the active scene without reloading via RefreshActiveEnvironment SceneTree . - Safe Lifecycle Unload : When a mod is unloaded or disabled, UnregisterAllForMod modId removes all modifications and restores default rendering settings. ---"
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "2. ModGraphicsProfile Reference",
+    "category": "Systems & Configuration",
+    "url": "/graphics/#2-modgraphicsprofile-reference",
+    "content": "A ModGraphicsProfile defines optional post-processing and lighting overrides. Any property left null will not override the game's default rendering settings. csharp public class ModGraphicsProfile { public string ModId { get; set; } public string Name { get; set; } public int Priority { get; set; } // Higher priority profiles override lower ones // Glow / Bloom public bool? GlowEnabled { get; set; } public float? GlowIntensity { get; set; } public float? GlowBloom { get; set; } public float? GlowHdrThreshold { get; set; } // Tonemap & Exposure public float? TonemapExposure { get; set; } public Godot.Environment.ToneMapper? TonemapMode { get; set; } // Linear, Reinhard, Filmic, Aces public float? TonemapWhite { get; set; } // Color Adjustments public bool? AdjustmentEnabled { get; set; } public float? AdjustmentBrightness { get; set; } public float? AdjustmentContrast { get; set; } public float? AdjustmentSaturation { get; set; } public Texture2D ColorCorrectionTexture { get; set; } // Volumetric Fog & Lighting public bool? VolumetricFogEnabled { get; set; } public float? VolumetricFogDensity { get; set; } public Color? VolumetricFogAlbedo { get; set; } public Color? AmbientLightColor { get; set; } public float? AmbientLightEnergy { get; set; } } ---"
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "3. Registering a Graphics Profile",
+    "category": "Systems & Configuration",
+    "url": "/graphics/#3-registering-a-graphics-profile",
+    "content": "To register a graphics profile, instantiate ModGraphicsProfile during OnLoad : csharp using Godot; using HotelZero.Modding; public class CinematicLightingMod : IMod { private IModContext context; private const string ModId = \"cinematic lighting\"; public void OnLoad IModContext context { context = context; var profile = new ModGraphicsProfile ModId, \"Cinematic Horror Atmosphere\" { Priority = 10, // Cinematic ACES Tonemapping and Exposure TonemapMode = Godot.Environment.ToneMapper.Aces, TonemapExposure = 1.15f, // Subtle Atmospheric Bloom GlowEnabled = true, GlowBloom = 0.20f, GlowIntensity = 0.85f, GlowHdrThreshold = 1.0f, // Desaturated Cold Color Grading AdjustmentEnabled = true, AdjustmentBrightness = 1.02f, AdjustmentContrast = 1.10f, AdjustmentSaturation = 0.82f, // Dense Volumetric Fog VolumetricFogEnabled = true, VolumetricFogDensity = 0.04f, VolumetricFogAlbedo = new Color 0.12f, 0.14f, 0.18f }; var graphicsService = ModGraphicsService.Instance; graphicsService.RegisterProfile profile ; // If in-game, apply immediately to active scene if Engine.GetMainLoop is SceneTree tree { graphicsService.RefreshActiveEnvironment tree ; } context.Logger.Info \"Cinematic graphics profile registered successfully.\" ; } public void OnUnload { // Cleanly unregister all overrides and restore baseline graphics var graphicsService = ModGraphicsService.Instance; graphicsService.UnregisterAllForMod ModId ; if Engine.GetMainLoop is SceneTree tree { graphicsService.RefreshActiveEnvironment tree ; } context?.Logger.Info \"Cinematic graphics profile unloaded.\" ; } } ---"
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "4. Shader & Material Overrides",
+    "category": "Systems & Configuration",
+    "url": "/graphics/#4-shader-material-overrides",
+    "content": "Mods can intercept existing game materials and shaders at runtime: csharp // Register a custom window rain shader override var rainShader = GD.Load<Shader> \"res://Mods/MyMod/RainDistortion.gdshader\" ; ModGraphicsService.Instance.RegisterShaderOverride modId: \"my rain mod\", targetResPath: \"res://Shaders/RainyWindow.gdshader\", shader: rainShader ; // Register a custom metallic door material override var doorMat = GD.Load<Material> \"res://Mods/MyMod/RustyDoor.tres\" ; ModGraphicsService.Instance.RegisterMaterialOverride modId: \"my texture mod\", targetResPath: \"res://Materials/HotelDoor.tres\", material: doorMat ; When the game requests or checks materials, ModGraphicsService.GetShaderOverride ... or GetMaterialOverride ... returns the custom asset if registered. ---"
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "5. Performance Guidelines",
+    "category": "Systems & Configuration",
+    "url": "/graphics/#5-performance-guidelines",
+    "content": "1. Avoid Frequent Allocations : Register your profiles once during OnLoad . Avoid creating new ModGraphicsProfile instances in Process or PhysicsProcess . 2. Volumetric Fog Cost : Keep VolumetricFogDensity moderate. High-density volumetric fog combined with multiple point lights can impact lower-spec GPUs. 3. Texture References : When using ColorCorrectionTexture LUTs , ensure the texture is pre-loaded or compressed as .ctex / .png . 4. Clean Unloading : Always call graphicsService.UnregisterAllForMod modId inside your mod's OnUnload to ensure zero memory leaks and prevent persistent graphical artifacts when players return to the main menu."
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "Steam Workshop UGC Integration Guide",
+    "category": "Systems & Configuration",
+    "url": "/workshop/",
+    "content": "HOTELZERO features built-in Steam Workshop integration powered by GodotSteam UGC APIs. Players can subscribe to mods directly through Steam or the in-game Mod Manager, while creators can publish and update their creations using the HOTELZERO Modding Toolkit CLI hzmod . ---"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "1. Overview & Architecture",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#1-overview-architecture",
+    "content": "The workshop pipeline is coordinated by ModWorkshopService , which interfaces directly with GodotSteam: Steam Workshop │ Subscribe / Download ▼ GodotSteam UGC API │ Item State & Download Info ▼ ModWorkshopService │ Verification, Staging, Manifest Validation ▼ ModManager / ModLoader │ Mounting into In-Game Mod Registry ▼ Active Game Session"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "Core Capabilities",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#core-capabilities",
+    "content": "- Automatic Subscription Discovery : On startup, the game scans SteamUGC.GetSubscribedItems to discover installed or pending items. - Real-Time Progress Tracking : Download progress is tracked via SteamUGC.GetItemDownloadInfo and reported to the UI through the DownloadProgress event. - Safe Staging & Verification : Workshop items are verified for manifest validity, zip-slip security, and HZML license compliance before activation. - Local vs. Workshop Isolation : Mods are clearly flagged with IsWorkshopMod and WorkshopFileId to differentiate user-created local mods from subscribed cloud items. ---"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "2. In-Game Lifecycle & Service API",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#2-in-game-lifecycle-service-api",
+    "content": "The ModWorkshopService provides programmatic access to UGC operations: csharp var workshop = ModWorkshopService.Instance; // Subscribe to a workshop item workshop.SubscribeMod publishedFileId ; // Unsubscribe from a workshop item workshop.UnsubscribeMod publishedFileId ; // Track download progress workshop.DownloadProgress += fileId, downloadedBytes, totalBytes => { float percent = totalBytes > 0 ? float downloadedBytes / totalBytes 100f : 0f; GD.Print $\"Downloading UGC {fileId}: {percent:F1}%\" ; }; // Manually trigger workshop synchronization workshop.SynchronizeSubscribedMods ; ---"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "3. Mandatory License Requirements (HZML v1.0)",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#3-mandatory-license-requirements-hzml-v1-0",
+    "content": "All items submitted to the HOTELZERO Steam Workshop must comply with the HOTELZERO Modding License: 1. Manifest Declaration : mod.json must contain: json { \"id\": \"my workshop mod\", \"name\": \"My Workshop Mod\", \"version\": \"v1.0.0\", \"license id\": \"HZML\", \"license version\": \"1.0\" } 2. License File : The root directory of the mod archive must contain a valid copy of LICENSE.txt containing the full text of HZML v1.0. 3. Submissions lacking HZML compliance will be rejected by both the Modding Toolkit hzmod and the in-game validation engine. ---"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "4. Publishing & Updating via the Modding Toolkit (hzmod)",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#4-publishing-updating-via-the-modding-toolkit-hzmod",
+    "content": "The official CLI toolkit hzmod includes dedicated commands to build, validate, and upload mods to the Steam Workshop."
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "Prerequisites",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#prerequisites",
+    "content": "- Steam Client must be running and logged in. - The account must own the HOTELZERO base game or playtest app ID."
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "Publishing a New Mod",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#publishing-a-new-mod",
+    "content": "bash"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "1. Build and package your mod into a compliant ZIP",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#1-build-and-package-your-mod-into-a-compliant-zip",
+    "content": "hzmod build ./MyModFolder --output ./dist/MyMod.zip"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "2. Validate the package for security and HZML compliance",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#2-validate-the-package-for-security-and-hzml-compliance",
+    "content": "hzmod validate ./dist/MyMod.zip"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "3. Publish to Steam Workshop",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#3-publish-to-steam-workshop",
+    "content": "hzmod workshop publish ./dist/MyMod.zip \\ --title \"Tactical Flashlight Mod\" \\ --desc \"Adds customizable tactical lighting and lens flare.\" \\ --tags \"Lighting,Cosmetic\" \\ --preview ./preview.png Upon successful upload, hzmod will output your new PublishedFileId e.g. 3489102831 ."
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "Updating an Existing Workshop Item",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#updating-an-existing-workshop-item",
+    "content": "bash hzmod workshop update 3489102831 ./dist/MyMod v1.1.0.zip \\ --changelog \"Updated to v1.1.0 with improved battery efficiency.\" ---"
+  },
+  {
+    "title": "Steam Workshop UGC Integration Guide",
+    "section": "5. Storage & Download Paths",
+    "category": "Systems & Configuration",
+    "url": "/workshop/#5-storage-download-paths",
+    "content": "Steam automatically stages and manages UGC files in the default Steam workshop folder: - Steam UGC Cache : <SteamLibrary>\\steamapps\\workshop\\content\\<AppId>\\<PublishedFileId>\\ - Game User Data : %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\ for local mods and metadata The game creates symbolic mounts or direct read streams to the Steam UGC cache, eliminating the need to duplicate large assets on the player's hard drive."
+  },
+  {
+    "title": "Achievements & Mod Eligibility Specification",
+    "section": "Achievements & Mod Eligibility Specification",
+    "category": "Integrity, Saves & Legal",
+    "url": "/achievements/",
+    "content": "HOTELZERO implements an automated, anti-tamper integrity classification system to safeguard the authenticity of game achievements while allowing legitimate cosmetic, translation, and UI mods to run without penalties. ---"
+  },
+  {
+    "title": "Achievements & Mod Eligibility Specification",
+    "section": "1. Classification Algorithm & Hierarchy",
+    "category": "Integrity, Saves & Legal",
+    "url": "/achievements/#1-classification-algorithm-hierarchy",
+    "content": "Every mod is categorized into one of five tiers based on deep inspection of its manifest, permissions, extension points, and registered C hooks: | Category | Icon Visible | Disables Achievements | Description | |---|---|---|---| | Cosmetic | No | No | Purely visual, audio, localization, or UI tweaks with zero gameplay advantage. | | CompatibleContent | No | No | Story notes, lore items, or props that do not modify difficulty, stats, or survival balance. | | GameplayImpact | Yes | Yes | Adds new jumps, changes enemy speed, modifies inventory capacity or weapon damage. | | CheatOrTamper | Yes | Yes | Grants infinite stamina, invulnerability, air sprint, instant loot, or chat cheat commands. | | Unverifiable | Yes | Yes | Unidentified binary assemblies or ambiguous permissions. Conservatively disqualified. | ---"
+  },
+  {
+    "title": "Achievements & Mod Eligibility Specification",
+    "section": "2. Anti-Tamper Verification Rules",
+    "category": "Integrity, Saves & Legal",
+    "url": "/achievements/#2-anti-tamper-verification-rules",
+    "content": "The engine does not trust self-declarations in mod.json . Even if a mod writes: json { \"achievement category\": \"Cosmetic\" } The engine evaluates the effective capabilities: 1. Stamina Manipulation : Any use of stamina.infinite , IStaminaHook , or /stamina overrides self-declared cosmetic status to CheatOrTamper . 2. Infinite Jumps / Air Sprint : Any hook providing unlimited vertical movement is classified as GameplayImpact . 3. Cheat Commands & Inputs : Custom chat commands or custom input actions that manipulate player stats flag the mod as CheatOrTamper ."
+  },
+  {
+    "title": "Achievements & Mod Eligibility Specification",
+    "section": "Generated Justification Messages",
+    "category": "Integrity, Saves & Legal",
+    "url": "/achievements/#generated-justification-messages",
+    "content": "The engine provides transparent, human-readable explanations displayed in the sample mod.tscn tooltip: - \"this mod grants infinite stamina or alters stamina consumption.\" - \"the command '/...' alters gameplay attributes or provides cheat mechanisms.\" - \"this mod grants mid-air multi-jumps or unconstrained mobility.\" - \"this mod alters player damage, armor, or combat stats.\" ---"
+  },
+  {
+    "title": "Achievements & Mod Eligibility Specification",
+    "section": "3. Per-Session State & Immutability",
+    "category": "Integrity, Saves & Legal",
+    "url": "/achievements/#3-per-session-state-immutability",
+    "content": "1. Calculated on Session Start : Eligibility is determined at the moment a run begins ModManager.StartGameplaySession . 2. Immutable During Run : Once a session is disqualified due to active cheat or gameplay mods, disabling the mod in the Pause Menu will not restore achievement eligibility for that run. 3. Clean Session Recovery : Starting a brand new run with all cheat/gameplay mods disabled immediately restores full achievement eligibility."
+  },
+  {
+    "title": "Save Data & Mod Persistence Guide",
+    "section": "Save Data & Mod Persistence Guide",
+    "category": "Integrity, Saves & Legal",
+    "url": "/save-data/",
+    "content": "HOTELZERO features a world and run snapshot system that tracks which mods were active when a game session started, specifically identifying mods that introduce 3D objects, modify room layouts, or alter procedural generation. ---"
+  },
+  {
+    "title": "Save Data & Mod Persistence Guide",
+    "section": "1. Why Save Snapshots Matter",
+    "category": "Integrity, Saves & Legal",
+    "url": "/save-data/#1-why-save-snapshots-matter",
+    "content": "Mods fall into distinct categories regarding persistence: 1. Transient / Visual Only : UI, audio, language, or shader replacements that do not alter the saved world state. 2. Persistent World Modifiers : Mods that inject custom 3D props into rooms, add custom floor themes, alter procedural generation seeds, or register narrative story entities. If a player begins a run with a mod that alters the world, future save reloading must know which mods are required to reconstruct that world state correctly. ---"
+  },
+  {
+    "title": "Save Data & Mod Persistence Guide",
+    "section": "2. Session World Snapshot Structure",
+    "category": "Integrity, Saves & Legal",
+    "url": "/save-data/#2-session-world-snapshot-structure",
+    "content": "Whenever a new game session begins via ModManager.StartGameplaySession , the engine captures a snapshot of all active mods and saves it to: user://Mods/metadata/session world snapshot.json Example snapshot content: json { \"session id\": \"a91b4cf2-8321-4f1a-b32b-e1c8e1a12001\", \"created utc\": \"2026-10-16T22:00:00.0000000Z\", \"engine api version\": \"1.0.0\", \"has world modifications\": true, \"is achievement eligible\": false, \"disqualification reasons\": \"mod 'Modding Showcase' alters gameplay balance and survival mechanics.\" , \"active mods\": { \"mod id\": \"modding showcase\", \"version\": \"1.0.0\", \"api version\": \"1.0.0\", \"alters world\": true, \"alters procedural gen\": true, \"disables achievements\": true }, { \"mod id\": \"modding devtools demo\", \"version\": \"1.0.0\", \"api version\": \"1.0.0\", \"alters world\": false, \"alters procedural gen\": false, \"disables achievements\": false } } ---"
+  },
+  {
+    "title": "Save Data & Mod Persistence Guide",
+    "section": "3. Registering World Alterations in C#",
+    "category": "Integrity, Saves & Legal",
+    "url": "/save-data/#3-registering-world-alterations-in-c",
+    "content": "If your mod injects 3D props or custom rooms, register them via context.Scenario : csharp public void OnLoad IModContext context { // Register custom 3D prop injection context.Scenario.RegisterPropInjection new ModScenarioPropDefinition { Id = \"showcase kinetic pedestal\", TargetRoomType = \"StandardRoom\", TargetFloor = 1, Weight = 1.0f, SpawnChance = 0.5f, SceneFactory = => { var node = new Node3D ; node.Name = \"ModProp ShowcaseKineticPedestal\"; return node; } } ; // Mark the run save snapshot as having persistent world content context.Save.RecordCustomSaveData \"has kinetic pedestal\", \"true\" ; } The engine automatically inspects registered scenario props, narrative definitions, and manifest permissions scenario.room , scenario.inject , level.gen to flag the session as has world modifications = true . ---"
+  },
+  {
+    "title": "Save Data & Mod Persistence Guide",
+    "section": "4. Save Compatibility & Permadeath Rules",
+    "category": "Integrity, Saves & Legal",
+    "url": "/save-data/#4-save-compatibility-permadeath-rules",
+    "content": "- Permadeath : When the player dies in HOTELZERO, the active run save is deleted in accordance with the game's core rogue-lite mechanics. The snapshot metadata lifecycle matches the run lifecycle. - Future Checkpoint & Floor Restore : The snapshot format separates session identity session id from floor-specific progress, ensuring seamless future compatibility when multi-floor checkpoint returns are introduced. - Missing Mod Detection : When loading a future checkpoint that requires world-modifying mods, the engine compares the snapshot active mods against currently installed mods, alerting the player if required content is missing."
+  },
+  {
+    "title": "HOTELZERO Modding License (HZML) — Version 1.0",
+    "section": "HOTELZERO Modding License (HZML) — Version 1.0",
+    "category": "Integrity, Saves & Legal",
+    "url": "/license/",
+    "content": "This is the official, full legal text of the HOTELZERO Modding License HZML v1.0 governing all modifications created for HOTELZERO. > !IMPORTANT > All mods packaged for HOTELZERO must adopt this license and specify \"license id\": \"HZML\" and \"license version\": \"1.0\" in their mod.json manifest. text HOTELZERO MODDING LICENSE HZML Version 1.0 Official Modding Ecosystem & Workshop Distribution Terms ================================================================================ PREAMBLE ================================================================================ The HOTELZERO Modding License \"HZML\" or \"License\" governs the creation, distribution, publication, installation, and execution of modifications, plugins, custom content, graphics profiles, shaders, assets, levels, and tools \"Mods\" developed for the video game HOTELZERO \"Game\" , developed and published by Dollengo \"Developer\" . This License is designed to foster a vibrant, creative, fair, and safe modding community while protecting the intellectual property of the Game and ensuring that all players have unrestricted, free access to community creations. BY CREATING, PACKAGING, DOWNLOADING, INSTALLING, DISTRIBUTING, OR PUBLISHING A MOD FOR HOTELZERO, YOU AGREE TO BE BOUND BY ALL TERMS AND CONDITIONS OF THIS LICENSE. ================================================================================ SECTION 1: GRANT OF LICENSE & FREE DISTRIBUTION ================================================================================ 1.1 Free Use and Distribution: Subject to compliance with this License, creators \"Mod Authors\" are granted a worldwide, royalty-free, non-exclusive license to develop, test, package, and distribute Mods for HOTELZERO to players free of charge. 1.2 Mandatory Attribution: All distributed Mods must clearly identify the original Mod Author s , the applicable version of the Mod, and include a copy of this HZML agreement within the root directory as LICENSE.txt . 1.3 Redistribution & Modification: Players and creators may modify, adapt, or build upon existing Mods, provided that proper attribution is given to the original author s and that any derivative work is also distributed freely under the terms of the HZML. ================================================================================ SECTION 2: PROHIBITION OF MANDATORY MONETIZATION & PAYWALLS ================================================================================ 2.1 No Commercial Exploitation: Mods for HOTELZERO must be completely free to access, download, update, and play. Selling Mods, charging fees for downloads, selling access keys, or licensing Mods for commercial fees is strictly prohibited. 2.2 Paywall Prohibition: No Mod, nor any feature, update, bugfix, early-access build, cosmetic item, or gameplay advantage within a Mod, may be placed behind a paywall, paid subscription e.g., Patreon, Subscribestar, Ko-fi tier locks , or pay-per-download link shorteners. 2.3 Voluntary Donations: Mod Authors may accept voluntary donations, tips, and general crowdfunding support such as public tip jars , provided that: a Donations are entirely voluntary and non-mandatory. b Donors do not receive exclusive access to Mods, exclusive features, exclusive versions, or gameplay advantages that are withheld from non-donating players. c Access to the Mod is never conditioned upon making a donation. ================================================================================ SECTION 3: INTELLECTUAL PROPERTY & OWNERSHIP ================================================================================ 3.1 Author Ownership: Mod Authors retain full copyright and ownership of their original creations, including original 3D models, textures, animations, audio recordings, scripts, and C source code created specifically for their Mod. 3.2 Reservation of HOTELZERO Rights: Nothing in this License grants Mod Authors or third parties any rights, title, trademark rights, or ownership in: a The HOTELZERO game binary, source code, engine mechanics, or assemblies. b Proprietary HOTELZERO characters, lore, universe, dialogues, or story elements. c Official HOTELZERO logos, trademarks, trade dress, promotional assets, or official soundtrack recordings. All such rights remain the exclusive property of Dollengo. 3.3 Non-Endorsement: Mods must not state or imply that they are official products of Dollengo or officially endorsed by the HOTELZERO development team without explicit written authorization. ================================================================================ SECTION 4: THIRD-PARTY CONTENT & LEGAL COMPLIANCE ================================================================================ 4.1 Responsibility for Third-Party Content: Mod Authors are solely responsible for ensuring that all third-party assets, libraries, fonts, textures, audio samples, or code included in their Mod are used with full legal authorization, licenses, or public domain permissions. 4.2 Infringement: Using copyrighted, trademarked, or proprietary materials belonging to other parties without valid permission is a material breach of this License. ================================================================================ SECTION 5: INTEGRITY, ANTI-TAMPER & SAFETY ================================================================================ 5.1 Anti-Tamper & Achievements: HOTELZERO features an automated mod inspection and session integrity system. Mods declaring or utilizing gameplay-altering hooks, cheats, or unauthorized memory alterations will automatically flag achievement eligibility for the current session. Mod Authors must accurately declare their permissions and systems in mod.json . 5.2 Malicious Code Prohibition: Mods must not contain malicious software, spyware, cryptominers, ransomware, trojans, unauthorized data collection tools, or any payload that damages, compromises, or monitors user systems. ================================================================================ SECTION 6: CONTENT MODERATION & REMOVAL ================================================================================ 6.1 Content Standards: Mods distributed through official HOTELZERO channels, including the Steam Workshop or official in-game mod browsers, must adhere to applicable laws and community standards. Content featuring hate speech, harassment, illegal material, or extreme defamatory content is strictly forbidden. 6.2 Right of Removal: Dollengo reserves the right to remove, delist, disable, or ban from official distribution platforms including Steam Workshop any Mod that violates this License, infringes upon third-party rights, threatens user security, or disrupts game integrity. ================================================================================ SECTION 7: DISCLAIMER OF WARRANTIES & LIMITATION OF LIABILITY ================================================================================ 7.1 \"As-Is\" Provision: ALL MODS AND MODDING TOOLS ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. 7.2 Limitation of Liability: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE LAW, IN NO EVENT SHALL DOLLENGO, ITS DEVELOPERS, OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE, DISTRIBUTION, OR FAILURE OF ANY USER-CREATED MOD, INCLUDING DATA LOSS, HARDWARE DAMAGE, SAVE CORRUPTION, OR SYSTEM INSTABILITY. ================================================================================ SECTION 8: TECHNICAL INTEGRATION REQUIREMENTS ================================================================================ 8.1 Mandatory License Metadata: Every Mod distributed in the HOTELZERO ecosystem must declare: - license id : \"HZML\" - license version : \"1.0\" in its mod.json manifest file. 8.2 Inclusion of License File: The archive or root directory of every published Mod must contain the full, unmodified text of this License in a file named LICENSE.txt . 8.3 Steam Workshop Compliance: Publishing a Mod to the official HOTELZERO Steam Workshop constitutes express acceptance of the HZML and Steam Subscriber Agreement. ================================================================================ NOTE ON JURISDICTION AND LEGAL REVIEW: This is a custom community modding license intended to govern the HOTELZERO creative ecosystem. It does not replace applicable local consumer laws or platform terms of service. Creators should consult qualified legal counsel for formal legal interpretations in their jurisdiction. ================================================================================"
+  },
+  {
+    "title": "Examples Walkthrough",
+    "section": "Examples Walkthrough",
+    "category": "Examples & Maintenance",
+    "url": "/examples/",
+    "content": "<p>HOTELZERO includes three complete, officially maintained example mods in the <code>examples/</code> directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications.</p> <h2>1. HOTELZERO Modding Showcase <code>modding showcase</code> </h2> <p>A full-featured C gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests.</p> <ul> <li><strong>Directory:</strong> <code>examples/ModdingShowcase/</code></li> <li><strong>Achievement Classification:</strong> <code>GameplayImpact</code> Disables achievements due to double-jump kinetic mobility .</li> <li><strong>Key Features:</strong> <ul> <li><code>KineticJumpHook</code> implementing <code>IJumpHook</code> for mid-air double jump thrust.</li> <li><code>KineticCombatHook</code> implementing <code>ICombatHook</code> for shield deflection.</li> <li>Custom usable item: <strong>Reusable Kinetic Battery</strong>.</li> <li>Custom procedural 3D room decoration in <code>GuestRoom</code>.</li> <li>Custom narrative quest: <em>Operation Kinetic Overdrive</em>.</li> <li>Configurable mod settings: Boolean, Text callsign , and Numeric shield capacity .</li> </ul> </li> </ul> <h2>2. Developer Tools Demo <code>modding devtools demo</code> </h2> <p>Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements.</p> <ul> <li><strong>Directory:</strong> <code>examples/ModdingDeveloperToolsDemo/</code></li> <li><strong>Achievement Classification:</strong> <code>CompatibleContent</code> Achievements stay <strong>100% enabled</strong> .</li> <li><strong>Key Features:</strong> <ul> <li>Chat command <code>/devtools &lt;action&gt; target format </code> with parameter choices and contextual autocomplete.</li> <li>Custom input action <code>dev inspect trigger</code> default: <kbd>F8</kbd> or <kbd>Joypad Back</kbd> with save persistence.</li> <li>Diagnostic benchmarks and metrics overlay.</li> <li>Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval.</li> </ul> </li> </ul> <h2>3. Retro Hotel Visuals <code>retro hotel cosmetic</code> </h2> <p>A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles.</p> <ul> <li><strong>Directory:</strong> <code>examples/RetroHotel Cosmetic/</code></li> <li><strong>Achievement Classification:</strong> <code>Cosmetic</code> Achievements stay <strong>100% enabled</strong> .</li> <li><strong>Key Features:</strong> <ul> <li>CCTV 90s film grain overlay.</li> <li>Vignette edge darkening shader with adjustable intensity.</li> <li>Multiple color grading palettes Classic Hotel, Sepia 1984, Cold Corridor .</li> <li>Strict <code>cosmetic only</code> permission certification.</li> </ul> </li> </ul> <h2>Testing Example Mods In-Game</h2> <p>When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory <code>user://Mods/</code> . Open the Main Menu or Pause Menu, click <strong>MODS</strong>, and use the arrow button to inspect and tweak real-time settings for each mod!</p>"
+  },
+  {
+    "title": "API Compatibility and Migration Guidelines",
+    "section": "API Compatibility and Migration Guidelines",
+    "category": "Examples & Maintenance",
+    "url": "/compatibility/",
+    "content": "HOTELZERO follows strict semantic versioning for its modding framework to ensure long-term stability and compatibility. ---"
+  },
+  {
+    "title": "API Compatibility and Migration Guidelines",
+    "section": "1. Engine & Runtime Requirements",
+    "category": "Examples & Maintenance",
+    "url": "/compatibility/#1-engine-runtime-requirements",
+    "content": "- Godot Engine : 4.3+ / 4.4+ .NET C build - Target Framework : .NET 8.0 net8.0 - Language Level : C 12+ ---"
+  },
+  {
+    "title": "API Compatibility and Migration Guidelines",
+    "section": "2. API Versioning Rules",
+    "category": "Examples & Maintenance",
+    "url": "/compatibility/#2-api-versioning-rules",
+    "content": "The Modding API is tracked with its own version number current version: v1.0.0 : - Patch releases v1.0.x : Internal bug fixes, security enhancements, and performance optimizations. Zero breaking changes. - Minor releases v1.x.0 : New hook interfaces, added extension points, additional asset loaders. Backward compatible. - Major releases v2.0.0 : Breaking changes to interface signatures or manifest formats. ---"
+  },
+  {
+    "title": "API Compatibility and Migration Guidelines",
+    "section": "3. Specifying Compatibility in mod.json",
+    "category": "Examples & Maintenance",
+    "url": "/compatibility/#3-specifying-compatibility-in-mod-json",
+    "content": "Use the min api version and max api version fields to control supported engine versions: json { \"min api version\": \"v1.0.0\", \"max api version\": \"v1.99.99\" } If the running game's Modding API version is outside the specified range, the mod will be safely disabled with an informative message in the log."
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "Troubleshooting and FAQ",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/",
+    "content": "Common issues encountered when installing, running, or creating mods for HOTELZERO, along with diagnostic solutions. ---"
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "1. Inspecting the Modding Log",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/#1-inspecting-the-modding-log",
+    "content": "When investigating issues, your primary diagnostic source is: user://Mods/logs/modding.log On Windows: %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\logs\\modding.log This file logs: - Archive discovery and inspection results - Manifest JSON syntax errors and missing fields - Security extraction rejections e.g. Zip Slip or Zip Bomb flags - Dependency validation failures - Unhandled exceptions thrown by mod assemblies ---"
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "2. Common Issues and Solutions",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/#2-common-issues-and-solutions",
+    "content": ""
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "Issue: The \"Mods\" button is invisible on the Main Menu and Pause Menu.",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/#issue-the-mods-button-is-invisible-on-the-main-menu-and-pause-menu",
+    "content": "- Cause : By design Section 15 , the Mods button remains completely hidden if no valid mods are detected in user://Mods/ . - Solution : Ensure your mod .zip archive is placed directly inside user://Mods/ and that the root of the .zip contains a valid mod.json ."
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "Issue: \"Manifest 'mod.json' is required but was not found in the archive root.\"",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/#issue-manifest-mod-json-is-required-but-was-not-found-in-the-archive-root",
+    "content": "- Cause : Your archive contains an extra nested directory instead of having mod.json at the archive root. - Solution : Open your .zip tool, select the files inside the folder, and archive them directly."
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "Issue: \"Version '1.0' does not conform to SemVer specifications.\"",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/#issue-version-1-0-does-not-conform-to-semver-specifications",
+    "content": "- Cause : The version string in mod.json does not comply with SemVer e.g. 1.0 instead of v1.0.0 or 1.0.0 . - Solution : Update the version field to v1.0.0 ."
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "Issue: Achievements are disabled even though I set \"achievementcategory\": \"Cosmetic\".",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/#issue-achievements-are-disabled-even-though-i-set-achievementcategory-cosmetic",
+    "content": "- Cause : The engine's dynamic anti-tamper system discovered gameplay hooks, infinite stamina requests, or unrestricted DLL code inside your mod. - Solution : Check permissions and gameplay systems . Remove gameplay-altering hooks if the mod is intended to be purely visual."
+  },
+  {
+    "title": "Troubleshooting and FAQ",
+    "section": "Issue: Checkbox cannot be toggled during gameplay in the Pause Menu.",
+    "category": "Examples & Maintenance",
+    "url": "/troubleshooting/#issue-checkbox-cannot-be-toggled-during-gameplay-in-the-pause-menu",
+    "content": "- Cause : By design Section 11 , mod toggling is locked in the Pause Menu to prevent mid-game state exploitation. - Solution : Return to the Main Menu to toggle mods."
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "Modding API Changelog",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/",
+    "content": "All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here. The format is based on Keep a Changelog https://keepachangelog.com/en/1.0.0/ , and this project adheres to Semantic Versioning https://semver.org/spec/v2.0.0.html . ---"
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "[v1.1.0] - 2026-10-16",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#v1-1-0-2026-10-16",
+    "content": ""
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "Added",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#added",
+    "content": "- Programmable C Execution Architecture : - HotelZero.ModAPI standalone SDK and shared contract assembly HOTELZERO Modding/lib/HotelZero.ModAPI.dll . - Isolated dynamic assembly loading via ModCollectibleLoadContext AssemblyLoadContext with host contract sharing. - Lifecycle interface IMod with full OnLoad IModContext and OnUnload execution. - Custom Chat Commands & Contextual Autocomplete IModCommandService : - Programmable registration of chat commands with / and - prefixes. - Quote-aware argument tokenizer handling parameters with spaces. - Multi-parameter contextual autocomplete IModCommandAutocompleteProvider . - Dynamic parameter suggestions dependent on prior arguments. - Server authority enforcement and automatic achievement disqualification for cheat commands. - Custom Input Actions & Rebinding IModInputService : - Programmatic registration of custom actions into Godot's native InputMap . - Default keyboard Key and gamepad JoyButton bindings with runtime query methods GetBoundKey , GetBoundJoyButton . - Protected action safeguards preventing overriding critical system controls ui cancel , escape menu , etc. . - Persistence of player remappings in user://Mods/metadata/input bindings.json . - World & Procedural Persistence IModSaveService & IModScenarioService : - Run session snapshots session world snapshot.json tracking active mods on run start. - Identification and tracking of world-altering and procedural-modifying mods alters world , alters procedural gen . - Procedural 3D prop and decoration injection into room generation InjectIntoRoom . - Preparation for future floor/checkpoint save state restore. - Functional C Sample Mod SuperStaminaMod : - Real C compiled project SuperStaminaMod.csproj outputting assemblies/SuperStaminaMod.dll . - Implements IStaminaHook , custom chat command /stamina <mode> target duration , custom keybinding Key.H , custom usable consumable item, and 3D room decoration."
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "[v1.0.0] - 2026-10-16",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#v1-0-0-2026-10-16",
+    "content": ""
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "Added",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#added",
+    "content": "- Core Mod Loader : - Full discovery of .zip packages in user://Mods/ . - Atomic safe extraction preventing Zip Slip, path traversal, and Zip Bombs. - Manifest validation conforming to vMAJOR.MINOR.PATCH SemVer rules. - Extraction caching via installed cache.json . - Preference persistence via enabled mods.json . - Public Modding API : - IModEntry lifecycle interface. - IGameplayHook base interface with numeric Priority . - IStaminaHook for infinite sprint and consumption rate adjustments. - IJumpHook for air-jumping and vertical force multipliers. - IMovementHook for walk, sprint, crouch, and custom velocity modification. - ICombatHook for damage intake, weapon damage, and invulnerability toggling. - IEnemyHook for enemy stat scaling, spawn interception, and death triggers. - ILevelGenHook for procedural floor and room generation manipulation. - IGameEventHook for global session, floor transition, and player lifecycle events. - Runtime Asset Loader ModAssetLoader : - Safe runtime image loading PNG/JPG/WEBP via Godot Image and ImageTexture . - Safe runtime audio stream loading OGG, MP3, WAV . - Safe runtime 3D model parsing GLTF/GLB via GltfDocument . - Achievement & Session Integrity : - Automated 5-tier classification Cosmetic , CompatibleContent , GameplayImpact , CheatOrTamper , Unverifiable . - Dynamic anti-tamper inspection independent of author self-declarations. - Session-level disqualification persistence via session integrity.json . - Internal GUID authentication token guarding AchievementManager . - UI & Menus : - Direct integration into main menu.tscn Menu/VBoxContainer/ModsButton and pause menu.tscn Main/VBoxContainer/Mods . - Automatic button hiding when zero valid mods are detected. - Contextual toggle gating: interactive on Main Menu, locked on Pause Menu. - Gamepad navigation protection: checkboxes exempt from focus trapping. - Dynamic input glyph mapping for EscKey Esc, Xbox B, PS Circle, Switch B . - 2.0-second hover delay with smooth fade-in for mod descriptions and DangerIcon tooltips using ElmsSans-Bold.ttf . - Samples : - RetroHotel Cosmetic.zip cosmetic sample mod preserving achievements . - SuperStamina Cheat.zip cheat test mod demonstrating DangerIcon and achievement disqualification ."
+  }
+]

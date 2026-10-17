@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Chat Commands & Contextual Autocomplete Guide — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="Commands can be invoked in the game chat using either the / or - prefix for example, /stamina or -stamina.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="Custom Chat Commands & Contextual Autocomplete Guide — HOTELZERO Modding">
+  <meta property="og:description" content="Commands can be invoked in the game chat using either the / or - prefix for example, /stamina or -stamina.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link active">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>Systems & Configuration</span>
+            <span class="separator">/</span>
+            <span class="current">Custom Chat Commands & Contextual Autocomplete Guide</span>
+          </nav>
+          <h1 class="article-title">Custom Chat Commands & Contextual Autocomplete Guide</h1>
+          
+          <p class="article-lead">Commands can be invoked in the game chat using either the / or - prefix for example, /stamina or -stamina.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>HOTELZERO features a programmable chat command system that allows C# mods to register custom commands with full multi-parameter, contextual autocomplete, quote-aware parsing, server authority checks, and achievement integrity validation.</p>
+<p>Commands can be invoked in the game chat using either the <code>/</code> or <code>-</code> prefix (for example, <code>/stamina</code> or <code>-stamina</code>).</p>
+<hr>
+
+    <h2 id="1-registering-a-chat-command">
+      1. Registering a Chat Command
+      <a href="#1-registering-a-chat-command" class="header-anchor" aria-label="Link to 1. Registering a Chat Command">#</a>
+    </h2>
+  <p>Mods register commands during their <code>IMod.OnLoad(IModContext context)</code> lifecycle hook using <code>context.Commands.RegisterCommand(...)</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> HotelZero.Modding;
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MyMod</span> : <span class="hljs-title">IMod</span>
+{
+    <span class="hljs-keyword">private</span> IModContext _context;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
+    {
+        _context = context;
+
+        <span class="hljs-keyword">var</span> cmd = <span class="hljs-keyword">new</span> ModCommand
+        {
+            Name = <span class="hljs-string">&quot;devtools&quot;</span>,
+            Aliases = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;dt&quot;</span>, <span class="hljs-string">&quot;inspect&quot;</span> },
+            Description = <span class="hljs-string">&quot;Developer diagnostic utilities and entity inspection.&quot;</span>,
+            Category = <span class="hljs-string">&quot;Diagnostics&quot;</span>,
+            ModId = context.Manifest.Id,
+            RequiresServerAuthority = <span class="hljs-literal">false</span>,
+            DisablesAchievements = <span class="hljs-literal">false</span>, <span class="hljs-comment">// Clean developer inspection tool</span>
+            Parameters = <span class="hljs-keyword">new</span> List&lt;ModCommandParameter&gt;
+            {
+                <span class="hljs-keyword">new</span> ModCommandParameter
+                {
+                    Name = <span class="hljs-string">&quot;subcommand&quot;</span>,
+                    Type = ModCommandParameterType.Choice,
+                    IsOptional = <span class="hljs-literal">false</span>,
+                    Choices = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;inspect&quot;</span>, <span class="hljs-string">&quot;metrics&quot;</span>, <span class="hljs-string">&quot;log&quot;</span> },
+                    AutocompleteProvider = <span class="hljs-keyword">new</span> ChoiceAutocompleteProvider(<span class="hljs-keyword">new</span>[] { <span class="hljs-string">&quot;inspect&quot;</span>, <span class="hljs-string">&quot;metrics&quot;</span>, <span class="hljs-string">&quot;log&quot;</span> })
+                },
+                <span class="hljs-keyword">new</span> ModCommandParameter
+                {
+                    Name = <span class="hljs-string">&quot;target&quot;</span>,
+                    Type = ModCommandParameterType.String,
+                    IsOptional = <span class="hljs-literal">true</span>,
+                    AutocompleteProvider = <span class="hljs-keyword">new</span> TargetAutocompleteProvider()
+                },
+                <span class="hljs-keyword">new</span> ModCommandParameter
+                {
+                    Name = <span class="hljs-string">&quot;format&quot;</span>,
+                    Type = ModCommandParameterType.Choice,
+                    IsOptional = <span class="hljs-literal">true</span>,
+                    AutocompleteProvider = <span class="hljs-keyword">new</span> ContextualFormatAutocompleteProvider()
+                }
+            },
+            Handler = ExecuteDevToolsCommand
+        };
+
+        context.Commands.RegisterCommand(cmd);
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span>
+    {
+        _context?.Commands.UnregisterCommandsForMod(_context.Manifest.Id);
+    }
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="2-parameter-specifications-amp-types">
+      2. Parameter Specifications &amp; Types
+      <a href="#2-parameter-specifications-amp-types" class="header-anchor" aria-label="Link to 2. Parameter Specifications &amp; Types">#</a>
+    </h2>
+  <p>Each parameter in <code>ModCommand.Parameters</code> defines its behavior, type, and autocomplete capabilities:</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead><tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td><code>Name</code></td>
+<td><code>string</code></td>
+<td>Display name of the parameter in the chat syntax hint (e.g. <code>&lt;mode&gt;</code>).</td>
+</tr>
+<tr>
+<td><code>Type</code></td>
+<td><code>ModCommandParameterType</code></td>
+<td>Data type (<code>String</code>, <code>Number</code>, <code>Boolean</code>, <code>Choice</code>, <code>PlayerName</code>, <code>ItemId</code>, <code>EntityId</code>, <code>Custom</code>).</td>
+</tr>
+<tr>
+<td><code>IsOptional</code></td>
+<td><code>bool</code></td>
+<td>Whether the parameter is optional (<code>[param]</code>) or required (<code>&lt;param&gt;</code>).</td>
+</tr>
+<tr>
+<td><code>DefaultValue</code></td>
+<td><code>string</code></td>
+<td>Default value applied if the argument is omitted.</td>
+</tr>
+<tr>
+<td><code>Choices</code></td>
+<td><code>List&lt;string&gt;</code></td>
+<td>Static list of valid choices if <code>Type == Choice</code>.</td>
+</tr>
+<tr>
+<td><code>AutocompleteProvider</code></td>
+<td><code>IModCommandAutocompleteProvider</code></td>
+<td>Provider returning contextual suggestions for this specific parameter.</td>
+</tr>
+</tbody>
+      </table>
+    </div>
+  <hr>
+
+    <h2 id="3-contextual-multi-parameter-autocomplete">
+      3. Contextual Multi-Parameter Autocomplete
+      <a href="#3-contextual-multi-parameter-autocomplete" class="header-anchor" aria-label="Link to 3. Contextual Multi-Parameter Autocomplete">#</a>
+    </h2>
+  <p>The autocomplete engine does not stop at command names—every parameter can provide dynamic suggestions based on cursor position and previous arguments.</p>
+<p>Implement the <code>IModCommandAutocompleteProvider</code> interface:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModCommandAutocompleteProvider</span>
+{
+    <span class="hljs-function">List&lt;<span class="hljs-built_in">string</span>&gt; <span class="hljs-title">GetSuggestions</span>(<span class="hljs-params">ModCommandAutocompleteContext context</span>)</span>;
+}</code></pre>
+    </div>
+  <p>The <code>ModCommandAutocompleteContext</code> provides:</p>
+<ul>
+<li><code>CommandName</code>: The active command.</li>
+<li><code>ParameterIndex</code>: The 0-based index of the parameter being edited.</li>
+<li><code>ParameterName</code>: The parameter definition name.</li>
+<li><code>CurrentToken</code>: The text currently typed for this parameter.</li>
+<li><code>PreviousArguments</code>: List of all tokens typed prior to this parameter.</li>
+<li><code>RawInput</code>: The complete raw chat line.</li>
+<li><code>CursorPosition</code>: Character index of the cursor in the input field.</li>
+</ul>
+
+    <h3 id="example-static-choice-provider">
+      Example: Static Choice Provider
+      <a href="#example-static-choice-provider" class="header-anchor" aria-label="Link to Example: Static Choice Provider">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ChoiceAutocompleteProvider</span> : <span class="hljs-title">IModCommandAutocompleteProvider</span>
+{
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> <span class="hljs-built_in">string</span>[] _choices;
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">ChoiceAutocompleteProvider</span>(<span class="hljs-params"><span class="hljs-built_in">string</span>[] choices</span>)</span> =&gt; _choices = choices;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> List&lt;<span class="hljs-built_in">string</span>&gt; <span class="hljs-title">GetSuggestions</span>(<span class="hljs-params">ModCommandAutocompleteContext context</span>)</span>
+    {
+        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">string</span>.IsNullOrWhiteSpace(context.CurrentToken))
+            <span class="hljs-keyword">return</span> _choices.ToList();
+
+        <span class="hljs-keyword">return</span> _choices
+            .Where(c =&gt; c.StartsWith(context.CurrentToken, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+}</code></pre>
+    </div>
+  
+    <h3 id="example-contextual-dynamic-provider-dependent-on-prior-arguments">
+      Example: Contextual Dynamic Provider (Dependent on Prior Arguments)
+      <a href="#example-contextual-dynamic-provider-dependent-on-prior-arguments" class="header-anchor" aria-label="Link to Example: Contextual Dynamic Provider (Dependent on Prior Arguments)">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ContextualFormatAutocompleteProvider</span> : <span class="hljs-title">IModCommandAutocompleteProvider</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">public</span> List&lt;<span class="hljs-built_in">string</span>&gt; <span class="hljs-title">GetSuggestions</span>(<span class="hljs-params">ModCommandAutocompleteContext context</span>)</span>
+    {
+        <span class="hljs-comment">// Parameter 2 suggestions depend on the value chosen for Parameter 0 (subcommand)!</span>
+        <span class="hljs-built_in">string</span> subcommand = context.PreviousArguments.Count &gt; <span class="hljs-number">0</span> 
+            ? context.PreviousArguments[<span class="hljs-number">0</span>].ToLowerInvariant() 
+            : <span class="hljs-string">&quot;&quot;</span>;
+
+        <span class="hljs-keyword">if</span> (subcommand == <span class="hljs-string">&quot;inspect&quot;</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;json&quot;</span>, <span class="hljs-string">&quot;summary&quot;</span>, <span class="hljs-string">&quot;verbose&quot;</span> };
+
+        <span class="hljs-keyword">if</span> (subcommand == <span class="hljs-string">&quot;metrics&quot;</span>)
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;fps&quot;</span>, <span class="hljs-string">&quot;memory&quot;</span>, <span class="hljs-string">&quot;nodes&quot;</span>, <span class="hljs-string">&quot;all&quot;</span> };
+
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;plain&quot;</span> };
+    }
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="4-quote-aware-argument-parsing">
+      4. Quote-Aware Argument Parsing
+      <a href="#4-quote-aware-argument-parsing" class="header-anchor" aria-label="Link to 4. Quote-Aware Argument Parsing">#</a>
+    </h2>
+  <p>The command parser supports quoted arguments containing spaces:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">/devtools inspect &quot;Living Room Table&quot; &quot;json&quot;</code></pre>
+    </div>
+  <p>The arguments will correctly parse into:</p>
+<ul>
+<li>Argument 0: <code>inspect</code></li>
+<li>Argument 1: <code>Living Room Table</code></li>
+<li>Argument 2: <code>json</code></li>
+</ul>
+<hr>
+
+    <h2 id="5-execution-handler-amp-authority">
+      5. Execution Handler &amp; Authority
+      <a href="#5-execution-handler-amp-authority" class="header-anchor" aria-label="Link to 5. Execution Handler &amp; Authority">#</a>
+    </h2>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">ExecuteDevToolsCommand</span>(<span class="hljs-params">ModCommandExecutionContext ctx</span>)</span>
+{
+    <span class="hljs-built_in">string</span> subcommand = ctx.GetArg(<span class="hljs-number">0</span>, <span class="hljs-string">&quot;inspect&quot;</span>).ToLowerInvariant();
+    <span class="hljs-built_in">string</span> target = ctx.GetArg(<span class="hljs-number">1</span>, <span class="hljs-string">&quot;all&quot;</span>);
+    <span class="hljs-built_in">string</span> format = ctx.GetArg(<span class="hljs-number">2</span>, <span class="hljs-string">&quot;summary&quot;</span>);
+
+    ctx.Logger.Info(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Executing devtools: subcommand=<span class="hljs-subst">{subcommand}</span>, target=<span class="hljs-subst">{target}</span>, format=<span class="hljs-subst">{format}</span>&quot;</span>);
+
+    <span class="hljs-comment">// Inform the player in chat</span>
+    ctx.SendReply(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;[DevTools] Subcommand &#x27;<span class="hljs-subst">{subcommand}</span>&#x27; executed for &#x27;<span class="hljs-subst">{target}</span>&#x27; (format: <span class="hljs-subst">{format}</span>).&quot;</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="multiplayer-amp-authority-rules">
+      Multiplayer &amp; Authority Rules
+      <a href="#multiplayer-amp-authority-rules" class="header-anchor" aria-label="Link to Multiplayer &amp; Authority Rules">#</a>
+    </h3>
+  <ul>
+<li>If <code>RequiresServerAuthority = true</code>, the command is rejected on multiplayer clients and can only be executed by the host or server.</li>
+<li>If <code>DisablesAchievements = true</code>, executing the command immediately flags the current game run in <code>SessionIntegrity</code> as modified by cheats.</li>
+</ul>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/input/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Custom Input Actions</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/settings/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Mod Settings & UI</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#1-registering-a-chat-command" class="toc-link ">1. Registering a Chat Command</a></li><li><a href="#2-parameter-specifications-types" class="toc-link ">2. Parameter Specifications & Types</a></li><li><a href="#3-contextual-multi-parameter-autocomplete" class="toc-link ">3. Contextual Multi-Parameter Autocomplete</a></li><li><a href="#example-static-choice-provider" class="toc-link subheading">Example: Static Choice Provider</a></li><li><a href="#example-contextual-dynamic-provider-dependent-on-prior-arguments" class="toc-link subheading">Example: Contextual Dynamic Provider (Dependent on Prior Arguments)</a></li><li><a href="#4-quote-aware-argument-parsing" class="toc-link ">4. Quote-Aware Argument Parsing</a></li><li><a href="#5-execution-handler-authority" class="toc-link ">5. Execution Handler & Authority</a></li><li><a href="#multiplayer-authority-rules" class="toc-link subheading">Multiplayer & Authority Rules</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modding API Changelog — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="Modding API Changelog — HOTELZERO Modding">
+  <meta property="og:description" content="All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link active">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>Examples & Maintenance</span>
+            <span class="separator">/</span>
+            <span class="current">Modding API Changelog</span>
+          </nav>
+          <h1 class="article-title">Modding API Changelog</h1>
+          
+          <p class="article-lead">All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
+and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<hr>
+
+    <h2 id="v1-1-0-2026-10-16">
+      [v1.1.0] - 2026-10-16
+      <a href="#v1-1-0-2026-10-16" class="header-anchor" aria-label="Link to [v1.1.0] - 2026-10-16">#</a>
+    </h2>
+  
+    <h3 id="added">
+      Added
+      <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
+    </h3>
+  <ul>
+<li><strong>Programmable C# Execution Architecture</strong>:<ul>
+<li><code>HotelZero.ModAPI</code> standalone SDK and shared contract assembly (<code>HOTELZERO_Modding/lib/HotelZero.ModAPI.dll</code>).</li>
+<li>Isolated dynamic assembly loading via <code>ModCollectibleLoadContext</code> (<code>AssemblyLoadContext</code>) with host contract sharing.</li>
+<li>Lifecycle interface <code>IMod</code> with full <code>OnLoad(IModContext)</code> and <code>OnUnload()</code> execution.</li>
+</ul>
+</li>
+<li><strong>Custom Chat Commands &amp; Contextual Autocomplete (<code>IModCommandService</code>)</strong>:<ul>
+<li>Programmable registration of chat commands with <code>/</code> and <code>-</code> prefixes.</li>
+<li>Quote-aware argument tokenizer handling parameters with spaces.</li>
+<li>Multi-parameter contextual autocomplete (<code>IModCommandAutocompleteProvider</code>).</li>
+<li>Dynamic parameter suggestions dependent on prior arguments.</li>
+<li>Server authority enforcement and automatic achievement disqualification for cheat commands.</li>
+</ul>
+</li>
+<li><strong>Custom Input Actions &amp; Rebinding (<code>IModInputService</code>)</strong>:<ul>
+<li>Programmatic registration of custom actions into Godot&#39;s native <code>InputMap</code>.</li>
+<li>Default keyboard (<code>Key</code>) and gamepad (<code>JoyButton</code>) bindings with runtime query methods (<code>GetBoundKey</code>, <code>GetBoundJoyButton</code>).</li>
+<li>Protected action safeguards preventing overriding critical system controls (<code>ui_cancel</code>, <code>escape_menu</code>, etc.).</li>
+<li>Persistence of player remappings in <code>user://Mods/metadata/input_bindings.json</code>.</li>
+</ul>
+</li>
+<li><strong>World &amp; Procedural Persistence (<code>IModSaveService</code> &amp; <code>IModScenarioService</code>)</strong>:<ul>
+<li>Run session snapshots (<code>session_world_snapshot.json</code>) tracking active mods on run start.</li>
+<li>Identification and tracking of world-altering and procedural-modifying mods (<code>alters_world</code>, <code>alters_procedural_gen</code>).</li>
+<li>Procedural 3D prop and decoration injection into room generation (<code>InjectIntoRoom</code>).</li>
+<li>Preparation for future floor/checkpoint save state restore.</li>
+</ul>
+</li>
+<li><strong>Functional C# Sample Mod (<code>SuperStaminaMod</code>)</strong>:<ul>
+<li>Real C# compiled project (<code>SuperStaminaMod.csproj</code>) outputting <code>assemblies/SuperStaminaMod.dll</code>.</li>
+<li>Implements <code>IStaminaHook</code>, custom chat command <code>/stamina &lt;mode&gt; [target] [duration]</code>, custom keybinding (Key.H), custom usable consumable item, and 3D room decoration.</li>
+</ul>
+</li>
+</ul>
+
+    <h2 id="v1-0-0-2026-10-16">
+      [v1.0.0] - 2026-10-16
+      <a href="#v1-0-0-2026-10-16" class="header-anchor" aria-label="Link to [v1.0.0] - 2026-10-16">#</a>
+    </h2>
+  
+    <h3 id="added">
+      Added
+      <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
+    </h3>
+  <ul>
+<li><strong>Core Mod Loader</strong>:<ul>
+<li>Full discovery of <code>.zip</code> packages in <code>user://Mods/</code>.</li>
+<li>Atomic safe extraction preventing Zip Slip, path traversal, and Zip Bombs.</li>
+<li>Manifest validation conforming to <code>vMAJOR.MINOR.PATCH</code> SemVer rules.</li>
+<li>Extraction caching via <code>installed_cache.json</code>.</li>
+<li>Preference persistence via <code>enabled_mods.json</code>.</li>
+</ul>
+</li>
+<li><strong>Public Modding API</strong>:<ul>
+<li><code>IModEntry</code> lifecycle interface.</li>
+<li><code>IGameplayHook</code> base interface with numeric <code>Priority</code>.</li>
+<li><code>IStaminaHook</code> for infinite sprint and consumption rate adjustments.</li>
+<li><code>IJumpHook</code> for air-jumping and vertical force multipliers.</li>
+<li><code>IMovementHook</code> for walk, sprint, crouch, and custom velocity modification.</li>
+<li><code>ICombatHook</code> for damage intake, weapon damage, and invulnerability toggling.</li>
+<li><code>IEnemyHook</code> for enemy stat scaling, spawn interception, and death triggers.</li>
+<li><code>ILevelGenHook</code> for procedural floor and room generation manipulation.</li>
+<li><code>IGameEventHook</code> for global session, floor transition, and player lifecycle events.</li>
+</ul>
+</li>
+<li><strong>Runtime Asset Loader (<code>ModAssetLoader</code>)</strong>:<ul>
+<li>Safe runtime image loading (PNG/JPG/WEBP) via Godot <code>Image</code> and <code>ImageTexture</code>.</li>
+<li>Safe runtime audio stream loading (OGG, MP3, WAV).</li>
+<li>Safe runtime 3D model parsing (GLTF/GLB) via <code>GltfDocument</code>.</li>
+</ul>
+</li>
+<li><strong>Achievement &amp; Session Integrity</strong>:<ul>
+<li>Automated 5-tier classification (<code>Cosmetic</code>, <code>CompatibleContent</code>, <code>GameplayImpact</code>, <code>CheatOrTamper</code>, <code>Unverifiable</code>).</li>
+<li>Dynamic anti-tamper inspection independent of author self-declarations.</li>
+<li>Session-level disqualification persistence via <code>session_integrity.json</code>.</li>
+<li>Internal GUID authentication token guarding <code>AchievementManager</code>.</li>
+</ul>
+</li>
+<li><strong>UI &amp; Menus</strong>:<ul>
+<li>Direct integration into <code>main_menu.tscn</code> (<code>Menu/VBoxContainer/ModsButton</code>) and <code>pause_menu.tscn</code> (<code>Main/VBoxContainer/Mods</code>).</li>
+<li>Automatic button hiding when zero valid mods are detected.</li>
+<li>Contextual toggle gating: interactive on Main Menu, locked on Pause Menu.</li>
+<li>Gamepad navigation protection: checkboxes exempt from focus trapping.</li>
+<li>Dynamic input glyph mapping for <code>EscKey</code> (Esc, Xbox B, PS Circle, Switch B).</li>
+<li>2.0-second hover delay with smooth fade-in for mod descriptions and <code>DangerIcon</code> tooltips using <code>ElmsSans-Bold.ttf</code>.</li>
+</ul>
+</li>
+<li><strong>Samples</strong>:<ul>
+<li><code>RetroHotel_Cosmetic.zip</code> (cosmetic sample mod preserving achievements).</li>
+<li><code>SuperStamina_Cheat.zip</code> (cheat test mod demonstrating DangerIcon and achievement disqualification).</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/troubleshooting/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Troubleshooting Guide</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

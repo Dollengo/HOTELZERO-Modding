@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save Data & Mod Persistence Guide — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="1. Transient / Visual Only: UI, audio, language, or shader replacements that do not alter the saved world state.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="Save Data & Mod Persistence Guide — HOTELZERO Modding">
+  <meta property="og:description" content="1. Transient / Visual Only: UI, audio, language, or shader replacements that do not alter the saved world state.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link active">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>Integrity, Saves & Legal</span>
+            <span class="separator">/</span>
+            <span class="current">Save Data & Mod Persistence Guide</span>
+          </nav>
+          <h1 class="article-title">Save Data & Mod Persistence Guide</h1>
+          
+          <p class="article-lead">1. Transient / Visual Only: UI, audio, language, or shader replacements that do not alter the saved world state.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>HOTELZERO features a world and run snapshot system that tracks which mods were active when a game session started, specifically identifying mods that introduce 3D objects, modify room layouts, or alter procedural generation.</p>
+<hr>
+
+    <h2 id="1-why-save-snapshots-matter">
+      1. Why Save Snapshots Matter
+      <a href="#1-why-save-snapshots-matter" class="header-anchor" aria-label="Link to 1. Why Save Snapshots Matter">#</a>
+    </h2>
+  <p>Mods fall into distinct categories regarding persistence:</p>
+<ol>
+<li><strong>Transient / Visual Only</strong>: UI, audio, language, or shader replacements that do not alter the saved world state.</li>
+<li><strong>Persistent World Modifiers</strong>: Mods that inject custom 3D props into rooms, add custom floor themes, alter procedural generation seeds, or register narrative story entities.</li>
+</ol>
+<p>If a player begins a run with a mod that alters the world, future save reloading must know which mods are required to reconstruct that world state correctly.</p>
+<hr>
+
+    <h2 id="2-session-world-snapshot-structure">
+      2. Session World Snapshot Structure
+      <a href="#2-session-world-snapshot-structure" class="header-anchor" aria-label="Link to 2. Session World Snapshot Structure">#</a>
+    </h2>
+  <p>Whenever a new game session begins (via <code>ModManager.StartGameplaySession()</code>), the engine captures a snapshot of all active mods and saves it to:</p>
+<p><code>user://Mods/metadata/session_world_snapshot.json</code></p>
+<p>Example snapshot content:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">json</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;session_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a91b4cf2-8321-4f1a-b32b-e1c8e1a12001&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;created_utc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-10-16T22:00:00.0000000Z&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;engine_api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;has_world_modifications&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;is_achievement_eligible&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;disqualification_reasons&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;mod &#x27;Modding Showcase&#x27; alters gameplay balance and survival mechanics.&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;active_mods&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;mod_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;modding_showcase&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;alters_world&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;alters_procedural_gen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;disables_achievements&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;mod_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;modding_devtools_demo&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;alters_world&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;alters_procedural_gen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;disables_achievements&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div>
+  <hr>
+
+    <h2 id="3-registering-world-alterations-in-c">
+      3. Registering World Alterations in C#
+      <a href="#3-registering-world-alterations-in-c" class="header-anchor" aria-label="Link to 3. Registering World Alterations in C#">#</a>
+    </h2>
+  <p>If your mod injects 3D props or custom rooms, register them via <code>context.Scenario</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
+{
+    <span class="hljs-comment">// Register custom 3D prop injection</span>
+    context.Scenario.RegisterPropInjection(<span class="hljs-keyword">new</span> ModScenarioPropDefinition
+    {
+        Id = <span class="hljs-string">&quot;showcase_kinetic_pedestal&quot;</span>,
+        TargetRoomType = <span class="hljs-string">&quot;StandardRoom&quot;</span>,
+        TargetFloor = <span class="hljs-number">1</span>,
+        Weight = <span class="hljs-number">1.0f</span>,
+        SpawnChance = <span class="hljs-number">0.5f</span>,
+        SceneFactory = () =&gt;
+        {
+            <span class="hljs-keyword">var</span> node = <span class="hljs-keyword">new</span> Node3D();
+            node.Name = <span class="hljs-string">&quot;ModProp_ShowcaseKineticPedestal&quot;</span>;
+            <span class="hljs-keyword">return</span> node;
+        }
+    });
+
+    <span class="hljs-comment">// Mark the run save snapshot as having persistent world content</span>
+    context.Save.RecordCustomSaveData(<span class="hljs-string">&quot;has_kinetic_pedestal&quot;</span>, <span class="hljs-string">&quot;true&quot;</span>);
+}</code></pre>
+    </div>
+  <p>The engine automatically inspects registered scenario props, narrative definitions, and manifest permissions (<code>scenario.room</code>, <code>scenario.inject</code>, <code>level.gen</code>) to flag the session as <code>has_world_modifications = true</code>.</p>
+<hr>
+
+    <h2 id="4-save-compatibility-amp-permadeath-rules">
+      4. Save Compatibility &amp; Permadeath Rules
+      <a href="#4-save-compatibility-amp-permadeath-rules" class="header-anchor" aria-label="Link to 4. Save Compatibility &amp; Permadeath Rules">#</a>
+    </h2>
+  <ul>
+<li><strong>Permadeath</strong>: When the player dies in HOTELZERO, the active run save is deleted in accordance with the game&#39;s core rogue-lite mechanics. The snapshot metadata lifecycle matches the run lifecycle.</li>
+<li><strong>Future Checkpoint &amp; Floor Restore</strong>: The snapshot format separates session identity (<code>session_id</code>) from floor-specific progress, ensuring seamless future compatibility when multi-floor checkpoint returns are introduced.</li>
+<li><strong>Missing Mod Detection</strong>: When loading a future checkpoint that requires world-modifying mods, the engine compares the snapshot <code>active_mods</code> against currently installed mods, alerting the player if required content is missing.</li>
+</ul>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/achievements/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Achievements & Anti-Tamper</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/license/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Official License (HZML)</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#1-why-save-snapshots-matter" class="toc-link ">1. Why Save Snapshots Matter</a></li><li><a href="#2-session-world-snapshot-structure" class="toc-link ">2. Session World Snapshot Structure</a></li><li><a href="#3-registering-world-alterations-in-c" class="toc-link ">3. Registering World Alterations in C#</a></li><li><a href="#4-save-compatibility-permadeath-rules" class="toc-link ">4. Save Compatibility & Permadeath Rules</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

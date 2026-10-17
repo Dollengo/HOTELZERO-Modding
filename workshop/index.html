@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Workshop UGC Integration Guide — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="- Automatic Subscription Discovery: On startup, the game scans SteamUGC.GetSubscribedItems to discover installed or pending items.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="Steam Workshop UGC Integration Guide — HOTELZERO Modding">
+  <meta property="og:description" content="- Automatic Subscription Discovery: On startup, the game scans SteamUGC.GetSubscribedItems to discover installed or pending items.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link active">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>Systems & Configuration</span>
+            <span class="separator">/</span>
+            <span class="current">Steam Workshop UGC Integration Guide</span>
+          </nav>
+          <h1 class="article-title">Steam Workshop UGC Integration Guide</h1>
+          
+          <p class="article-lead">- Automatic Subscription Discovery: On startup, the game scans SteamUGC.GetSubscribedItems to discover installed or pending items.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>HOTELZERO features built-in Steam Workshop integration powered by GodotSteam UGC APIs. Players can subscribe to mods directly through Steam or the in-game Mod Manager, while creators can publish and update their creations using the HOTELZERO Modding Toolkit CLI (<code>hzmod</code>).</p>
+<hr>
+
+    <h2 id="1-overview-amp-architecture">
+      1. Overview &amp; Architecture
+      <a href="#1-overview-amp-architecture" class="header-anchor" aria-label="Link to 1. Overview &amp; Architecture">#</a>
+    </h2>
+  <p>The workshop pipeline is coordinated by <code>ModWorkshopService</code>, which interfaces directly with GodotSteam:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">plaintext</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-plaintext">[ Steam Workshop ] 
+        │ (Subscribe / Download)
+        ▼
+[ GodotSteam UGC API ] 
+        │ (Item State &amp; Download Info)
+        ▼
+[ ModWorkshopService ]
+        │ (Verification, Staging, Manifest Validation)
+        ▼
+[ ModManager / ModLoader ]
+        │ (Mounting into In-Game Mod Registry)
+        ▼
+[ Active Game Session ]</code></pre>
+    </div>
+  
+    <h3 id="core-capabilities">
+      Core Capabilities
+      <a href="#core-capabilities" class="header-anchor" aria-label="Link to Core Capabilities">#</a>
+    </h3>
+  <ul>
+<li><strong>Automatic Subscription Discovery</strong>: On startup, the game scans <code>SteamUGC.GetSubscribedItems()</code> to discover installed or pending items.</li>
+<li><strong>Real-Time Progress Tracking</strong>: Download progress is tracked via <code>SteamUGC.GetItemDownloadInfo()</code> and reported to the UI through the <code>DownloadProgress</code> event.</li>
+<li><strong>Safe Staging &amp; Verification</strong>: Workshop items are verified for manifest validity, zip-slip security, and HZML license compliance before activation.</li>
+<li><strong>Local vs. Workshop Isolation</strong>: Mods are clearly flagged with <code>IsWorkshopMod</code> and <code>WorkshopFileId</code> to differentiate user-created local mods from subscribed cloud items.</li>
+</ul>
+<hr>
+
+    <h2 id="2-in-game-lifecycle-amp-service-api">
+      2. In-Game Lifecycle &amp; Service API
+      <a href="#2-in-game-lifecycle-amp-service-api" class="header-anchor" aria-label="Link to 2. In-Game Lifecycle &amp; Service API">#</a>
+    </h2>
+  <p>The <code>ModWorkshopService</code> provides programmatic access to UGC operations:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> workshop = ModWorkshopService.Instance;
+
+<span class="hljs-comment">// Subscribe to a workshop item</span>
+workshop.SubscribeMod(publishedFileId);
+
+<span class="hljs-comment">// Unsubscribe from a workshop item</span>
+workshop.UnsubscribeMod(publishedFileId);
+
+<span class="hljs-comment">// Track download progress</span>
+workshop.DownloadProgress += (fileId, downloadedBytes, totalBytes) =&gt;
+{
+    <span class="hljs-built_in">float</span> percent = totalBytes &gt; <span class="hljs-number">0</span> ? (<span class="hljs-built_in">float</span>)downloadedBytes / totalBytes * <span class="hljs-number">100f</span> : <span class="hljs-number">0f</span>;
+    GD.Print(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Downloading UGC <span class="hljs-subst">{fileId}</span>: <span class="hljs-subst">{percent:F1}</span>%&quot;</span>);
+};
+
+<span class="hljs-comment">// Manually trigger workshop synchronization</span>
+workshop.SynchronizeSubscribedMods();</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="3-mandatory-license-requirements-hzml-v1-0">
+      3. Mandatory License Requirements (HZML v1.0)
+      <a href="#3-mandatory-license-requirements-hzml-v1-0" class="header-anchor" aria-label="Link to 3. Mandatory License Requirements (HZML v1.0)">#</a>
+    </h2>
+  <p>All items submitted to the HOTELZERO Steam Workshop <strong>must</strong> comply with the HOTELZERO Modding License:</p>
+<ol>
+<li><strong>Manifest Declaration</strong>: <code>mod.json</code> must contain:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">json</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my_workshop_mod&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My Workshop Mod&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HZML&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div>
+  </li>
+<li><strong>License File</strong>: The root directory of the mod archive must contain a valid copy of <code>LICENSE.txt</code> containing the full text of HZML v1.0.</li>
+<li>Submissions lacking HZML compliance will be rejected by both the Modding Toolkit (<code>hzmod</code>) and the in-game validation engine.</li>
+</ol>
+<hr>
+
+    <h2 id="4-publishing-amp-updating-via-the-modding-toolkit-hzmod">
+      4. Publishing &amp; Updating via the Modding Toolkit (<code>hzmod</code>)
+      <a href="#4-publishing-amp-updating-via-the-modding-toolkit-hzmod" class="header-anchor" aria-label="Link to 4. Publishing &amp; Updating via the Modding Toolkit (hzmod)">#</a>
+    </h2>
+  <p>The official CLI toolkit (<code>hzmod</code>) includes dedicated commands to build, validate, and upload mods to the Steam Workshop.</p>
+
+    <h3 id="prerequisites">
+      Prerequisites
+      <a href="#prerequisites" class="header-anchor" aria-label="Link to Prerequisites">#</a>
+    </h3>
+  <ul>
+<li>Steam Client must be running and logged in.</li>
+<li>The account must own the HOTELZERO base game or playtest app ID.</li>
+</ul>
+
+    <h3 id="publishing-a-new-mod">
+      Publishing a New Mod
+      <a href="#publishing-a-new-mod" class="header-anchor" aria-label="Link to Publishing a New Mod">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-bash"><span class="hljs-comment"># 1. Build and package your mod into a compliant ZIP</span>
+hzmod build ./MyModFolder --output ./dist/MyMod.zip
+
+<span class="hljs-comment"># 2. Validate the package for security and HZML compliance</span>
+hzmod validate ./dist/MyMod.zip
+
+<span class="hljs-comment"># 3. Publish to Steam Workshop</span>
+hzmod workshop publish ./dist/MyMod.zip \
+  --title <span class="hljs-string">&quot;Tactical Flashlight Mod&quot;</span> \
+  --desc <span class="hljs-string">&quot;Adds customizable tactical lighting and lens flare.&quot;</span> \
+  --tags <span class="hljs-string">&quot;Lighting,Cosmetic&quot;</span> \
+  --preview ./preview.png</code></pre>
+    </div>
+  <p>Upon successful upload, <code>hzmod</code> will output your new <code>PublishedFileId</code> (e.g. <code>3489102831</code>).</p>
+
+    <h3 id="updating-an-existing-workshop-item">
+      Updating an Existing Workshop Item
+      <a href="#updating-an-existing-workshop-item" class="header-anchor" aria-label="Link to Updating an Existing Workshop Item">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-bash">hzmod workshop update 3489102831 ./dist/MyMod_v1.1.0.zip \
+  --changelog <span class="hljs-string">&quot;Updated to v1.1.0 with improved battery efficiency.&quot;</span></code></pre>
+    </div>
+  <hr>
+
+    <h2 id="5-storage-amp-download-paths">
+      5. Storage &amp; Download Paths
+      <a href="#5-storage-amp-download-paths" class="header-anchor" aria-label="Link to 5. Storage &amp; Download Paths">#</a>
+    </h2>
+  <p>Steam automatically stages and manages UGC files in the default Steam workshop folder:</p>
+<ul>
+<li><strong>Steam UGC Cache</strong>: <code>&lt;SteamLibrary&gt;\steamapps\workshop\content\&lt;AppId&gt;\&lt;PublishedFileId&gt;\</code></li>
+<li><strong>Game User Data</strong>: <code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\</code> (for local mods and metadata)</li>
+</ul>
+<p>The game creates symbolic mounts or direct read streams to the Steam UGC cache, eliminating the need to duplicate large assets on the player&#39;s hard drive.</p>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/graphics/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Graphics & Visual Profiles</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/achievements/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Achievements & Anti-Tamper</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#1-overview-architecture" class="toc-link ">1. Overview & Architecture</a></li><li><a href="#core-capabilities" class="toc-link subheading">Core Capabilities</a></li><li><a href="#2-in-game-lifecycle-service-api" class="toc-link ">2. In-Game Lifecycle & Service API</a></li><li><a href="#3-mandatory-license-requirements-hzml-v1-0" class="toc-link ">3. Mandatory License Requirements (HZML v1.0)</a></li><li><a href="#4-publishing-updating-via-the-modding-toolkit-hzmod" class="toc-link ">4. Publishing & Updating via the Modding Toolkit (hzmod)</a></li><li><a href="#prerequisites" class="toc-link subheading">Prerequisites</a></li><li><a href="#publishing-a-new-mod" class="toc-link subheading">Publishing a New Mod</a></li><li><a href="#updating-an-existing-workshop-item" class="toc-link subheading">Updating an Existing Workshop Item</a></li><li><a href="#5-storage-download-paths" class="toc-link ">5. Storage & Download Paths</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

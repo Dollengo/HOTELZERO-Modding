@@ -19,8 +19,8 @@ const ROOT_DIR = process.env.DOCS_DIR
 const DIST_DIR = path.resolve(WEBSITE_DIR, 'dist');
 const TEMPLATE_PATH = path.resolve(__dirname, 'template.html');
 
-// Determine base path (e.g., for GitHub Pages repository subpath)
-const BASE_PATH = process.env.BASE_PATH || '';
+// Determine base path (e.g., for GitHub Pages repository subpath /HOTELZERO-Modding)
+const BASE_PATH = process.env.BASE_PATH ? process.env.BASE_PATH : '/HOTELZERO-Modding';
 
 // Documentation Navigation & Page Hierarchy
 const NAVIGATION = [
@@ -461,10 +461,19 @@ async function buildDocumentation() {
         const sourcePath = path.resolve(ROOT_DIR, item.source);
         if (fs.existsSync(sourcePath)) {
           markdownContent = fs.readFileSync(sourcePath, 'utf-8');
+        } else {
+          try {
+            const { execSync } = require('child_process');
+            markdownContent = execSync(`git show main:${item.source}`, { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'ignore'] });
+          } catch (_) {
+            console.warn(`[WARN] Source file not found: ${sourcePath} (nor in git main:${item.source})`);
+            markdownContent = `# ${item.title}\n\nDocumentation for this section is being prepared.`;
+          }
+        }
 
-          if (item.isLicense) {
-            // Wrap raw license in clean presentation
-            markdownContent = `
+        if (item.isLicense) {
+          // Wrap raw license in clean presentation
+          markdownContent = `
 # HOTELZERO Modding License (HZML) — Version 1.0
 
 This is the official, full legal text of the **HOTELZERO Modding License (HZML v1.0)** governing all modifications created for HOTELZERO.
@@ -475,11 +484,7 @@ This is the official, full legal text of the **HOTELZERO Modding License (HZML v
 \`\`\`text
 ${markdownContent}
 \`\`\`
-            `;
-          }
-        } else {
-          console.warn(`[WARN] Source file not found: ${sourcePath}`);
-          markdownContent = `# ${item.title}\n\nDocumentation for this section is being prepared.`;
+          `;
         }
       }
 
@@ -571,6 +576,35 @@ ${markdownContent}
   // Write Search Index JSON
   fs.writeFileSync(path.join(DIST_DIR, 'search-index.json'), JSON.stringify(searchIndex, null, 2), 'utf-8');
   console.log(`Generated search-index.json with ${searchIndex.length} searchable entries.`);
+
+  // Create .nojekyll file to disable Jekyll on GitHub Pages
+  fs.writeFileSync(path.join(DIST_DIR, '.nojekyll'), '', 'utf-8');
+
+  // If running in a repository root on website branch, sync dist to root for direct GitHub Pages deployment
+  if (fs.existsSync(path.resolve(WEBSITE_DIR, '.git'))) {
+    const entries = fs.readdirSync(DIST_DIR);
+    for (const entry of entries) {
+      if (entry === 'dist' || entry === 'node_modules' || entry === '.git' || entry === 'src') continue;
+      const srcPath = path.join(DIST_DIR, entry);
+      const dstPath = path.join(WEBSITE_DIR, entry);
+      if (entry === 'scripts') {
+        fs.mkdirSync(dstPath, { recursive: true });
+        for (const scriptFile of fs.readdirSync(srcPath)) {
+          fs.copyFileSync(path.join(srcPath, scriptFile), path.join(dstPath, scriptFile));
+        }
+        continue;
+      }
+      if (fs.existsSync(dstPath)) {
+        fs.rmSync(dstPath, { force: true, recursive: true });
+      }
+      if (fs.statSync(srcPath).isDirectory()) {
+        fs.cpSync(srcPath, dstPath, { recursive: true });
+      } else {
+        fs.copyFileSync(srcPath, dstPath);
+      }
+    }
+    console.log('Synced built documentation to website branch root for direct GitHub Pages branch hosting.');
+  }
 
   console.log(`Successfully built ${pageCount} documentation pages + 404 page in dist/!`);
 }

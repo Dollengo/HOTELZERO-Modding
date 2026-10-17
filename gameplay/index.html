@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gameplay Modding Guide — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="HOTELZERO provides an extensible architecture where all core mechanics—movement, stamina, jump physics, and combat—can be customized or augmented via typed C hooks.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="Gameplay Modding Guide — HOTELZERO Modding">
+  <meta property="og:description" content="HOTELZERO provides an extensible architecture where all core mechanics—movement, stamina, jump physics, and combat—can be customized or augmented via typed C hooks.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link active">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>C# Modding API</span>
+            <span class="separator">/</span>
+            <span class="current">Gameplay Modding Guide</span>
+          </nav>
+          <h1 class="article-title">Gameplay Modding Guide</h1>
+          
+          <p class="article-lead">HOTELZERO provides an extensible architecture where all core mechanics—movement, stamina, jump physics, and combat—can be customized or augmented via typed C hooks.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>HOTELZERO provides an extensible architecture where all core mechanics—movement, stamina, jump physics, and combat—can be customized or augmented via typed C# hooks.</p>
+<hr>
+
+    <h2 id="1-creating-a-gameplay-hook-class">
+      1. Creating a Gameplay Hook Class
+      <a href="#1-creating-a-gameplay-hook-class" class="header-anchor" aria-label="Link to 1. Creating a Gameplay Hook Class">#</a>
+    </h2>
+  <p>To modify gameplay, your mod assembly must implement one or more of the interfaces in <code>HotelZero.Modding.API.Hooks</code>.</p>
+<p>Here is a complete example of a mod that implements a Double Jump mechanic:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> Godot;
+<span class="hljs-keyword">using</span> HotelZero.Modding.API;
+<span class="hljs-keyword">using</span> HotelZero.Modding.API.Hooks;
+
+<span class="hljs-keyword">namespace</span> <span class="hljs-title">DoubleJumpMod</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">DoubleJumpEntry</span> : <span class="hljs-title">IModEntry</span>
+    {
+        <span class="hljs-keyword">private</span> DoubleJumpHook? _hook;
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnModLoaded</span>(<span class="hljs-params">ModContext context</span>)</span>
+        {
+            _hook = <span class="hljs-keyword">new</span> DoubleJumpHook(context.ModId);
+            context.Registry.RegisterHook&lt;IJumpHook&gt;(_hook);
+            context.Logger.Info(<span class="hljs-string">&quot;Double Jump hook registered successfully.&quot;</span>);
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnModUnloaded</span>()</span>
+        {
+            <span class="hljs-comment">// Clean unregistration prevents memory leaks</span>
+            _hook = <span class="hljs-literal">null</span>;
+        }
+    }
+
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">DoubleJumpHook</span> : <span class="hljs-title">IJumpHook</span>
+    {
+        <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; }
+        <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Priority =&gt; <span class="hljs-number">10</span>; <span class="hljs-comment">// Executes with priority 10</span>
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">DoubleJumpHook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>
+        {
+            ModId = modId;
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">CanAirJump</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> currentAirJumps, <span class="hljs-built_in">bool</span> isGrounded</span>)</span>
+        {
+            <span class="hljs-comment">// Allow 1 extra jump in mid-air</span>
+            <span class="hljs-keyword">return</span> !isGrounded &amp;&amp; currentAirJumps &lt; <span class="hljs-number">1</span>;
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">ModifyJumpForce</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseForce</span>)</span>
+        {
+            <span class="hljs-keyword">return</span> baseForce * <span class="hljs-number">1.1f</span>; <span class="hljs-comment">// 10% higher jump</span>
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnJump</span>(<span class="hljs-params">Node3D player, <span class="hljs-built_in">bool</span> wasAirJump</span>)</span>
+        {
+            <span class="hljs-keyword">if</span> (wasAirJump)
+            {
+                GD.Print(<span class="hljs-string">&quot;Player executed an air jump!&quot;</span>);
+            }
+        }
+    }
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="2-modifying-stamina-consumption">
+      2. Modifying Stamina Consumption
+      <a href="#2-modifying-stamina-consumption" class="header-anchor" aria-label="Link to 2. Modifying Stamina Consumption">#</a>
+    </h2>
+  <p>You can make stamina consumption more forgiving or completely infinite:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">EnduranceHook</span> : <span class="hljs-title">IStaminaHook</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Priority =&gt; <span class="hljs-number">0</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">EnduranceHook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span> =&gt; ModId = modId;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">IsInfiniteStaminaRequested</span>()</span>
+    {
+        <span class="hljs-comment">// Return false for balanced mods to preserve achievements</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">ModifyStaminaCost</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseCost, <span class="hljs-built_in">string</span> actionType</span>)</span>
+    {
+        <span class="hljs-comment">// Reduce sprint stamina drain by 50%</span>
+        <span class="hljs-keyword">if</span> (actionType == <span class="hljs-string">&quot;sprint&quot;</span>)
+            <span class="hljs-keyword">return</span> baseCost * <span class="hljs-number">0.5f</span>;
+
+        <span class="hljs-keyword">return</span> baseCost;
+    }
+}</code></pre>
+    </div>
+  <blockquote>
+<p><strong>Notice</strong>: Returning <code>true</code> from <code>IsInfiniteStaminaRequested()</code> or declaring <code>stamina.infinite</code> in <code>mod.json</code> will trigger the <code>DangerIcon</code> and disqualify achievements for that game session.</p>
+</blockquote>
+<hr>
+
+    <h2 id="3-custom-movement-mechanics">
+      3. Custom Movement Mechanics
+      <a href="#3-custom-movement-mechanics" class="header-anchor" aria-label="Link to 3. Custom Movement Mechanics">#</a>
+    </h2>
+  <p>Adjust walk, sprint, and crouch velocities using <code>IMovementHook</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">SpeedHook</span> : <span class="hljs-title">IMovementHook</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Priority =&gt; <span class="hljs-number">5</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">SpeedHook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span> =&gt; ModId = modId;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">ModifyWalkSpeed</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseSpeed</span>)</span> =&gt; baseSpeed * <span class="hljs-number">1.25f</span>;
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">ModifySprintSpeed</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseSpeed</span>)</span> =&gt; baseSpeed * <span class="hljs-number">1.35f</span>;
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">ModifyCrouchSpeed</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseSpeed</span>)</span> =&gt; baseSpeed * <span class="hljs-number">1.5f</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> Vector3 <span class="hljs-title">ModifyVelocity</span>(<span class="hljs-params">Vector3 currentVelocity, <span class="hljs-built_in">float</span> delta</span>)</span>
+    {
+        <span class="hljs-comment">// Optional custom physics or drift adjustments</span>
+        <span class="hljs-keyword">return</span> currentVelocity;
+    }
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="4-priority-resolution">
+      4. Priority Resolution
+      <a href="#4-priority-resolution" class="header-anchor" aria-label="Link to 4. Priority Resolution">#</a>
+    </h2>
+  <p>When multiple active mods implement the same hook:</p>
+<ul>
+<li>Hooks are executed in descending order of <code>Priority</code> (<code>100</code> executes before <code>10</code>, which executes before <code>0</code>).</li>
+<li>If one hook requests <code>IsInfiniteStaminaRequested() == true</code>, the engine grants infinite stamina immediately.</li>
+<li>Speed and damage multipliers chain progressively across registered hooks.</li>
+</ul>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/api/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">API Reference</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/hooks/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Hooks & Overrides</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#1-creating-a-gameplay-hook-class" class="toc-link ">1. Creating a Gameplay Hook Class</a></li><li><a href="#2-modifying-stamina-consumption" class="toc-link ">2. Modifying Stamina Consumption</a></li><li><a href="#3-custom-movement-mechanics" class="toc-link ">3. Custom Movement Mechanics</a></li><li><a href="#4-priority-resolution" class="toc-link ">4. Priority Resolution</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

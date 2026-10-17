@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mod Structure and Manifest Schema — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="All HOTELZERO mods are distributed as standard .zip archives. The game inspects, validates, and extracts them safely at runtime.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="Mod Structure and Manifest Schema — HOTELZERO Modding">
+  <meta property="og:description" content="All HOTELZERO mods are distributed as standard .zip archives. The game inspects, validates, and extracts them safely at runtime.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link active">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>Architecture & Packaging</span>
+            <span class="separator">/</span>
+            <span class="current">Mod Structure and Manifest Schema</span>
+          </nav>
+          <h1 class="article-title">Mod Structure and Manifest Schema</h1>
+          
+          <p class="article-lead">All HOTELZERO mods are distributed as standard .zip archives. The game inspects, validates, and extracts them safely at runtime.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>All HOTELZERO mods are distributed as standard <code>.zip</code> archives. The game inspects, validates, and extracts them safely at runtime.</p>
+<hr>
+
+    <h2 id="1-archive-directory-layout">
+      1. Archive Directory Layout
+      <a href="#1-archive-directory-layout" class="header-anchor" aria-label="Link to 1. Archive Directory Layout">#</a>
+    </h2>
+  <p>A typical mod <code>.zip</code> archive must follow this layout:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">MyMod.zip
+├── mod.json                     (REQUIRED: manifest metadata)
+├── LICENSE.txt                  (REQUIRED: full text of HZML v1.0 license)
+├── icon.png                     (OPTIONAL: 64x64 to 256x256 PNG display icon)
+├── README.md                    (OPTIONAL: release notes or instructions)
+├── bin/                         (OPTIONAL: for compiled .NET 8 assemblies)
+│   └── MyMod.dll
+└── assets/                      (OPTIONAL: runtime textures, audio, 3D models)
+    ├── textures/
+    │   └── custom_wallpaper.png
+    ├── audio/
+    │   └── ambient_drone.ogg
+    └── models/
+        └── custom_prop.glb</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="2-complete-manifest-schema-mod-json">
+      2. Complete Manifest Schema (<code>mod.json</code>)
+      <a href="#2-complete-manifest-schema-mod-json" class="header-anchor" aria-label="Link to 2. Complete Manifest Schema (mod.json)">#</a>
+    </h2>
+  <p>The <code>mod.json</code> file must be encoded in UTF-8 without BOM.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">json</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;$schema&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://raw.githubusercontent.com/Dollengo/HOTELZERO-Modding/main/schemas/mod.schema.json&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my_unique_mod_id&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My Mod Display Name&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v1.2.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HZML&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;min_api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;max_api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;game_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;*&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;A detailed description of the mod displayed on hover.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ModderName&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;icon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;icon.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;dependencies&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;core_lib_mod&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;v1.0.0&quot;</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;incompatibilities&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;conflicting_mod_id&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;extension_points&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;gameplay.stamina&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;assets.texture&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;permissions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;asset_override&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;achievement_category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Cosmetic&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;achievement_restriction_reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;gameplay_systems&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;textures&quot;</span>
+  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;entry_dll&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bin/MyMod.dll&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;entry_class&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MyNamespace.MyModEntry&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div>
+  
+    <h3 id="field-definitions">
+      Field Definitions
+      <a href="#field-definitions" class="header-anchor" aria-label="Link to Field Definitions">#</a>
+    </h3>
+  
+    <div class="table-wrapper">
+      <table>
+        <thead><tr>
+<th>Field</th>
+<th>Type</th>
+<th align="center">Required</th>
+<th>Description</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td><code>id</code></td>
+<td><code>string</code></td>
+<td align="center"><strong>Yes</strong></td>
+<td>Unique identifier using alphanumeric characters, underscores, hyphens, and dots (<code>^[a-zA-Z0-9_\-\.]+$</code>).</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>string</code></td>
+<td align="center"><strong>Yes</strong></td>
+<td>Human-readable title displayed in the Mods menu.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>string</code></td>
+<td align="center"><strong>Yes</strong></td>
+<td>Semantic version matching <code>vMAJOR.MINOR.PATCH</code> (e.g. <code>v1.0.0</code>). The engine automatically normalizes non-prefixed versions.</td>
+</tr>
+<tr>
+<td><code>license_id</code></td>
+<td><code>string</code></td>
+<td align="center"><strong>Yes</strong></td>
+<td>Official license identifier. Must be <code>&quot;HZML&quot;</code> (HOTELZERO Modding License).</td>
+</tr>
+<tr>
+<td><code>license_version</code></td>
+<td><code>string</code></td>
+<td align="center"><strong>Yes</strong></td>
+<td>Official license version string (e.g. <code>&quot;1.0&quot;</code>).</td>
+</tr>
+<tr>
+<td><code>min_api_version</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Minimum supported HOTELZERO Modding API version (default: <code>v1.0.0</code>).</td>
+</tr>
+<tr>
+<td><code>max_api_version</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Maximum supported API version. Leave empty for forward-compatibility.</td>
+</tr>
+<tr>
+<td><code>game_version</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Target game version string or <code>*</code> for all versions.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Explanation shown in the 2-second hover tooltip. Displays default localized empty text if omitted.</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Author or studio attribution.</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Relative path inside the zip to a PNG image file.</td>
+</tr>
+<tr>
+<td><code>dependencies</code></td>
+<td><code>object</code></td>
+<td align="center">No</td>
+<td>Key-value pairs of required mod IDs and their minimum SemVer versions.</td>
+</tr>
+<tr>
+<td><code>incompatibilities</code></td>
+<td><code>array</code></td>
+<td align="center">No</td>
+<td>List of mod IDs that cannot be active concurrently.</td>
+</tr>
+<tr>
+<td><code>extension_points</code></td>
+<td><code>array</code></td>
+<td align="center">No</td>
+<td>Extension points touched (e.g. <code>gameplay.stamina</code>, <code>gameplay.jump</code>, <code>levelgen.rooms</code>).</td>
+</tr>
+<tr>
+<td><code>permissions</code></td>
+<td><code>array</code></td>
+<td align="center">No</td>
+<td>Required system capabilities (e.g. <code>asset_override</code>, <code>gameplay_hook</code>, <code>stamina.infinite</code>).</td>
+</tr>
+<tr>
+<td><code>achievement_category</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Author self-declaration (<code>Cosmetic</code>, <code>CompatibleContent</code>, <code>GameplayImpact</code>, <code>CheatOrTamper</code>).</td>
+</tr>
+<tr>
+<td><code>achievement_restriction_reason</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Explanatory note displayed when achievements are disqualified.</td>
+</tr>
+<tr>
+<td><code>gameplay_systems</code></td>
+<td><code>array</code></td>
+<td align="center">No</td>
+<td>Specific game mechanics modified (e.g. <code>stamina</code>, <code>movement</code>, <code>combat</code>, <code>weapons</code>).</td>
+</tr>
+<tr>
+<td><code>entry_dll</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Relative path to compiled C# <code>.dll</code> entry point.</td>
+</tr>
+<tr>
+<td><code>entry_class</code></td>
+<td><code>string</code></td>
+<td align="center">No</td>
+<td>Fully-qualified C# class name implementing <code>IModEntry</code> or hook interfaces.</td>
+</tr>
+</tbody>
+      </table>
+    </div>
+  <hr>
+
+    <h2 id="3-versioning-specifications-semver">
+      3. Versioning Specifications (SemVer)
+      <a href="#3-versioning-specifications-semver" class="header-anchor" aria-label="Link to 3. Versioning Specifications (SemVer)">#</a>
+    </h2>
+  <p>HOTELZERO strictly enforces Semantic Versioning (SemVer 2.0.0):</p>
+<ul>
+<li><strong>Format</strong>: <code>vMAJOR.MINOR.PATCH</code> (e.g. <code>v1.0.0</code>, <code>v2.4.12</code>).</li>
+<li><strong>Major</strong>: Incremented for breaking changes or incompatible API overhauls.</li>
+<li><strong>Minor</strong>: Incremented for backward-compatible new features.</li>
+<li><strong>Patch</strong>: Incremented for backward-compatible bug fixes.</li>
+</ul>
+<hr>
+
+    <h2 id="4-archive-safety-rules">
+      4. Archive Safety Rules
+      <a href="#4-archive-safety-rules" class="header-anchor" aria-label="Link to 4. Archive Safety Rules">#</a>
+    </h2>
+  <p>The HOTELZERO Mod Loader enforces strict security constraints during zip extraction:</p>
+<ul>
+<li><strong>Zip Slip Prevention</strong>: Archives with paths containing <code>..</code> or absolute prefixes (e.g., <code>C:\</code> or <code>/etc/</code>) are rejected immediately.</li>
+<li><strong>Zip Bomb Safeguards</strong>: Maximum file count is capped at 2,000 files; individual file size cannot exceed 100 MB; total uncompressed size cannot exceed 500 MB; compression ratios over 100:1 are aborted.</li>
+<li><strong>Atomic Extraction</strong>: Mod archives are extracted into isolated directories under <code>user://Mods/Installed/&lt;mod_id&gt;/</code>.</li>
+</ul>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/download/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Developer Kit Download</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/assets/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Assets & Resources</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#1-archive-directory-layout" class="toc-link ">1. Archive Directory Layout</a></li><li><a href="#2-complete-manifest-schema-mod-json" class="toc-link ">2. Complete Manifest Schema (mod.json)</a></li><li><a href="#field-definitions" class="toc-link subheading">Field Definitions</a></li><li><a href="#3-versioning-specifications-semver" class="toc-link ">3. Versioning Specifications (SemVer)</a></li><li><a href="#4-archive-safety-rules" class="toc-link ">4. Archive Safety Rules</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

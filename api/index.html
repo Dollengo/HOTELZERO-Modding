@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOTELZERO Modding API Reference — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="This document provides technical documentation of the C interfaces, classes, and namespaces exposed by the HOTELZERO Modding API.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="HOTELZERO Modding API Reference — HOTELZERO Modding">
+  <meta property="og:description" content="This document provides technical documentation of the C interfaces, classes, and namespaces exposed by the HOTELZERO Modding API.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link active">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>C# Modding API</span>
+            <span class="separator">/</span>
+            <span class="current">HOTELZERO Modding API Reference</span>
+          </nav>
+          <h1 class="article-title">HOTELZERO Modding API Reference</h1>
+          
+          <p class="article-lead">This document provides technical documentation of the C interfaces, classes, and namespaces exposed by the HOTELZERO Modding API.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>This document provides technical documentation of the C# interfaces, classes, and namespaces exposed by the HOTELZERO Modding API.</p>
+<hr>
+
+    <h2 id="namespaces-overview">
+      Namespaces Overview
+      <a href="#namespaces-overview" class="header-anchor" aria-label="Link to Namespaces Overview">#</a>
+    </h2>
+  <ul>
+<li><strong><code>HotelZero.Modding</code></strong>: Core engine loader, manifests, registries, and security.</li>
+<li><strong><code>HotelZero.Modding.API</code></strong>: Public lifecycle interfaces and mod entry points.</li>
+<li><strong><code>HotelZero.Modding.API.Hooks</code></strong>: Gameplay extension hooks for stamina, movement, jumping, combat, enemies, level generation, and events.</li>
+<li><strong><code>HotelZero.Modding.Achievements</code></strong>: Integrity verification and session tracking.</li>
+</ul>
+<hr>
+
+    <h2 id="1-lifecycle-interface-imod">
+      1. Lifecycle Interface: <code>IMod</code>
+      <a href="#1-lifecycle-interface-imod" class="header-anchor" aria-label="Link to 1. Lifecycle Interface: IMod">#</a>
+    </h2>
+  <p>The main entry point for compiled C# mods.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">namespace</span> <span class="hljs-title">HotelZero.Modding</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IMod</span>
+    {
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;summary&gt;</span></span>
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> Called when the mod is loaded and activated by the ModManager.</span>
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> Register all hooks, commands, inputs, items, scenarios, and listeners here.</span>
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;/summary&gt;</span></span>
+        <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>;
+
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;summary&gt;</span></span>
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> Called when the mod is deactivated or unloaded.</span>
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> Clean up hooks, listeners, and registrations to avoid leaks.</span>
+        <span class="hljs-comment"><span class="hljs-doctag">///</span> <span class="hljs-doctag">&lt;/summary&gt;</span></span>
+        <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span>;
+    }
+}</code></pre>
+    </div>
+  
+    <h3 id="imodcontext-services-amp-properties">
+      <code>IModContext</code> Services &amp; Properties
+      <a href="#imodcontext-services-amp-properties" class="header-anchor" aria-label="Link to IModContext Services &amp; Properties">#</a>
+    </h3>
+  <ul>
+<li><code>ModManifest Manifest { get; }</code>: Full manifest configuration (<code>mod.json</code>).</li>
+<li><code>string ModDirectory { get; }</code>: Absolute path to extracted mod folder in <code>user://Mods/Installed/&lt;id&gt;/</code>.</li>
+<li><code>ModLogger Logger { get; }</code>: Scoped logger writing to console and <code>user://Mods/logs/modding.log</code>.</li>
+<li><code>IModRegistry Registry { get; }</code>: Registry for gameplay hooks and assets.</li>
+<li><code>IModCommandService Commands { get; }</code>: Service for registering custom chat commands and autocomplete.</li>
+<li><code>IModInputService Input { get; }</code>: Service for registering Godot InputMap actions and keybindings.</li>
+<li><code>IModScenarioService Scenario { get; }</code>: Service for injecting 3D props and custom rooms into procedural generation.</li>
+<li><code>IModItemService Items { get; }</code>: Service for registering custom usable and equipable items.</li>
+<li><code>IModNarrativeService Stories { get; }</code>: Service for registering custom story quests, dialogues, and narratives.</li>
+<li><code>IModSaveService Save { get; }</code>: Service for recording world persistence and run snapshot metadata.</li>
+<li><code>IModSettingsService Settings { get; }</code>: Service for declaring, reading, and handling configurable mod settings.</li>
+<li><code>IModGraphicsService Graphics { get; }</code>: Service for post-processing profiles, bloom, ACES tonemapper, and shader overrides.</li>
+</ul>
+<hr>
+
+    <h2 id="2-gameplay-hook-interfaces">
+      2. Gameplay Hook Interfaces
+      <a href="#2-gameplay-hook-interfaces" class="header-anchor" aria-label="Link to 2. Gameplay Hook Interfaces">#</a>
+    </h2>
+  <p>All gameplay hooks implement <code>IGameplayHook</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; }
+    <span class="hljs-built_in">int</span> Priority { <span class="hljs-keyword">get</span>; } <span class="hljs-comment">// Higher priority hooks execute first</span>
+}</code></pre>
+    </div>
+  
+    <h3 id="2-1-istaminahook">
+      2.1. <code>IStaminaHook</code>
+      <a href="#2-1-istaminahook" class="header-anchor" aria-label="Link to 2.1. IStaminaHook">#</a>
+    </h3>
+  <p>Intercepts player stamina consumption and sprint mechanics.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IStaminaHook</span> : <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-comment">// Return true to enable infinite sprint stamina (disqualifies achievements)</span>
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">IsInfiniteStaminaRequested</span>()</span>;
+
+    <span class="hljs-comment">// Modify stamina consumption rate (e.g. 0.5f for half drain)</span>
+    <span class="hljs-function"><span class="hljs-built_in">float</span> <span class="hljs-title">ModifyStaminaCost</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseCost, <span class="hljs-built_in">string</span> actionType</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="2-2-ijumphook">
+      2.2. <code>IJumpHook</code>
+      <a href="#2-2-ijumphook" class="header-anchor" aria-label="Link to 2.2. IJumpHook">#</a>
+    </h3>
+  <p>Intercepts jumping mechanics and mid-air jumps.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IJumpHook</span> : <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-comment">// Return true to allow infinite or multi-jumps in mid-air</span>
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">CanAirJump</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> currentAirJumps, <span class="hljs-built_in">bool</span> isGrounded</span>)</span>;
+
+    <span class="hljs-comment">// Modify vertical impulse velocity</span>
+    <span class="hljs-function"><span class="hljs-built_in">float</span> <span class="hljs-title">ModifyJumpForce</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseForce</span>)</span>;
+
+    <span class="hljs-comment">// Notification fired on jump execution</span>
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnJump</span>(<span class="hljs-params">Node3D player, <span class="hljs-built_in">bool</span> wasAirJump</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="2-3-imovementhook">
+      2.3. <code>IMovementHook</code>
+      <a href="#2-3-imovementhook" class="header-anchor" aria-label="Link to 2.3. IMovementHook">#</a>
+    </h3>
+  <p>Alters horizontal velocity, walk speeds, and crouch parameters.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IMovementHook</span> : <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-function"><span class="hljs-built_in">float</span> <span class="hljs-title">ModifyWalkSpeed</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseSpeed</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">float</span> <span class="hljs-title">ModifySprintSpeed</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseSpeed</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">float</span> <span class="hljs-title">ModifyCrouchSpeed</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseSpeed</span>)</span>;
+    <span class="hljs-function">Vector3 <span class="hljs-title">ModifyVelocity</span>(<span class="hljs-params">Vector3 currentVelocity, <span class="hljs-built_in">float</span> delta</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="2-4-icombathook">
+      2.4. <code>ICombatHook</code>
+      <a href="#2-4-icombathook" class="header-anchor" aria-label="Link to 2.4. ICombatHook">#</a>
+    </h3>
+  <p>Modifies incoming and outgoing damage, invulnerability, and weapon stats.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ICombatHook</span> : <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-comment">// Return true to make player completely invulnerable</span>
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">IsInvulnerabilityRequested</span>()</span>;
+
+    <span class="hljs-comment">// Modify damage applied to player</span>
+    <span class="hljs-function"><span class="hljs-built_in">float</span> <span class="hljs-title">ModifyDamageReceived</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> incomingDamage, Node3D? attacker</span>)</span>;
+
+    <span class="hljs-comment">// Modify weapon damage dealt to enemies</span>
+    <span class="hljs-function"><span class="hljs-built_in">float</span> <span class="hljs-title">ModifyDamageDealt</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseDamage, Node3D target, <span class="hljs-built_in">string</span> weaponId</span>)</span>;
+
+    <span class="hljs-comment">// Notification on bullet impact</span>
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnHitLanded</span>(<span class="hljs-params">Node3D victim, <span class="hljs-built_in">float</span> finalDamage, <span class="hljs-built_in">bool</span> isHeadshot</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="2-5-ienemyhook">
+      2.5. <code>IEnemyHook</code>
+      <a href="#2-5-ienemyhook" class="header-anchor" aria-label="Link to 2.5. IEnemyHook">#</a>
+    </h3>
+  <p>Intercepts enemy spawning, AI behaviors, and death drops.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IEnemyHook</span> : <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnEnemySpawned</span>(<span class="hljs-params">Node3D enemy, <span class="hljs-built_in">string</span> enemyType</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ModifyEnemyStats</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> enemyType, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">float</span> health, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">float</span> speed, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">float</span> damage</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnEnemyKilled</span>(<span class="hljs-params">Node3D enemy, Node3D? killer</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="2-6-ilevelgenhook">
+      2.6. <code>ILevelGenHook</code>
+      <a href="#2-6-ilevelgenhook" class="header-anchor" aria-label="Link to 2.6. ILevelGenHook">#</a>
+    </h3>
+  <p>Intercepts procedural floor generation, room placement, and obstacle spawning.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">ILevelGenHook</span> : <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">BeforeGenerateLevel</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> floorNumber, Godot.Collections.Dictionary&lt;<span class="hljs-built_in">string</span>, Variant&gt; parameters</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnRoomSpawned</span>(<span class="hljs-params">Node3D roomNode, <span class="hljs-built_in">string</span> roomType, <span class="hljs-built_in">int</span> floorNumber</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">AfterGenerateLevel</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> floorNumber, Node3D levelRoot</span>)</span>;
+}</code></pre>
+    </div>
+  
+    <h3 id="2-7-igameeventhook">
+      2.7. <code>IGameEventHook</code>
+      <a href="#2-7-igameeventhook" class="header-anchor" aria-label="Link to 2.7. IGameEventHook">#</a>
+    </h3>
+  <p>Observes global game lifecycle and session transitions.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IGameEventHook</span> : <span class="hljs-title">IGameplayHook</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnSessionStarted</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> sessionId</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnFloorChanged</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> newFloor</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnPlayerSpawned</span>(<span class="hljs-params">Node3D player</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnPlayerDied</span>(<span class="hljs-params">Node3D player, <span class="hljs-built_in">string</span> cause</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OnSessionEnded</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> sessionId, <span class="hljs-built_in">bool</span> completed</span>)</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="3-safe-runtime-asset-loading-modassetloader">
+      3. Safe Runtime Asset Loading (<code>ModAssetLoader</code>)
+      <a href="#3-safe-runtime-asset-loading-modassetloader" class="header-anchor" aria-label="Link to 3. Safe Runtime Asset Loading (ModAssetLoader)">#</a>
+    </h2>
+  <p>The <code>ModAssetLoader</code> provides safe methods to load external files into Godot objects without unpacking protected package resources:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// Load external PNG/JPG textures safely</span>
+Texture2D? tex = ModAssetLoader.LoadTexture(absoluteImagePath);
+
+<span class="hljs-comment">// Load external OGG Vorbis, MP3, or WAV sound files</span>
+AudioStream? audio = ModAssetLoader.LoadAudio(absoluteAudioPath);
+
+<span class="hljs-comment">// Instantiate external GLTF/GLB 3D models safely</span>
+Node3D? model = ModAssetLoader.LoadGltfModel(absoluteGltfPath);</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="4-modregistry-api">
+      4. ModRegistry API
+      <a href="#4-modregistry-api" class="header-anchor" aria-label="Link to 4. ModRegistry API">#</a>
+    </h2>
+  <p>Mods register their implementations via <code>ModRegistry</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ModRegistry</span>
+{
+    <span class="hljs-comment">// Register gameplay hooks</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterHook</span>&lt;<span class="hljs-title">T</span>&gt;(<span class="hljs-params">T hook</span>) <span class="hljs-keyword">where</span> T : <span class="hljs-keyword">class</span>, IGameplayHook</span>;
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterHook</span>&lt;<span class="hljs-title">T</span>&gt;(<span class="hljs-params">T hook</span>) <span class="hljs-keyword">where</span> T : <span class="hljs-keyword">class</span>, IGameplayHook</span>;
+
+    <span class="hljs-comment">// Register texture replacements</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterAssetOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> targetVirtualPath, Texture2D customTexture, <span class="hljs-built_in">string</span> modId</span>)</span>;
+
+    <span class="hljs-comment">// Register custom items and weapons</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">RegisterCustomItem</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> itemId, CustomItemDefinition itemDef</span>)</span>;
+
+    <span class="hljs-comment">// Clean unregistration of all elements by ModId</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterAllForMod</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="5-mod-settings-api-imodsettingsservice">
+      5. Mod Settings API (<code>IModSettingsService</code>)
+      <a href="#5-mod-settings-api-imodsettingsservice" class="header-anchor" aria-label="Link to 5. Mod Settings API (IModSettingsService)">#</a>
+    </h2>
+  <p>Declared settings automatically appear in the Mod Manager UI and persist per-mod across sessions:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModSettingsService</span>
+{
+    <span class="hljs-built_in">bool</span> IsEditable { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } <span class="hljs-comment">// Guarded: false during active matches</span>
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSettings</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId, IEnumerable&lt;ModSettingDefinition&gt; definitions</span>)</span>;
+    <span class="hljs-function"><span class="hljs-title">IReadOnlyList</span>&lt;<span class="hljs-title">ModSettingDefinition</span>&gt; <span class="hljs-title">GetDefinitions</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+    
+    <span class="hljs-function">T <span class="hljs-title">GetValue</span>&lt;<span class="hljs-title">T</span>&gt;(<span class="hljs-params"><span class="hljs-built_in">string</span> modId, <span class="hljs-built_in">string</span> key</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">SetValue</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId, <span class="hljs-built_in">string</span> key, <span class="hljs-built_in">object</span> <span class="hljs-keyword">value</span></span>)</span>;
+    
+    <span class="hljs-keyword">event</span> Action&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt; SettingChanged;
+}</code></pre>
+    </div>
+  <p>See <a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_SETTINGS.md">Mod Settings System</a> for full guide and UI integration.</p>
+<hr>
+
+    <h2 id="6-graphics-modding-api-imodgraphicsservice">
+      6. Graphics Modding API (<code>IModGraphicsService</code>)
+      <a href="#6-graphics-modding-api-imodgraphicsservice" class="header-anchor" aria-label="Link to 6. Graphics Modding API (IModGraphicsService)">#</a>
+    </h2>
+  <p>Allows registering post-processing profiles, environment parameters, and shader/material overrides:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModGraphicsService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterProfile</span>(<span class="hljs-params">ModGraphicsProfile profile</span>)</span>;
+    <span class="hljs-function">ModGraphicsProfile <span class="hljs-title">GetProfile</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> key</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterProfile</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+    
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterShaderOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId, <span class="hljs-built_in">string</span> targetResPath, Shader shader</span>)</span>;
+    <span class="hljs-function">Shader <span class="hljs-title">GetShaderOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> targetResPath</span>)</span>;
+    
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterMaterialOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId, <span class="hljs-built_in">string</span> targetResPath, Material material</span>)</span>;
+    <span class="hljs-function">Material <span class="hljs-title">GetMaterialOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> targetResPath</span>)</span>;
+    
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ApplyToEnvironment</span>(<span class="hljs-params">Godot.Environment environment</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RefreshActiveEnvironment</span>(<span class="hljs-params">SceneTree tree</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterAllForMod</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+}</code></pre>
+    </div>
+  <p>See <a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GRAPHICS_MODDING.md">Graphics Modding API</a> for full guide and shader overrides.</p>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/security/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Package Security & Sandboxing</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/gameplay/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Gameplay Systems</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

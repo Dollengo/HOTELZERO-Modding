@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Getting Started: Creating Your First HOTELZERO Mod — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="Welcome to the beginner's guide for creating, building, and installing mods for HOTELZERO.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="Getting Started: Creating Your First HOTELZERO Mod — HOTELZERO Modding">
+  <meta property="og:description" content="Welcome to the beginner's guide for creating, building, and installing mods for HOTELZERO.">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/png" href="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+      
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link active">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+    
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+    
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>Getting Started</span>
+            <span class="separator">/</span>
+            <span class="current">Getting Started: Creating Your First HOTELZERO Mod</span>
+          </nav>
+          <h1 class="article-title">Getting Started: Creating Your First HOTELZERO Mod</h1>
+          
+          <p class="article-lead">Welcome to the beginner's guide for creating, building, and installing mods for HOTELZERO.</p>
+          
+        </header>
+
+        <div class="content-body">
+          <p>Welcome to the beginner&#39;s guide for creating, building, and installing mods for <strong>HOTELZERO</strong>.</p>
+<p>This tutorial walks you through everything you need to know to scaffold a simple, working mod template, customize its behavior, and test it immediately by running the game directly from the <strong>Godot Engine Editor</strong>.</p>
+<hr>
+
+    <h2 id="1-prerequisites">
+      1. Prerequisites
+      <a href="#1-prerequisites" class="header-anchor" aria-label="Link to 1. Prerequisites">#</a>
+    </h2>
+  <p>Before you start, make sure you have:</p>
+<ol>
+<li><strong>.NET 8.0 SDK</strong> installed (<a href="https://dotnet.microsoft.com/download/dotnet/8.0">Download .NET 8.0 SDK</a>).</li>
+<li><strong>Godot Engine 4.x</strong> with .NET (C#) support.</li>
+<li>The <strong>HOTELZERO</strong> project repository open on your computer.</li>
+</ol>
+<hr>
+
+    <h2 id="2-recommended-method-using-the-hotelzero-modding-toolkit-hzmod">
+      2. Recommended Method: Using the HOTELZERO Modding Toolkit (<code>hzmod</code>)
+      <a href="#2-recommended-method-using-the-hotelzero-modding-toolkit-hzmod" class="header-anchor" aria-label="Link to 2. Recommended Method: Using the HOTELZERO Modding Toolkit (hzmod)">#</a>
+    </h2>
+  <p>The fastest and most reliable way to start modding is with the official <strong>HOTELZERO Modding Toolkit CLI</strong>. It automatically configures dependencies, generates compliant manifests with the official <strong>HZML</strong> license, and compiles and deploys your mod directly to Godot&#39;s mod directory in a single command.</p>
+
+    <h3 id="how-to-run-the-toolkit-cli">
+      How to Run the Toolkit CLI
+      <a href="#how-to-run-the-toolkit-cli" class="header-anchor" aria-label="Link to How to Run the Toolkit CLI">#</a>
+    </h3>
+  <p>From a terminal in the root directory of the HOTELZERO repository, you can invoke the toolkit directly with:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">powershell</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-powershell"><span class="hljs-comment"># Windows PowerShell</span>
+dotnet run <span class="hljs-literal">--project</span> HOTELZERO_Modding/tools/HOTELZERO<span class="hljs-literal">-Modding-Toolkit</span>/HotelZero.Modding.Toolkit.csproj <span class="hljs-literal">--</span> &lt;command&gt; [<span class="hljs-type">options</span>]</code></pre>
+    </div>
+  <p><em>(Optional Tip: You can alias this command to <code>hzmod</code> in your terminal for faster typing)</em>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">powershell</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-powershell"><span class="hljs-built_in">Set-Alias</span> hzmod <span class="hljs-string">&quot;dotnet run --project D:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\tools\HOTELZERO-Modding-Toolkit\HotelZero.Modding.Toolkit.csproj --&quot;</span></code></pre>
+    </div>
+  <hr>
+
+    <h3 id="step-1-scaffold-a-new-mod-template">
+      Step 1: Scaffold a New Mod Template
+      <a href="#step-1-scaffold-a-new-mod-template" class="header-anchor" aria-label="Link to Step 1: Scaffold a New Mod Template">#</a>
+    </h3>
+  <p>To create a brand-new, ready-to-compile mod project:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">powershell</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-powershell">dotnet run <span class="hljs-literal">--project</span> HOTELZERO_Modding/tools/HOTELZERO<span class="hljs-literal">-Modding-Toolkit</span>/HotelZero.Modding.Toolkit.csproj <span class="hljs-literal">--</span> new MyFirstMod <span class="hljs-literal">--id</span> my_first_mod <span class="hljs-literal">--author</span> <span class="hljs-string">&quot;YourName&quot;</span> <span class="hljs-literal">--template</span> gameplay</code></pre>
+    </div>
+  <p>This immediately creates a <code>my_first_mod/</code> directory with the following structure:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">my_first_mod/
+├── mod.json               # Manifest metadata pre-configured with HZML v1.0
+├── LICENSE.txt            # Official HOTELZERO Modding License (required)
+├── my_first_mod.csproj    # C# project referencing HotelZero.ModAPI.dll
+├── README.md              # Project documentation
+├── icon.png               # Default mod icon
+└── src/
+    └── ModEntry.cs        # Main C# lifecycle logic (IMod)</code></pre>
+    </div>
+  <hr>
+
+    <h3 id="step-2-understanding-the-template-files">
+      Step 2: Understanding the Template Files
+      <a href="#step-2-understanding-the-template-files" class="header-anchor" aria-label="Link to Step 2: Understanding the Template Files">#</a>
+    </h3>
+  <ol>
+<li><p><strong><code>mod.json</code></strong>:
+The manifest file identifies your mod to the engine:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">json</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my_first_mod&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MyFirstMod&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;min_api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;game_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;0.1.*&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Custom mod created with the HOTELZERO Modding Toolkit.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;YourName&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;icon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;icon.png&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;entry_dll&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;assemblies/my_first_mod.dll&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;entry_class&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my_first_mod.ModEntry&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HZML&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;achievement_category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;GameplayImpact&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div>
+  <blockquote>
+<p><strong>Important</strong>: All HOTELZERO mods must specify <code>&quot;license_id&quot;: &quot;HZML&quot;</code> and <code>&quot;license_version&quot;: &quot;1.0&quot;</code>.</p>
+</blockquote>
+</li>
+<li><p><strong><code>LICENSE.txt</code></strong>:
+Contains the full terms of the official HOTELZERO Modding License (HZML v1.0). The toolkit automatically copies this file into your mod folder.</p>
+</li>
+<li><p><strong><code>src/ModEntry.cs</code></strong>:
+The entry point implementing <code>IMod</code>. The generated file looks like this:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> HotelZero.Modding;
+
+<span class="hljs-keyword">namespace</span> <span class="hljs-title">my_first_mod</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ModEntry</span> : <span class="hljs-title">IMod</span>
+    {
+        <span class="hljs-keyword">private</span> IModContext _context;
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
+        {
+            _context = context;
+            _context.Logger.Info(<span class="hljs-string">&quot;MyFirstMod initialized successfully!&quot;</span>);
+
+            <span class="hljs-comment">// Register a chat command: /hello</span>
+            <span class="hljs-keyword">var</span> cmd = <span class="hljs-keyword">new</span> ModCommand
+            {
+                Name = <span class="hljs-string">&quot;hello&quot;</span>,
+                Description = <span class="hljs-string">&quot;Greeting command from MyFirstMod.&quot;</span>,
+                Category = <span class="hljs-string">&quot;General&quot;</span>,
+                ModId = context.Manifest.Id,
+                Handler = (ctx) =&gt;
+                {
+                    <span class="hljs-built_in">string</span> caller = ctx.GetArg(<span class="hljs-number">0</span>, <span class="hljs-string">&quot;Survivor&quot;</span>);
+                    ctx.SendReply(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;[MyFirstMod] Welcome to HOTELZERO, <span class="hljs-subst">{caller}</span>!&quot;</span>);
+                    <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+                }
+            };
+            context.Commands.RegisterCommand(cmd);
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span>
+        {
+            _context?.Commands.UnregisterCommandsForMod(_context.Manifest.Id);
+        }
+    }
+}</code></pre>
+    </div>
+  </li>
+</ol>
+<hr>
+
+    <h3 id="step-3-install-the-mod-directly-into-the-game">
+      Step 3: Install the Mod Directly into the Game
+      <a href="#step-3-install-the-mod-directly-into-the-game" class="header-anchor" aria-label="Link to Step 3: Install the Mod Directly into the Game">#</a>
+    </h3>
+  <p>The toolkit has a built-in <code>install</code> command that performs all compilation, packaging, and staging automatically:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">powershell</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-powershell">dotnet run <span class="hljs-literal">--project</span> HOTELZERO_Modding/tools/HOTELZERO<span class="hljs-literal">-Modding-Toolkit</span>/HotelZero.Modding.Toolkit.csproj <span class="hljs-literal">--</span> install ./my_first_mod</code></pre>
+    </div>
+  <p>This single command:</p>
+<ol>
+<li><strong>Validates</strong> <code>mod.json</code> syntax and HZML license presence.</li>
+<li><strong>Compiles</strong> your C# code into <code>assemblies/my_first_mod.dll</code>.</li>
+<li><strong>Packages</strong> everything into <code>my_first_mod.zip</code>.</li>
+<li><strong>Installs</strong> the <code>.zip</code> directly into Godot&#39;s user mods directory:<ul>
+<li><strong>Windows</strong>: <code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\MyFirstMod.zip</code></li>
+<li><strong>Linux</strong>: <code>~/.local/share/godot/app_userdata/HOTELZERO/Mods/MyFirstMod.zip</code></li>
+</ul>
+</li>
+<li>Clears any stale cache so the game recognizes your changes immediately.</li>
+</ol>
+<hr>
+
+    <h3 id="step-4-testing-your-mod-inside-godot">
+      Step 4: Testing Your Mod Inside Godot
+      <a href="#step-4-testing-your-mod-inside-godot" class="header-anchor" aria-label="Link to Step 4: Testing Your Mod Inside Godot">#</a>
+    </h3>
+  <ol>
+<li>Open the project in the <strong>Godot Editor</strong>.</li>
+<li>Press <strong>F5</strong> (or click the <strong>Play</strong> button in the top-right corner) to run the game.</li>
+<li>In the Main Menu, click <strong>MODS</strong>:<ul>
+<li>You will see <strong>MyFirstMod</strong> listed with its checkmark enabled.</li>
+<li>Hovering over the item or selecting it reveals the description and author details.</li>
+</ul>
+</li>
+<li>Start a game match.</li>
+<li>Press <strong><code>T</code></strong> or <strong><code>Enter</code></strong> to open the in-game chat, type:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">/hello Explorer</code></pre>
+    </div>
+  </li>
+<li>Press Enter. The chat will immediately reply:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">text</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-text">[MyFirstMod] Welcome to HOTELZERO, Explorer!</code></pre>
+    </div>
+  </li>
+</ol>
+<p>You have now created, compiled, and verified your first C# gameplay mod!</p>
+<hr>
+
+    <h2 id="3-alternative-manual-creation-asset-pure-cosmetic-mods">
+      3. Alternative: Manual Creation (Asset / Pure Cosmetic Mods)
+      <a href="#3-alternative-manual-creation-asset-pure-cosmetic-mods" class="header-anchor" aria-label="Link to 3. Alternative: Manual Creation (Asset / Pure Cosmetic Mods)">#</a>
+    </h2>
+  <p>If you are only creating a texture replacement, audio mod, or cosmetic overhaul that doesn&#39;t need C# code:</p>
+<ol>
+<li>Create a workspace folder: <code>MyCosmeticMod/</code>.</li>
+<li>Add your custom textures or audio under an <code>assets/</code> subfolder.</li>
+<li>Copy <code>HOTELZERO_Modding/LICENSE_HZML.txt</code> into your folder and name it <code>LICENSE.txt</code>.</li>
+<li>Create <code>mod.json</code>:
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">json</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my_cosmetic_mod&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;My Cosmetic Overhaul&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HZML&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;license_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;YourName&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Custom visual corridor overhaul.&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;achievement_category&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Cosmetic&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+    </div>
+  </li>
+<li>Compress the contents of <code>MyCosmeticMod/</code> into <code>MyCosmeticMod.zip</code>.</li>
+<li>Copy <code>MyCosmeticMod.zip</code> to:<ul>
+<li><code>%APPDATA%\Godot\app_userdata\HOTELZERO\Mods\</code></li>
+</ul>
+</li>
+<li>Launch the game in Godot (F5) to test. Pure cosmetic mods leave Steam achievements <strong>fully enabled</strong>.</li>
+</ol>
+<hr>
+
+    <h2 id="4-next-steps-amp-advanced-topics">
+      4. Next Steps &amp; Advanced Topics
+      <a href="#4-next-steps-amp-advanced-topics" class="header-anchor" aria-label="Link to 4. Next Steps &amp; Advanced Topics">#</a>
+    </h2>
+  <p>Now that you know how to create and install mods, explore the advanced features of the HOTELZERO Modding API:</p>
+<ul>
+<li><a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_SETTINGS.md">Custom Mod Settings UI</a>: Add interactive checkboxes, sliders (with min/max clamps), and text boxes to the in-game mod menu.</li>
+<li><a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GRAPHICS_MODDING.md">Graphics Modding API</a>: Customize ACES tone mapping, bloom, exposure, and atmospheric volumetric fog.</li>
+<li><a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHAT_COMMANDS.md">Chat Commands &amp; Autocomplete</a>: Build multi-parameter contextual chat commands with argument suggestions.</li>
+<li><a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GAMEPLAY_MODDING.md">Gameplay Modding</a>: Hook into player jumping, stamina depletion, locomotion, and enemy AI.</li>
+<li><a href="file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STEAM_WORKSHOP.md">Steam Workshop</a>: Publish your creation to the Steam Workshop using the toolkit.</li>
+</ul>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+          
+      <a href="/HOTELZERO-Modding/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Introduction & Overview</span>
+      </a>
+    
+      <a href="/HOTELZERO-Modding/toolkit/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Modding Toolkit CLI</span>
+      </a>
+    
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><a href="#1-prerequisites" class="toc-link ">1. Prerequisites</a></li><li><a href="#2-recommended-method-using-the-hotelzero-modding-toolkit-hzmod" class="toc-link ">2. Recommended Method: Using the HOTELZERO Modding Toolkit (hzmod)</a></li><li><a href="#how-to-run-the-toolkit-cli" class="toc-link subheading">How to Run the Toolkit CLI</a></li><li><a href="#step-1-scaffold-a-new-mod-template" class="toc-link subheading">Step 1: Scaffold a New Mod Template</a></li><li><a href="#step-2-understanding-the-template-files" class="toc-link subheading">Step 2: Understanding the Template Files</a></li><li><a href="#step-3-install-the-mod-directly-into-the-game" class="toc-link subheading">Step 3: Install the Mod Directly into the Game</a></li><li><a href="#step-4-testing-your-mod-inside-godot" class="toc-link subheading">Step 4: Testing Your Mod Inside Godot</a></li><li><a href="#3-alternative-manual-creation-asset-pure-cosmetic-mods" class="toc-link ">3. Alternative: Manual Creation (Asset / Pure Cosmetic Mods)</a></li><li><a href="#4-next-steps-advanced-topics" class="toc-link ">4. Next Steps & Advanced Topics</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          <a href="https://dollengo.com" target="_blank" rel="noopener">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License v1.0</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

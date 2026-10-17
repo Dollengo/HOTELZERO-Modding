@@ -53,47 +53,56 @@ function copyDirRecursive(src, dest) {
   }
 }
 
-// 1. Copy lib/
-console.log('- Copying lib/ ...');
-copyDirRecursive(path.join(rootDir, 'lib'), path.join(tempDir, 'lib'));
+if (!fs.existsSync(path.join(rootDir, 'lib'))) {
+  console.log('- Extracting SDK components directly from git branch main...');
+  execSync(`git archive main | tar -x -C "${tempDir}"`, { stdio: 'inherit' });
+  // Remove .github if present in archive
+  if (fs.existsSync(path.join(tempDir, '.github'))) {
+    fs.rmSync(path.join(tempDir, '.github'), { recursive: true, force: true });
+  }
+} else {
+  // 1. Copy lib/
+  console.log('- Copying lib/ ...');
+  copyDirRecursive(path.join(rootDir, 'lib'), path.join(tempDir, 'lib'));
 
-// 2. Copy sdk/
-console.log('- Copying sdk/ ...');
-copyDirRecursive(path.join(rootDir, 'sdk'), path.join(tempDir, 'sdk'));
+  // 2. Copy sdk/
+  console.log('- Copying sdk/ ...');
+  copyDirRecursive(path.join(rootDir, 'sdk'), path.join(tempDir, 'sdk'));
 
-// 3. Copy tools/
-console.log('- Copying tools/ ...');
-copyDirRecursive(path.join(rootDir, 'tools'), path.join(tempDir, 'tools'));
+  // 3. Copy tools/
+  console.log('- Copying tools/ ...');
+  copyDirRecursive(path.join(rootDir, 'tools'), path.join(tempDir, 'tools'));
 
-// 4. Copy examples/
-console.log('- Copying examples/ ...');
-copyDirRecursive(path.join(rootDir, 'examples'), path.join(tempDir, 'examples'));
+  // 4. Copy examples/
+  console.log('- Copying examples/ ...');
+  copyDirRecursive(path.join(rootDir, 'examples'), path.join(tempDir, 'examples'));
 
-// 5. Copy docs and license
-console.log('- Copying documentation and licenses ...');
-const filesToCopy = [
-  'LICENSE_HZML.txt',
-  'LICENSE',
-  'README.md',
-  'GETTING_STARTED.md',
-  'MOD_STRUCTURE.md',
-  'API_REFERENCE.md',
-  'MOD_SETTINGS.md',
-  'TOOLKIT.md',
-  'CHAT_COMMANDS.md',
-  'GRAPHICS_MODDING.md',
-  'GAMEPLAY_MODDING.md',
-  'STEAM_WORKSHOP.md',
-  'ACHIEVEMENTS_AND_ELIGIBILITY.md',
-  'TROUBLESHOOTING.md',
-  'SECURITY.md',
-  'CHANGELOG.md'
-];
+  // 5. Copy docs and license
+  console.log('- Copying documentation and licenses ...');
+  const filesToCopy = [
+    'LICENSE_HZML.txt',
+    'LICENSE',
+    'README.md',
+    'GETTING_STARTED.md',
+    'MOD_STRUCTURE.md',
+    'API_REFERENCE.md',
+    'MOD_SETTINGS.md',
+    'TOOLKIT.md',
+    'CHAT_COMMANDS.md',
+    'GRAPHICS_MODDING.md',
+    'GAMEPLAY_MODDING.md',
+    'STEAM_WORKSHOP.md',
+    'ACHIEVEMENTS_AND_ELIGIBILITY.md',
+    'TROUBLESHOOTING.md',
+    'SECURITY.md',
+    'CHANGELOG.md'
+  ];
 
-for (const file of filesToCopy) {
-  const src = path.join(rootDir, file);
-  if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(tempDir, file));
+  for (const file of filesToCopy) {
+    const src = path.join(rootDir, file);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(tempDir, file));
+    }
   }
 }
 
