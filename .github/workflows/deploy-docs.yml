@@ -78,7 +78,7 @@ jobs:
         working-directory: site
         env:
           DOCS_DIR: ${{ github.workspace }}/main-docs
-          BASE_PATH: ${{ github.event.inputs.base_path || '' }}
+          BASE_PATH: ${{ github.event.inputs.base_path || '/HOTELZERO-Modding' }}
         run: node src/build.js
 
       - name: Verify Build Integrity
