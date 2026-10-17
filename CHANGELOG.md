@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.2.0] - 2026-10-17
+
+### Added
+- **Interactive World & Trigger System (`IModInteractionService`)**:
+  - Dynamic registration of 3D interactable objects, prompt texts, interaction radii, hold duration, and callbacks.
+  - Utility factory to create and attach interactive `Area3D` nodes with collision shapes to any 3D node.
+- **NPC, Dialogue Trees & Functional Mission Boards (`IModNpcService`)**:
+  - Complete NPC definitions (`ModNpcDefinition`) supporting 3D visual models, skeletons, and procedural characters.
+  - Branching dialogue trees (`ModDialogueTree`) with interactive choice buttons (`ModDialogueChoice`) that execute real C# actions (accept quests, give items, open panels).
+  - Mission and Quest Board panels (`ModMissionPanelDefinition`) with objective tracking and interactive accept/turn-in buttons.
+- **Scene Management, Transitions & Secret Rooms (`IModSceneService`)**:
+  - Registration of custom Godot `.tscn` packed scenes exported from the Godot Editor.
+  - Secret room system (`RegisterSecretRoom`) with procedural hidden wall triggers and chance modifiers.
+  - Procedural room variation injection (`RegisterRoomVariation`) with weight-based procedural selection.
+  - Scene transition manager with fade effects and scene history (`TransitionToScene`, `ReturnToPreviousScene`).
+- **Godot 3D Node Factory (`IModEntityService`)**:
+  - Safe programmatic instantiation of `Area3D`, `CollisionShape3D`, `Sprite3D`, `AnimatedSprite3D`, and packed scenes.
+- **Custom Weapon & Firearm System (`IModWeaponService`)**:
+  - Full weapon definitions (`ModWeaponDefinition`) with custom models, firing sounds, reload triggers, fire rates, base damage, and shop prices.
+- **Multiplayer Modding Architecture (`IModMultiplayerService`)**:
+  - Cross-peer network RPCs and custom packet channels (`RegisterPacketHandler`, `SendPacketToAll`).
+  - Network state synchronization for custom NPCs and mission progress across clients and host.
+- **High-Precision Achievement Integrity & Anti-Cheat Auditor**:
+  - High-precision balance analysis: automatically detects and flags gameplay-breaking cheats (speedhacks, noclip/flight, infinite money, free shop items, free weapons, enemy slowdowns, one-hit kills, anti-tamper spoofing).
+  - Preserves 100% achievement eligibility (`CompatibleContent` / `Cosmetic`) for custom 3D decor, narrative NPCs, interactive dialogues, quest boards, and decorative secret scenes.
+
 ## [v1.1.1] - 2026-10-17
 
 ### Added

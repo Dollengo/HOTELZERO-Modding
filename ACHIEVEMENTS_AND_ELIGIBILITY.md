@@ -25,16 +25,26 @@ The engine does not trust self-declarations in `mod.json`. Even if a mod writes:
 { "achievement_category": "Cosmetic" }
 ```
 The engine evaluates the effective capabilities:
-1. **Stamina Manipulation**: Any use of `stamina.infinite`, `IStaminaHook`, or `/stamina` overrides self-declared cosmetic status to `CheatOrTamper`.
-2. **Infinite Jumps / Air Sprint**: Any hook providing unlimited vertical movement is classified as `GameplayImpact`.
-3. **Cheat Commands & Inputs**: Custom chat commands or custom input actions that manipulate player stats flag the mod as `CheatOrTamper`.
+1. **Economic Cheats**: Any mod granting free shop items, free weapons, or infinite currency immediately flags as `CheatOrTamper` (*"this mod grants infinite money or free shop items and weapons."*).
+2. **Mobility Exploits (Flight, Noclip, Speedhacks)**: Permitting flight, passing through walls (noclip), or altering locomotion speed triggers `CheatOrTamper` (*"this mod enables flight, noclip wall-penetration, or alters movement speed."*).
+3. **Enemy Nerfs & Freezes**: Reducing enemy movement speed, freezing AI, or nerfing monster attack power triggers `CheatOrTamper` (*"this mod slows down, freezes, or weakens enemies."*).
+4. **Combat Hacks**: Invulnerability (god mode) or one-hit kill weapons trigger `CheatOrTamper` (*"this mod grants invulnerability or overpowered one-hit kills."*).
+5. **Anti-Tamper Spoofing**: Attempting to declare a mod as `Cosmetic` while registering combat hooks, damage multipliers, or stamina overrides is detected as spoofing and triggers `CheatOrTamper`.
+
+### What Keeps Achievements 100% Eligible:
+- **3D World Decorations**: Adding new furniture, lights, rugs, props, and decorative assets to rooms.
+- **Narrative NPCs & Quest Boards**: Spawning story NPCs, dialogue trees, button choices, and mission logs that follow standard progression.
+- **Exploratory Secret Rooms**: Adding hidden decorative rooms or visual corridor variations that do not bypass puzzle locks.
+- **Custom UI & Tools**: Diagnostic overlays, FPS counters, and custom keybinding options in Godot's InputMap.
+- **Aesthetic Shaders & Sound**: Film grain, ACES color grading, vignette, ambient sounds, and custom voice tracks.
 
 ### Generated Justification Messages
-The engine provides transparent, human-readable explanations displayed in the `sample_mod.tscn` tooltip:
-- `"this mod grants infinite stamina or alters stamina consumption."`
-- `"the command '/...' alters gameplay attributes or provides cheat mechanisms."`
-- `"this mod grants mid-air multi-jumps or unconstrained mobility."`
-- `"this mod alters player damage, armor, or combat stats."`
+The engine provides transparent, human-readable explanations displayed in the `DangerIcon` tooltip:
+- `"this mod grants infinite money or free shop items and weapons."`
+- `"this mod enables flight, noclip wall-penetration, or alters movement speed."`
+- `"this mod slows down, freezes, or weakens enemies."`
+- `"this mod grants invulnerability or overpowered one-hit kills."`
+- `"this mod was falsely marked as cosmetic but modifies combat or physics."`
 
 ---
 

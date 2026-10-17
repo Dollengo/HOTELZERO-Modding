@@ -268,3 +268,154 @@ public interface IModGraphicsService
 
 See [Graphics Modding API](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GRAPHICS_MODDING.md) for full guide and shader overrides.
 
+---
+
+## 7. Interaction System (`IModInteractionService`)
+
+Allows registering 3D interactable objects, door triggers, investigation terminals, and prompt ranges:
+
+```csharp
+public interface IModInteractionService
+{
+    void RegisterInteractable(IModInteractable interactable);
+    void UnregisterInteractable(string interactableId);
+    Area3D CreateInteractableArea(Node3D parent, string prompt, Action<Node3D> onInteract, float radius = 2.5f);
+    void UnregisterAllForMod(string modId);
+}
+```
+
+### Example: Interactive Secret Console
+```csharp
+context.Interactions.CreateInteractableArea(
+    consoleNode,
+    "Press [E] Access Security Terminal",
+    (player) =>
+    {
+        context.Logger.Info("Player interacted with terminal!");
+        context.Scenes.TransitionToScene("secret_surveillance_room");
+    },
+    radius: 3.0f
+);
+```
+
+---
+
+## 8. NPCs, Dialogue & Mission Boards (`IModNpcService`)
+
+Provides full support for spawning animated NPCs with dialogue trees, branching choices, and functional quest boards:
+
+```csharp
+public interface IModNpcService
+{
+    void RegisterNpc(ModNpcDefinition npc);
+    Node3D SpawnNpc(string npcId, Vector3 globalPosition, Transform3D? transform = null);
+    void OpenDialogue(string npcId, Node3D player);
+    void OpenMissionBoard(ModMissionPanelDefinition board, Node3D player);
+}
+```
+
+### Example: Quest Giver NPC with Dialogue & Buttons
+```csharp
+var dialogue = new ModDialogueTree();
+dialogue.AddNode(new ModDialogueNode
+{
+    NodeId = "start",
+    SpeakerName = "Hotel Concierge",
+    MessageText = "Welcome to the Obsidian Wing. Are you looking for assignments?",
+    Choices = new List<ModDialogueChoice>
+    {
+        new ModDialogueChoice
+        {
+            Text = "View Available Missions",
+            OnSelected = (player) => context.Npcs.OpenMissionBoard(missionBoard, player)
+        },
+        new ModDialogueChoice
+        {
+            Text = "Nothing for now, thanks.",
+            ClosesDialogue = true
+        }
+    }
+});
+
+context.Npcs.RegisterNpc(new ModNpcDefinition
+{
+    NpcId = "obsidian_concierge",
+    DisplayName = "Obsidian Concierge",
+    DialogueTree = dialogue,
+    InteractionRadius = 3.0f
+});
+```
+
+---
+
+## 9. Scenes, Transitions & Secret Rooms (`IModSceneService`)
+
+Allows mods to load Godot `.tscn` packed scenes, inject procedural room variations, and transition between levels:
+
+```csharp
+public interface IModSceneService
+{
+    void RegisterScene(string sceneId, PackedScene scene, ModSceneCategory category = ModSceneCategory.Standard);
+    void RegisterSecretRoom(string secretRoomId, PackedScene roomScene, SecretRoomTrigger trigger = null);
+    void RegisterRoomVariation(RoomVariationDefinition variation);
+    bool TransitionToScene(string sceneId, SceneTransitionParameters parameters = null);
+    bool ReturnToPreviousScene();
+}
+```
+
+---
+
+## 10. 3D Entity & Node Factory (`IModEntityService`)
+
+Safe utilities to construct Godot 3D nodes (Sprite3D, Area3D, CollisionShape3D, AnimatedSprite3D):
+
+```csharp
+public interface IModEntityService
+{
+    Area3D CreateArea3D(Vector3 boxExtents, Action<Node3D> onBodyEntered = null, Action<Node3D> onBodyExited = null);
+    CollisionShape3D CreateBoxCollision(Vector3 size);
+    Sprite3D CreateSprite3D(Texture2D texture, float pixelSize = 0.01f, bool billboard = true);
+    AnimatedSprite3D CreateAnimatedSprite3D(SpriteFrames frames, bool billboard = true);
+    Node3D InstantiateScene(PackedScene packedScene);
+}
+```
+
+---
+
+## 11. Custom Weapons & Combat Mechanics (`IModWeaponService`)
+
+Enables creating firearms, melee weapons, and custom combat tools with verified shop pricing:
+
+```csharp
+public interface IModWeaponService
+{
+    void RegisterWeapon(ModWeaponDefinition weapon);
+    ModWeaponDefinition GetWeapon(string weaponId);
+    IEnumerable<ModWeaponDefinition> GetAllWeapons();
+}
+```
+
+> **Balance Note**: Mod weapons with `ShopPrice == 0` or `IsFree == true` are automatically flagged by the Achievement Integrity Auditor as cheats.
+
+---
+
+## 12. Multiplayer Modding Architecture (`IModMultiplayerService`)
+
+Coordinates custom RPC channels, NPC states, and mission synchronization across multiplayer sessions:
+
+```csharp
+public interface IModMultiplayerService
+{
+    bool IsMultiplayerActive { get; }
+    bool IsServer { get; }
+    int LocalPeerId { get; }
+
+    void RegisterPacketHandler<T>(string channel, Action<int, T> handler);
+    void SendPacketToAll<T>(string channel, T data, bool reliable = true);
+    void SendPacketToServer<T>(string channel, T data, bool reliable = true);
+    void SyncNpcState(string npcId, Dictionary<string, object> state);
+    void SyncMissionProgress(string missionId, int progress, MissionStatus status);
+}
+```
+
+
