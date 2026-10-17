@@ -6,3 +6,10 @@
 .vs/
 .idea/
 .vscode/
+
+# Website build & dependencies
+website/node_modules/
+website/dist/
+website/.tmp_sdk/
+website/public/downloads/*.zip
+

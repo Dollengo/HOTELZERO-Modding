@@ -33,6 +33,9 @@ namespace ModdingDeveloperToolsDemo
             // 2. Register Custom Input Action
             RegisterInspectInputAction(context);
 
+            // 3. Register Configurable Mod Settings
+            RegisterModSettings(context);
+
             _context.Logger.Info("ModdingDeveloperToolsDemo successfully loaded and ready.");
         }
 
@@ -44,10 +47,34 @@ namespace ModdingDeveloperToolsDemo
             {
                 _context.Commands.UnregisterAllForMod(_context.Manifest.Id);
                 _context.Input.UnregisterAllForMod(_context.Manifest.Id);
+                _context.Settings.UnregisterAllForMod(_context.Manifest.Id);
             }
 
             _inspectAction = null;
             _context = null;
+        }
+
+        private void RegisterModSettings(IModContext context)
+        {
+            var overlaySetting = new ModBoolSetting("enable_debug_overlay", "Enable Debug Overlay", true)
+            {
+                Description = "Displays real-time developer metrics and performance HUD."
+            };
+            context.Settings.RegisterSetting(context.Manifest.Id, overlaySetting);
+
+            var logLevelSetting = new ModChoiceSetting("log_level", "Log Verbosity", new List<string> { "info", "verbose", "diagnostic" }, "info")
+            {
+                Description = "Selects the verbosity level for diagnostics logging."
+            };
+            context.Settings.RegisterSetting(context.Manifest.Id, logLevelSetting);
+
+            var benchmarkInterval = new ModNumericSetting("benchmark_duration", "Benchmark Interval (s)", 5.0, 1.0, 30.0, 1.0, true)
+            {
+                Description = "Sampling interval in seconds for runtime benchmarks."
+            };
+            context.Settings.RegisterSetting(context.Manifest.Id, benchmarkInterval);
+
+            context.Logger.Info("ModdingDeveloperToolsDemo settings registered successfully.");
         }
 
         private void RegisterDevToolsCommand(IModContext context)

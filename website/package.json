@@ -1,0 +1,17 @@
+{
+  "name": "hotelzero-modding-docs",
+  "version": "1.0.0",
+  "description": "Official Documentation Portal for HOTELZERO Modding System",
+  "author": "Dollengo",
+  "license": "HZML-1.0",
+  "scripts": {
+    "build": "node src/build.js",
+    "build:all": "node scripts/package-sdk.js && node src/build.js",
+    "dev": "node src/dev-server.js",
+    "package-sdk": "node scripts/package-sdk.js"
+  },
+  "dependencies": {
+    "highlight.js": "^11.9.0",
+    "marked": "^12.0.0"
+  }
+}
