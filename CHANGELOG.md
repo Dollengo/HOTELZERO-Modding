@@ -10,13 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v1.2.0] - 2026-10-17
 
 ### Added
+- **Interactable Scenes, Text Panels & Dialogue Systems (`IModNpcService`)**:
+  - Clarified architectural model: In HOTELZERO, NPCs are lightweight interactable scenes (a Godot scene containing a character, prop, or terminal visual paired with an interactable trigger/icon) that open text panels, dialogue trees, or mission boards upon interaction, rather than heavyweight autonomous AI classes.
+  - Added `RegisterSimpleTextNpc` for rapid one-line registration of interactable scenes with text dialog panels.
+  - Full branching dialogue trees (`ModDialogueTree`) with interactive choice buttons (`ModDialogueChoice`) that execute real C# actions (accept quests, give items, open panels).
+  - Mission and Quest Board panels (`ModMissionPanelDefinition`) with objective tracking and interactive accept/turn-in buttons.
 - **Interactive World & Trigger System (`IModInteractionService`)**:
   - Dynamic registration of 3D interactable objects, prompt texts, interaction radii, hold duration, and callbacks.
   - Utility factory to create and attach interactive `Area3D` nodes with collision shapes to any 3D node.
-- **NPC, Dialogue Trees & Functional Mission Boards (`IModNpcService`)**:
-  - Complete NPC definitions (`ModNpcDefinition`) supporting 3D visual models, skeletons, and procedural characters.
-  - Branching dialogue trees (`ModDialogueTree`) with interactive choice buttons (`ModDialogueChoice`) that execute real C# actions (accept quests, give items, open panels).
-  - Mission and Quest Board panels (`ModMissionPanelDefinition`) with objective tracking and interactive accept/turn-in buttons.
 - **Scene Management, Transitions & Secret Rooms (`IModSceneService`)**:
   - Registration of custom Godot `.tscn` packed scenes exported from the Godot Editor.
   - Secret room system (`RegisterSecretRoom`) with procedural hidden wall triggers and chance modifiers.
@@ -32,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **High-Precision Achievement Integrity & Anti-Cheat Auditor**:
   - High-precision balance analysis: automatically detects and flags gameplay-breaking cheats (speedhacks, noclip/flight, infinite money, free shop items, free weapons, enemy slowdowns, one-hit kills, anti-tamper spoofing).
   - Preserves 100% achievement eligibility (`CompatibleContent` / `Cosmetic`) for custom 3D decor, narrative NPCs, interactive dialogues, quest boards, and decorative secret scenes.
+- **Engine & UI Polish**:
+  - Main Menu Mods Panel: Transparent glassmorphism background (`Mods/Panel`) preserves the live 3D hotel scene background.
+  - Configurable sample mod auto-deployment in Godot debug/editor mode (`ModLoader.AutoDeployEditorSampleMods`, `HOTELZERO_ENABLE_SAMPLE_MODS`), disabled by default for clean Steam Workshop testing.
 
 ## [v1.1.1] - 2026-10-17
 

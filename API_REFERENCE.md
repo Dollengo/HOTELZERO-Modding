@@ -300,21 +300,24 @@ context.Interactions.CreateInteractableArea(
 
 ---
 
-## 8. NPCs, Dialogue & Mission Boards (`IModNpcService`)
+## 8. Interactable Scenes, NPCs & Text Panels (`IModNpcService`)
 
-Provides full support for spawning animated NPCs with dialogue trees, branching choices, and functional quest boards:
+> **Architecture Note:**
+> In HOTELZERO, **NPCs are lightweight interactable scenes** (a 3D model/prop or character scene coupled with an interactable trigger/icon) that open text panels, dialogue trees, or mission boards upon player interaction (`E`), rather than heavy autonomous AI classes.
 
 ```csharp
 public interface IModNpcService
 {
     void RegisterNpc(ModNpcDefinition npc);
+    ModNpcDefinition RegisterSimpleTextNpc(string npcId, string displayName, string text, PackedScene visualScene = null, string promptText = "Talk");
     Node3D SpawnNpc(string npcId, Vector3 globalPosition, Transform3D? transform = null);
     void OpenDialogue(string npcId, Node3D player);
     void OpenMissionBoard(ModMissionPanelDefinition board, Node3D player);
+    void CloseActiveUiPanels();
 }
 ```
 
-### Example: Quest Giver NPC with Dialogue & Buttons
+### Example: Interactable Scene / Dialogue NPC
 ```csharp
 var dialogue = new ModDialogueTree();
 dialogue.AddNode(new ModDialogueNode
