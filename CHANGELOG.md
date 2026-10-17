@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.1.0] - 2026-10-16
+
+### Added
+- **Programmable C# Execution Architecture**:
+  - `HotelZero.ModAPI` standalone SDK and shared contract assembly (`HOTELZERO_Modding/lib/HotelZero.ModAPI.dll`).
+  - Isolated dynamic assembly loading via `ModCollectibleLoadContext` (`AssemblyLoadContext`) with host contract sharing.
+  - Lifecycle interface `IMod` with full `OnLoad(IModContext)` and `OnUnload()` execution.
+- **Custom Chat Commands & Contextual Autocomplete (`IModCommandService`)**:
+  - Programmable registration of chat commands with `/` and `-` prefixes.
+  - Quote-aware argument tokenizer handling parameters with spaces.
+  - Multi-parameter contextual autocomplete (`IModCommandAutocompleteProvider`).
+  - Dynamic parameter suggestions dependent on prior arguments.
+  - Server authority enforcement and automatic achievement disqualification for cheat commands.
+- **Custom Input Actions & Rebinding (`IModInputService`)**:
+  - Programmatic registration of custom actions into Godot's native `InputMap`.
+  - Default keyboard (`Key`) and gamepad (`JoyButton`) bindings with runtime query methods (`GetBoundKey`, `GetBoundJoyButton`).
+  - Protected action safeguards preventing overriding critical system controls (`ui_cancel`, `escape_menu`, etc.).
+  - Persistence of player remappings in `user://Mods/metadata/input_bindings.json`.
+- **World & Procedural Persistence (`IModSaveService` & `IModScenarioService`)**:
+  - Run session snapshots (`session_world_snapshot.json`) tracking active mods on run start.
+  - Identification and tracking of world-altering and procedural-modifying mods (`alters_world`, `alters_procedural_gen`).
+  - Procedural 3D prop and decoration injection into room generation (`InjectIntoRoom`).
+  - Preparation for future floor/checkpoint save state restore.
+- **Functional C# Sample Mod (`SuperStaminaMod`)**:
+  - Real C# compiled project (`SuperStaminaMod.csproj`) outputting `assemblies/SuperStaminaMod.dll`.
+  - Implements `IStaminaHook`, custom chat command `/stamina <mode> [target] [duration]`, custom keybinding (Key.H), custom usable consumable item, and 3D room decoration.
+
 ## [v1.0.0] - 2026-10-16
 
 ### Added

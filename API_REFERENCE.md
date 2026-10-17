@@ -13,37 +13,42 @@ This document provides technical documentation of the C# interfaces, classes, an
 
 ---
 
-## 1. Lifecycle Interface: `IModEntry`
+## 1. Lifecycle Interface: `IMod`
 
-The main entry point for C# code mods.
+The main entry point for compiled C# mods.
 
 ```csharp
-namespace HotelZero.Modding.API
+namespace HotelZero.Modding
 {
-    public interface IModEntry
+    public interface IMod
     {
         /// <summary>
         /// Called when the mod is loaded and activated by the ModManager.
-        /// Register all hooks, asset overrides, and event subscribers here.
+        /// Register all hooks, commands, inputs, items, scenarios, and listeners here.
         /// </summary>
-        void OnModLoaded(ModContext context);
+        void OnLoad(IModContext context);
 
         /// <summary>
         /// Called when the mod is deactivated or unloaded.
-        /// Unregister all custom listeners to prevent memory leaks.
+        /// Clean up hooks, listeners, and registrations to avoid leaks.
         /// </summary>
-        void OnModUnloaded();
+        void OnUnload();
     }
 }
 ```
 
-### `ModContext` Properties
+### `IModContext` Services & Properties
 
-- `string ModId { get; }`: The unique identifier from `mod.json`.
-- `string ModDirectory { get; }`: Absolute path to the extracted mod directory in `user://Mods/Installed/<id>/`.
-- `ModManifest Manifest { get; }`: Full manifest configuration.
-- `ModLogger Logger { get; }`: Scoped logger printing to both Godot console and `user://Mods/logs/modding.log`.
-- `ModRegistry Registry { get; }`: The registry used to bind hooks, assets, and custom items.
+- `ModManifest Manifest { get; }`: Full manifest configuration (`mod.json`).
+- `string ModDirectory { get; }`: Absolute path to extracted mod folder in `user://Mods/Installed/<id>/`.
+- `ModLogger Logger { get; }`: Scoped logger writing to console and `user://Mods/logs/modding.log`.
+- `IModRegistry Registry { get; }`: Registry for gameplay hooks and assets.
+- `IModCommandService Commands { get; }`: Service for registering custom chat commands and autocomplete.
+- `IModInputService Input { get; }`: Service for registering Godot InputMap actions and keybindings.
+- `IModScenarioService Scenario { get; }`: Service for injecting 3D props and custom rooms into procedural generation.
+- `IModItemService Items { get; }`: Service for registering custom usable and equipable items.
+- `IModNarrativeService Stories { get; }`: Service for registering custom story quests, dialogues, and narratives.
+- `IModSaveService Save { get; }`: Service for recording world persistence and run snapshot metadata.
 
 ---
 

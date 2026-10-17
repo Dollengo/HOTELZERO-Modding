@@ -55,10 +55,13 @@ user://Mods/
 | [Story & Events](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STORY_AND_EVENTS.md) | Game lifecycle events, triggers, and quest narratives |
 | [Assets & Resources](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ASSETS_AND_RESOURCES.md) | Importing textures, 3D models, sound effects, and shaders safely |
 | [UI & Input](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/UI_AND_INPUT.md) | HUD elements, controller device glyphs, and menu transitions |
+| [Chat Commands](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHAT_COMMANDS.md) | Custom chat commands, quote parsing, and multi-parameter contextual autocomplete |
+| [Input Actions & Rebinding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/INPUT_ACTIONS_AND_REBINDING.md) | Custom Godot InputMap actions, keyboard/joypad rebinding, and persistence |
 | [Hooks & Overrides](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/HOOKS_AND_OVERRIDES.md) | Interception points, priority ordering, and replacing vanilla mechanics |
 | [Load Order & Dependencies](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/LOAD_ORDER_AND_DEPENDENCIES.md) | Declaring dependencies, version constraints, and conflict resolution |
 | [Security Model](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/SECURITY.md) | Path traversal protection, Zip Bomb safeguards, and sandboxing rules |
-| [Achievements & Compatibility](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ACHIEVEMENTS_AND_MOD_COMPATIBILITY.md) | How the engine classifies mods and rules for preserving achievements |
+| [Achievements & Eligibility](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/ACHIEVEMENTS_AND_ELIGIBILITY.md) | Anti-tamper inspection, per-session integrity, and justification tooltips |
+| [Save Data & Mod Persistence](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/SAVE_DATA_AND_MOD_PERSISTENCE.md) | World snapshots, room alterations, and future floor restore compatibility |
 | [Compatibility](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/COMPATIBILITY.md) | Engine API versioning, deprecation policies, and migration notes |
 | [Troubleshooting](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/TROUBLESHOOTING.md) | Common errors, log inspections, and debugging workflows |
 | [Changelog](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/CHANGELOG.md) | Historical version tracking of the Modding API |

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <OutputPath>..\..\lib\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AssemblyName>HotelZero.ModAPI</AssemblyName>
+    <RootNamespace>HotelZero.Modding</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="GodotSharp">
+      <HintPath>..\..\lib\GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\Scripts\Modding\API\**\*.cs" />
+    <Compile Include="..\..\..\Scripts\Modding\Core\ModManifest.cs" />
+    <Compile Include="..\..\..\Scripts\Modding\Core\AchievementImpactCategory.cs" />
+    <Compile Include="..\..\..\Scripts\Modding\Core\ModInfo.cs" />
+  </ItemGroup>
+</Project>
