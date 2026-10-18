@@ -155,7 +155,31 @@ When the game requests or checks materials, `ModGraphicsService.GetShaderOverrid
 
 ---
 
-## 5. Performance Guidelines
+## 5. Base Game Texture & Sprite Overrides
+
+Modders can easily replace base game 2D sprites, HUD icons, and 3D surface textures:
+
+```csharp
+// Load replacement texture from mod directory
+var customCarpet = context.AssetLoader.LoadTexture("textures/luxury_carpet.png");
+
+// Register override for official base game texture
+context.Graphics.RegisterTextureOverride(
+    modId: context.Manifest.Id,
+    targetResPath: "res://Textures/Corridor_Carpet.png",
+    texture: customCarpet
+);
+
+// Apply overrides recursively across active 2D and 3D scene nodes
+if (Engine.GetMainLoop() is SceneTree tree && tree.Root != null)
+{
+    context.Graphics.ApplyTextureOverrides(tree.Root);
+}
+```
+
+---
+
+## 6. Performance Guidelines
 
 1. **Avoid Frequent Allocations**: Register your profiles once during `OnLoad`. Avoid creating new `ModGraphicsProfile` instances in `_Process` or `_PhysicsProcess`.
 2. **Volumetric Fog Cost**: Keep `VolumetricFogDensity` moderate. High-density volumetric fog combined with multiple point lights can impact lower-spec GPUs.

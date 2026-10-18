@@ -10,8 +10,7 @@
 # Web artifacts & archives
 dist/
 node_modules/
-downloads/
-*.zip
+!downloads/*.zip
 
 # Godot metadata
 *.import

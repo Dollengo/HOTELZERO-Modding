@@ -13,7 +13,7 @@ HOTELZERO features a modular, secure, and extensible modding architecture design
 3. **Asset & Resource Loading**: Load textures, audio (OGG/MP3/WAV), and 3D models (GLTF/GLB/FBX) at runtime into game scenes safely.
 4. **Achievement Integrity Protection**: Protects game accomplishments using an automated 5-tier classification algorithm (`Cosmetic`, `CompatibleContent`, `GameplayImpact`, `CheatOrTamper`, `Unverifiable`). Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator (`DangerIcon`) with clear explanatory tooltips.
 5. **Session-Level Integrity**: Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements.
-6. **Native Menu Integration**: Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips.
+6. **Native Menu Integration**: Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes, live settings dropdowns, and 1-second hover tooltips.
 
 ---
 

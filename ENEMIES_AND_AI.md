@@ -1,79 +1,128 @@
-# Enemies and AI Modding
+# Priority 2: Enemies, Bosses, and AI Modding
 
-HOTELZERO allows modders to intercept monster spawning, modify existing enemy stats, and create custom AI behaviors through `IEnemyHook`.
+HOTELZERO allows modders to create custom enemies, mini-bosses, full milestone bosses, mimic prop disguises, isolated-player hunters, and custom AI decision hooks via `context.Enemies` and `context.Optimization`.
 
 ---
 
-## 1. Intercepting Enemy Stats
+## 1. Custom Enemies & Boss Encounters
 
-Using `IEnemyHook.ModifyEnemyStats`, you can tune the difficulty of hotel threats, scale health per floor, or create nightmare variants:
+### 1.1. 10-Floor Alternative Bosses
+
+Milestone floors (Floors 10, 20, 30, etc.) can be given custom alternative boss encounters:
 
 ```csharp
 using Godot;
-using HotelZero.Modding.API.Hooks;
+using HotelZero.Modding;
 
-public class NightmareEnemyHook : IEnemyHook
+public class HotelBossesMod : IMod
 {
-    public string ModId { get; }
-    public int Priority => 10;
-
-    public NightmareEnemyHook(string modId) => ModId = modId;
-
-    public void OnEnemySpawned(Node3D enemy, string enemyType)
+    public void OnLoad(IModContext context)
     {
-        GD.Print($"[NightmareMod] Spawned enemy of type: {enemyType}");
-        // Attach custom particle VFX, audio emitters, or secondary scripts
-    }
-
-    public void ModifyEnemyStats(string enemyType, ref float health, ref float speed, ref float damage)
-    {
-        // Buff all standard stalkers
-        if (enemyType == "Stalker" || enemyType == "Crawler")
+        var mirrorShadowBoss = new CustomBossDefinition("mirror_shadow_boss", "The Mirror Shadow")
         {
-            health *= 1.5f; // 50% more health
-            speed *= 1.2f;  // 20% faster movement
-            damage *= 1.3f; // 30% more lethal
-        }
+            BossTitle = "THE DOPPELGÄNGER",
+            BossSubtitle = "Floor 10 Nightmare",
+            MaxHealth = 2200f,
+            AttackDamage = 50f,
+            PhasesCount = 3,
+            TargetFloors = new List<int> { 10, 20 },
+            OnPhaseChanged = (bossBody, newPhase) =>
+            {
+                context.Logger.Info($"Boss entered phase {newPhase}!");
+            }
+        };
+
+        context.Enemies.RegisterBoss(mirrorShadowBoss);
+        context.Enemies.RegisterFloorBossAlternative(10, mirrorShadowBoss, weight: 1.5f);
     }
 
-    public void OnEnemyKilled(Node3D enemy, Node3D? killer)
-    {
-        // Custom drop logic or explosion effects
-        GD.Print($"[NightmareMod] Enemy eliminated by: {killer?.Name ?? "environment"}");
-    }
+    public void OnUnload() { }
 }
 ```
 
----
+### 1.2. Hunter / Stalker Boss Archetype
 
-## 2. Spawning Custom 3D Monster Models
-
-You can load a custom 3D model at runtime using `ModAssetLoader.LoadGltfModel` and attach it to an enemy instance:
+Create an intelligent hunter that actively tracks isolated players:
 
 ```csharp
-public void OnEnemySpawned(Node3D enemy, string enemyType)
+var stalker = new CustomBossDefinition("shadow_stalker", "Shadow Stalker")
 {
-    if (enemyType == "Boss")
+    Archetype = EnemyBehaviorArchetype.HunterStalker,
+    AttackDamage = 65f,
+    BaseSpeed = 7.0f
+};
+
+context.Enemies.RegisterBoss(stalker);
+```
+
+### 1.3. Mimic Prop Disguises
+
+Turn ordinary hotel objects (potted plants, armchairs, luggage, crates) into lethal surprises:
+
+```csharp
+var plantMimic = new MimicPropDefinition
+{
+    MimicId = "potted_plant_mimic",
+    DisguisePropType = "plant",
+    AmbushEnemyId = "crawler_ambusher",
+    TriggerRadius = 2.0f,
+    SurpriseAttackDamage = 40f,
+    OnAmbushTriggered = (propNode, player) =>
     {
-        string customModelPath = System.IO.Path.Combine(ModDir, "assets/models/custom_boss.glb");
-        var customVisual = HotelZero.Modding.ModAssetLoader.LoadGltfModel(customModelPath);
-
-        if (customVisual != null)
-        {
-            // Replace or hide default mesh
-            var defaultMesh = enemy.FindChild("MeshInstance3D", true, false) as VisualInstance3D;
-            if (defaultMesh != null)
-                defaultMesh.Visible = false;
-
-            enemy.AddChild(customVisual);
-        }
+        context.Audio.PlaySpatialSound(jumpscareSound, propNode.GlobalPosition, volumeDb: 3.0f);
     }
-}
+};
+
+context.Enemies.RegisterMimic(plantMimic);
 ```
 
 ---
 
-## 3. Best Practices
-- Always check for null when accessing nodes in `OnEnemySpawned`.
-- Use `ModLogger` to output informative debug messages.
-- Clean up any spawned audio emitters or custom timers in `OnModUnloaded()`.
+## 2. Improving and Customizing Enemy AI (`IEnemyAiHook`)
+
+Modders can modernize, tune, or rewrite enemy decision making at runtime:
+
+```csharp
+public class AdvancedCombatAiHook : IEnemyAiHook
+{
+    public string HookId => "advanced_combat_ai";
+    public string ModId => "ai_overhaul_mod";
+    public int Priority => 100;
+
+    public bool ShouldIntercept(CharacterBody3D enemy) => true;
+
+    public void OnAiDecision(CharacterBody3D enemy, CharacterBody3D currentTarget, ref Vector3 targetVelocity, ref bool shouldAttack, double delta)
+    {
+        // Custom flanking or evasion logic
+        if (currentTarget != null)
+        {
+            float dist = enemy.GlobalPosition.DistanceTo(currentTarget.GlobalPosition);
+            if (dist < 4.0f)
+            {
+                shouldAttack = true;
+            }
+        }
+    }
+
+    public void OnEnemyDamaged(CharacterBody3D enemy, ref float damage, Node3D attacker) { }
+    public void OnEnemyAlerted(CharacterBody3D enemy, CharacterBody3D target) { }
+}
+
+// In OnLoad:
+context.Enemies.RegisterAiHook(new AdvancedCombatAiHook());
+```
+
+---
+
+## 3. Performance & AI Optimization
+
+For dense hordes or large hotel corridors, throttle AI update frequency for distant enemies using `context.Optimization`:
+
+```csharp
+context.Optimization.ApplySettings(new ModOptimizationSettings
+{
+    MaxDrawDistance = 85.0f,
+    EntityLodDistance = 25.0f,
+    AiTickThrottleInterval = 2 // Distant enemies calculate navigation on alternating frames
+});
+```

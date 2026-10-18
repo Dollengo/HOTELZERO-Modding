@@ -27,9 +27,12 @@ namespace RetroHotel_Cosmetic
         private const string RetroShaderCode = @"
 shader_type canvas_item;
 
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 uniform float vignette_intensity : hint_range(0.0, 1.0) = 0.45;
 uniform bool enable_grain = true;
 uniform float grain_amount : hint_range(0.0, 0.2) = 0.04;
+uniform float scanline_intensity : hint_range(0.0, 1.0) = 0.22;
+uniform float chromatic_aberration : hint_range(0.0, 0.02) = 0.0035;
 uniform vec4 tint_color : source_color = vec4(1.0, 0.98, 0.92, 1.0);
 
 float random(vec2 uv) {
@@ -39,23 +42,36 @@ float random(vec2 uv) {
 void fragment() {
     vec2 uv = SCREEN_UV;
 
-    // Vignette
+    // Subtle CRT barrel curvature
     vec2 center = uv - 0.5;
-    float dist = length(center);
-    float vignette = smoothstep(0.85, 0.2, dist * (1.0 + vignette_intensity));
+    float dist = dot(center, center);
+    vec2 curved_uv = uv + center * dist * 0.035;
+
+    // Chromatic Aberration
+    vec2 ca_offset = vec2(chromatic_aberration * dist * 1.5, 0.0);
+    float r = texture(screen_texture, curved_uv + ca_offset).r;
+    float g = texture(screen_texture, curved_uv).g;
+    float b = texture(screen_texture, curved_uv - ca_offset).b;
+    vec3 col = vec3(r, g, b);
+
+    // Subtle analog scanlines
+    float scanline = sin(curved_uv.y * 720.0) * 0.5 + 0.5;
+    col -= scanline * scanline_intensity * 0.14;
+
+    // Vignette
+    float vignette = smoothstep(0.85, 0.2, length(center) * (1.0 + vignette_intensity * 0.7));
+    col *= vignette;
 
     // Film grain
-    float grain = 0.0;
     if (enable_grain) {
-        float noise = random(uv + vec2(TIME * 0.13, TIME * 0.27));
-        grain = (noise - 0.5) * grain_amount;
+        float noise = (random(curved_uv + vec2(TIME * 0.13, TIME * 0.27)) - 0.5) * grain_amount;
+        col += noise;
     }
 
-    vec4 col = vec4(0.0, 0.0, 0.0, (1.0 - vignette) * vignette_intensity * 0.85);
-    col.rgb += grain;
-    col.a = clamp(col.a + abs(grain) * 1.5, 0.0, 0.85);
+    // Color grading tint
+    col *= tint_color.rgb;
 
-    COLOR = col * tint_color;
+    COLOR = vec4(col, 1.0);
 }
 ";
 
@@ -188,7 +204,10 @@ void fragment() {
                 if (_overlayMaterial != null)
                 {
                     _overlayMaterial.SetShaderParameter("enable_grain", grain);
+                    _overlayMaterial.SetShaderParameter("grain_amount", grain ? 0.045f : 0.0f);
                     _overlayMaterial.SetShaderParameter("vignette_intensity", vignette);
+                    _overlayMaterial.SetShaderParameter("scanline_intensity", 0.22f);
+                    _overlayMaterial.SetShaderParameter("chromatic_aberration", 0.0035f);
 
                     Color tint = profile switch
                     {

@@ -43,14 +43,23 @@ namespace HotelZero.Modding
 - `string ModDirectory { get; }`: Absolute path to extracted mod folder in `user://Mods/Installed/<id>/`.
 - `ModLogger Logger { get; }`: Scoped logger writing to console and `user://Mods/logs/modding.log`.
 - `IModRegistry Registry { get; }`: Registry for gameplay hooks and assets.
+- `IModItemService Items { get; }`: **[Priority 1]** Custom weapons, tactical gear, armor, consumables, and item synergies.
+- `IModEnemyService Enemies { get; }`: **[Priority 2]** Custom enemies, milestone bosses, floor boss alternatives, stalkers, mimics, and AI decision hooks.
+- `IModRoomService Rooms { get; }`: **[Priority 3]** Themed floor packs (Hospital, Lab, Abandoned Hotel), puzzle/trap rooms, and floor events.
+- `IModAbilityService Abilities { get; }`: **[Priority 4]** Active abilities, passive builds (Speedster, Tank, Chain Explosions), and upgrade cards.
+- `IModRuleService Rules { get; }`: **[Priority 5]** Match mutators, escalating floor hazards, chaos modes, time trial, and party scaling.
+- `IModUiService UI { get; }`: **[Priority 6]** Custom HUD overlays, indicators, camera configurations, and crosshairs.
+- `IModAudioService Audio { get; }`: **[Priority 7]** Spatial 3D audio, ambient sound cues, and horror/terror jumpscare triggers.
+- `IModMultiplayerService Multiplayer { get; }`: **[Priority 8]** Synchronized multiplayer packet channels and state replication.
+- `IModOptimizationService Optimization { get; }`: Performance culling, entity LOD, dynamic shadows, and AI tick rate throttling.
+- `IModGraphicsService Graphics { get; }`: Shaders, post-processing profiles, and base game texture/sprite overrides.
+- `IModInteractionService Interactions { get; }`: 3D interactables and first-class native `AttachInteractableIcon` integration.
 - `IModCommandService Commands { get; }`: Service for registering custom chat commands and autocomplete.
 - `IModInputService Input { get; }`: Service for registering Godot InputMap actions and keybindings.
 - `IModScenarioService Scenario { get; }`: Service for injecting 3D props and custom rooms into procedural generation.
-- `IModItemService Items { get; }`: Service for registering custom usable and equipable items.
 - `IModNarrativeService Stories { get; }`: Service for registering custom story quests, dialogues, and narratives.
 - `IModSaveService Save { get; }`: Service for recording world persistence and run snapshot metadata.
 - `IModSettingsService Settings { get; }`: Service for declaring, reading, and handling configurable mod settings.
-- `IModGraphicsService Graphics { get; }`: Service for post-processing profiles, bloom, ACES tonemapper, and shader overrides.
 
 ---
 

@@ -36,7 +36,7 @@ The `mod.json` file must be encoded in UTF-8 without BOM.
   "$schema": "https://raw.githubusercontent.com/Dollengo/HOTELZERO-Modding/main/schemas/mod.schema.json",
   "id": "my_unique_mod_id",
   "name": "My Mod Display Name",
-  "version": "v1.2.0",
+  "version": "v1.2.1",
   "license_id": "HZML",
   "license_version": "1.0",
   "min_api_version": "v1.0.0",

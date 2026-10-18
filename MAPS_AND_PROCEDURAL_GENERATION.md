@@ -1,60 +1,108 @@
-# Maps and Procedural Generation Modding
+# Priority 3: Floors, Room Packs & Match Events Modding
 
-The hotel's endless corridors and rooms are generated procedurally per floor. The `ILevelGenHook` interface allows modders to intercept room layouts, alter floor difficulty, and inject custom rooms.
+The hotel's endless corridors and rooms are generated procedurally per floor. The `IModRoomService` and `IModScenarioService` interfaces allow modders to create entire themed floor packs, puzzle/trap rooms, and dynamic match events.
 
 ---
 
-## 1. Intercepting Level Generation
+## 1. Themed Floor Packs
 
-Implement `ILevelGenHook` to observe and modify the level generation pipeline:
+Create complete environmental transformations for the infinite hotel:
+
+| Theme | Suggested Visuals & Props | Ambient Tone |
+| :--- | :--- | :--- |
+| **Hospital** | Stretchers, flickering fluorescent lamps, operating tables | Cold Cyan / Sterile White |
+| **Abandoned Hotel** | Overgrown ivy, broken floorboards, water leaks | Deep Sepia / Amber |
+| **Laboratory** | Containment tubes, server racks, warning terminals | Toxic Green / Dark Blue |
+| **Underground Vault** | Reinforced blast doors, gold bars, laser grids | Industrial Yellow / Rust |
+
+### Registering a Custom Floor Pack
 
 ```csharp
 using Godot;
-using Godot.Collections;
-using HotelZero.Modding.API.Hooks;
+using HotelZero.Modding;
 
-public class CustomLevelGenHook : ILevelGenHook
+public class HospitalExpansionsMod : IMod
 {
-    public string ModId { get; }
-    public int Priority => 5;
-
-    public CustomLevelGenHook(string modId) => ModId = modId;
-
-    public void BeforeGenerateLevel(int floorNumber, Dictionary<string, Variant> parameters)
+    public void OnLoad(IModContext context)
     {
-        GD.Print($"[CustomLevelGen] Generating Floor {floorNumber}");
-
-        // Adjust room count or hazard density
-        if (floorNumber > 5)
+        var hospitalPack = new CustomFloorPack("hospital_ward", "Abandoned Hospital Ward", FloorTheme.Hospital)
         {
-            parameters["ExtraHazardDensity"] = 1.25f;
-            parameters["DarknessLevel"] = 0.8f;
-        }
+            AppliesToFloorMin = 11,
+            AppliesToFloorMax = 20,
+            AmbientLightingColor = new Color(0.18f, 0.28f, 0.32f),
+            LightEnergy = 0.75f
+        };
+
+        context.Rooms.RegisterFloorPack(hospitalPack);
     }
 
-    public void OnRoomSpawned(Node3D roomNode, string roomType, int floorNumber)
-    {
-        // Intercept room placement to add custom props or decals
-        if (roomType == "Corridor")
-        {
-            // Spawn flickering light effect or custom floor decals
-        }
-    }
-
-    public void AfterGenerateLevel(int floorNumber, Node3D levelRoot)
-    {
-        GD.Print($"[CustomLevelGen] Completed procedural build of Floor {floorNumber}. Total nodes: {levelRoot.GetChildCount()}");
-    }
+    public void OnUnload() { }
 }
 ```
 
 ---
 
-## 2. Room Types and Anchors
-Standard procedural rooms include:
-- `Corridor`: Connecting hallways.
-- `GuestRoom`: Side bedrooms containing loot or hazards.
-- `Elevator`: Entrance and exit transitions between floors.
-- `Lobby`: Wide initial staging ground.
+## 2. Traps & Puzzle Rooms
 
-Custom models and scenes placed inside spawned rooms should align with the standard 4-meter corridor grid.
+Create rooms with hazard mechanics and high-tier loot:
+
+```csharp
+var gasTrapRoom = new TrapRoomDefinition
+{
+    RoomId = "toxic_chamber",
+    Trap = TrapType.ToxicGas,
+    Puzzle = PuzzleType.KeycardLock,
+    RewardItemId = "prototype_revolver",
+    MoneyReward = 350,
+    OnTrapTriggered = (roomNode, player) =>
+    {
+        // Start gas timer or hazard damage
+    },
+    OnPuzzleSolved = (roomNode, player) =>
+    {
+        // Unlock vault door
+    }
+};
+
+context.Rooms.RegisterTrapRoom(gasTrapRoom);
+```
+
+---
+
+## 3. Dynamic Floor Match Events
+
+Create random events that alter pacing across an entire floor:
+
+```csharp
+var blackoutEvent = new CustomFloorEventDefinition("blackout", "Emergency Blackout")
+{
+    Description = "Generators have failed. Corridors are pitch black.",
+    ChancePerFloor = 0.20f,
+    OnEventStarted = (floorRoot, floorNumber) =>
+    {
+        context.Logger.Info($"Blackout initiated on floor {floorNumber}!");
+    }
+};
+
+context.Rooms.RegisterFloorEvent(blackoutEvent);
+```
+
+---
+
+## 4. Interactive Terminals & Characters (`AttachInteractableIcon`)
+
+The base game does not use autonomous NPCs; lore terminals, characters, and examine triggers can be added with custom 3D models and `AttachInteractableIcon`:
+
+```csharp
+// Attach an official HOTELZERO InteractableIcon prompt to any 3D node
+context.Interactions.AttachInteractableIcon(
+    parent: characterOrTerminalNode,
+    localOffset: new Vector3(0, 1.8f, 0),
+    prompt: "Examine Terminal",
+    onInteract: (interactor) =>
+    {
+        context.Logger.Info("Terminal accessed by player!");
+    },
+    radius: 2.5f
+);
+```

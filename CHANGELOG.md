@@ -7,6 +7,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.2.1] - 2026-10-18
+
+### Added
+- **Priority 1: Items & Equipment System (`IModItemService`)**:
+  - Expanded `CustomModItem` with `Category` (`Weapon`, `TacticalEquipment`, `Armor`, `Consumable`, `PassiveRelic`, `Material`), `Rarity` (`Common` to `Cursed`), and `ArmorRating`.
+  - Added combat triggers and side-effects: `OnHitEnemy`, `OnTakeDamage`, `OnKillEnemy`, `OnSideEffectTick`, and `SideEffectDescription` for risk/reward and cursed items.
+  - Secret item combinations & synergies (`ItemSynergyDefinition`): dynamically detect equipped item sets and trigger powerful combo perks.
+- **Priority 2: Enemies & Bosses System (`IModEnemyService`)**:
+  - Full enemy & milestone boss definitions (`CustomEnemyDefinition`, `CustomBossDefinition`).
+  - Milestone 10-floor encounter alternatives (`RegisterFloorBossAlternative` for floor 10, 20, 30, etc.).
+  - Stalker / Hunter archetype (`HunterBossArchetype`) specifically tracking and ambushing isolated players separated from allies.
+  - Mimic enemy archetype (`MimicPropDefinition`) disguising as hotel props (plants, chairs, luggage, crates).
+  - Open AI Hook Architecture (`IEnemyAiHook`): allows modders to optimize, modernize, or completely rewrite enemy decision making, pathfinding adjustments, and attack aggression.
+- **Priority 3: Rooms, Floors & Room Packs (`IModRoomService`)**:
+  - Themed floor packs (`CustomFloorPack`): Hospital, Abandoned Hotel, Laboratory, Luxury Hotel, Underground Vault.
+  - Trap & Puzzle room templates (`TrapRoomDefinition`): toxic gas, laser grids, floor spikes, sequence puzzles, and rare vault rewards.
+  - Random floor match events (`CustomFloorEventDefinition`): blackouts, toxic gas leaks, and security lockdowns altering match pacing.
+- **Priority 4: Custom Builds & Abilities (`IModAbilityService`)**:
+  - Active abilities (`CustomAbilityDefinition`) with stamina costs and cooldowns.
+  - Passive builds (`CustomPassiveEffect`) supporting Speedster (dash cooldown resets, sprint scaling), Immortal Tank (damage absorption, posture resistance, thorns), and Demolitionist (on-kill chain reaction explosions).
+  - Upgrade Cards & Progression (`UpgradeCardDefinition`): roguelike perk draft selection on floor completion.
+- **Priority 5: Chaos & Challenge Mods / Match Rules (`IModRuleService`)**:
+  - Match mutators (`CustomMatchRule`) modifying global floor rules.
+  - Built-in challenge mutators: escalating floor hazards (+X% damage/speed per floor), cyclic chaos effects, party size boss scaling, time trial countdown mode, and hardcore scarcity.
+- **Priority 6: UI, HUD & Customization (`IModUiService`)**:
+  - Custom HUD elements (`CustomHudElement`) rendered on customizable CanvasLayers.
+  - Camera modifiers (`CameraModifierConfig`): FOV offsets, camera bobbing adjustments, screen shake scaling.
+  - Dynamic crosshair customization and accessibility flash reduction.
+- **Priority 7: Audio & Interaction Events (`IModAudioService`)**:
+  - Spatial 3D sound emitters (`PlaySpatialSound`), ambient sound cues (`PlayAmbientCue`), and jumpscare/terror event triggers (`TriggerTerrorEvent`).
+  - First-class native `InteractableIcon` integration (`IModInteractionService.AttachInteractableIcon`) for attaching interactive prompt icons to any 3D node or character model without requiring an NPC API.
+- **Priority 8: Synchronized Multiplayer API (`IModMultiplayerService`)**:
+  - Custom packet channels, peer-to-peer RPCs, and state synchronization across network peers.
+- **Optimization & Performance API (`IModOptimizationService`)**:
+  - Programmable render culling distance, dynamic shadows, entity LOD thresholds, decal lifespans, and distant enemy AI tick rate throttling.
+- **Base Game Asset Overrides (`IModGraphicsService`)**:
+  - `RegisterTextureOverride` and `ApplyTextureOverrides` supporting `Sprite2D`, `Sprite3D`, `TextureRect`, and `MeshInstance3D` standard materials to replace any base game textures and sprites.
+
+### Changed & Fixed
+- **In-Game Modding UI**:
+  - Hover delay to display mod descriptions and danger disqualification tooltips reduced from 2.0s to 1.0s.
+  - Portuguese localization key `MODS` updated to `"Mods"` instead of all-caps.
+  - Dynamic smooth vertical repositioning of tooltips when mod card settings are expanded or collapsed.
+- **Example Mods**:
+  - `RetroHotel_Cosmetic`: Updated full-screen post-processing shader with `hint_screen_texture`, subtle CRT barrel curvature, chromatic aberration, scanlines, vignette, and live analog grain.
+  - `ModdingDeveloperToolsDemo`: Implemented real-time floating Developer Tools HUD overlay (`CanvasLayer` 95) with live FPS, frametime, memory MB, and node metrics, togglable with F8 or `/devtools toggle_hud`.
+- **API Cleanup**:
+  - Deprecated `IModNpcService` with guidance to use `IModInteractionService.AttachInteractableIcon` on custom 3D scenes.
+
+---
+
 ## [v1.2.0] - 2026-10-17
 
 ### Added
