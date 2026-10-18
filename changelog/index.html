@@ -160,7 +160,10 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Built-in challenge mutators: escalating floor hazards (+X% damage/speed per floor), cyclic chaos effects, party size boss scaling, time trial countdown mode, and hardcore scarcity.</li>
 </ul>
 </li>
-<li><strong>Priority 6: UI, HUD &amp; Customization (<code>IModUiService</code>)</strong>:<ul>
+<li><strong>Priority 6: UI, HUD &amp; Customization (<code>IModUiService</code> &amp; <code>IModAssetLoader</code>)</strong>:<ul>
+<li>Dynamic Font Loading (<code>IModAssetLoader.LoadFont</code>): load TTF, OTF, WOFF, and WOFF2 font files directly from mod directories.</li>
+<li>Full Typography &amp; Text Styling: direct font overrides, font size control, horizontal/vertical alignment customization, and text string replacement via <code>SetControlFont</code>, <code>SetControlFontSize</code>, <code>SetControlAlignment</code>, and <code>SetControlText</code>.</li>
+<li>Global &amp; Recursive Typography Overrides: <code>SetGlobalFont</code>, <code>RegisterTypographyOverride</code> (<code>TypographyOverrideRule</code>), <code>RegisterTextOverride</code>, and <code>ApplyTypographyOverrides</code> for automated menu-wide and HUD restyling.</li>
 <li>Custom HUD elements (<code>CustomHudElement</code>) rendered on customizable CanvasLayers.</li>
 <li>Camera modifiers (<code>CameraModifierConfig</code>): FOV offsets, camera bobbing adjustments, screen shake scaling.</li>
 <li>Dynamic crosshair customization and accessibility flash reduction.</li>
@@ -179,8 +182,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <li>Programmable render culling distance, dynamic shadows, entity LOD thresholds, decal lifespans, and distant enemy AI tick rate throttling.</li>
 </ul>
 </li>
-<li><strong>Base Game Asset Overrides (<code>IModGraphicsService</code>)</strong>:<ul>
+<li><strong>Base Game Asset Overrides &amp; Texture Filtering (<code>IModGraphicsService</code>)</strong>:<ul>
 <li><code>RegisterTextureOverride</code> and <code>ApplyTextureOverrides</code> supporting <code>Sprite2D</code>, <code>Sprite3D</code>, <code>TextureRect</code>, and <code>MeshInstance3D</code> standard materials to replace any base game textures and sprites.</li>
+<li>Global and recursive texture filtering (<code>SetGlobalCanvasTextureFilter</code>, <code>SetGlobalSprite3DTextureFilter</code>, <code>ApplyTextureFilters</code>) for 2D CanvasItems (UI, sprites) and 3D sprites / mesh materials (e.g. <code>Nearest</code> for retro pixel-art or <code>Linear</code> for modern smooth textures).</li>
 </ul>
 </li>
 </ul>
