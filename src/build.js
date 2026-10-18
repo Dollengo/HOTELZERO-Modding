@@ -477,6 +477,40 @@ async function buildDocumentation() {
     console.log('Copied public/ assets to dist/');
   }
 
+  // Copy downloads (SDK packages)
+  const downloadsDst = path.join(DIST_DIR, 'downloads');
+  fs.mkdirSync(downloadsDst, { recursive: true });
+
+  const candidateDownloads = [
+    path.resolve(WEBSITE_DIR, 'downloads'),
+    path.resolve(ROOT_DIR, 'downloads')
+  ];
+
+  for (const cand of candidateDownloads) {
+    if (fs.existsSync(cand)) {
+      for (const file of fs.readdirSync(cand)) {
+        if (file.endsWith('.zip')) {
+          fs.copyFileSync(path.join(cand, file), path.join(downloadsDst, file));
+        }
+      }
+    }
+  }
+
+  // Ensure generic alias HOTELZERO_Modding_SDK.zip exists in dist/downloads
+  const genericZip = path.join(downloadsDst, 'HOTELZERO_Modding_SDK.zip');
+  if (!fs.existsSync(genericZip)) {
+    const version = getSdkVersion();
+    const versionedZip = path.join(downloadsDst, `HOTELZERO_Modding_SDK_v${version}.zip`);
+    if (fs.existsSync(versionedZip)) {
+      fs.copyFileSync(versionedZip, genericZip);
+    } else {
+      const zips = fs.readdirSync(downloadsDst).filter(f => f.startsWith('HOTELZERO_Modding_SDK') && f.endsWith('.zip'));
+      if (zips.length > 0) {
+        fs.copyFileSync(path.join(downloadsDst, zips[0]), genericZip);
+      }
+    }
+  }
+
   // Copy styles
   const stylesDst = path.join(DIST_DIR, 'styles');
   fs.mkdirSync(stylesDst, { recursive: true });
