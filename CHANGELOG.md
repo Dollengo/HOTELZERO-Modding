@@ -31,7 +31,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Priority 5: Chaos & Challenge Mods / Match Rules (`IModRuleService`)**:
   - Match mutators (`CustomMatchRule`) modifying global floor rules.
   - Built-in challenge mutators: escalating floor hazards (+X% damage/speed per floor), cyclic chaos effects, party size boss scaling, time trial countdown mode, and hardcore scarcity.
-- **Priority 6: UI, HUD & Customization (`IModUiService`)**:
+- **Priority 6: UI, HUD & Customization (`IModUiService` & `IModAssetLoader`)**:
+  - Dynamic Font Loading (`IModAssetLoader.LoadFont`): load TTF, OTF, WOFF, and WOFF2 font files directly from mod directories.
+  - Full Typography & Text Styling: direct font overrides, font size control, horizontal/vertical alignment customization, and text string replacement via `SetControlFont`, `SetControlFontSize`, `SetControlAlignment`, and `SetControlText`.
+  - Global & Recursive Typography Overrides: `SetGlobalFont`, `RegisterTypographyOverride` (`TypographyOverrideRule`), `RegisterTextOverride`, and `ApplyTypographyOverrides` for automated menu-wide and HUD restyling.
   - Custom HUD elements (`CustomHudElement`) rendered on customizable CanvasLayers.
   - Camera modifiers (`CameraModifierConfig`): FOV offsets, camera bobbing adjustments, screen shake scaling.
   - Dynamic crosshair customization and accessibility flash reduction.
@@ -42,8 +45,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Custom packet channels, peer-to-peer RPCs, and state synchronization across network peers.
 - **Optimization & Performance API (`IModOptimizationService`)**:
   - Programmable render culling distance, dynamic shadows, entity LOD thresholds, decal lifespans, and distant enemy AI tick rate throttling.
-- **Base Game Asset Overrides (`IModGraphicsService`)**:
+- **Base Game Asset Overrides & Texture Filtering (`IModGraphicsService`)**:
   - `RegisterTextureOverride` and `ApplyTextureOverrides` supporting `Sprite2D`, `Sprite3D`, `TextureRect`, and `MeshInstance3D` standard materials to replace any base game textures and sprites.
+  - Global and recursive texture filtering (`SetGlobalCanvasTextureFilter`, `SetGlobalSprite3DTextureFilter`, `ApplyTextureFilters`) for 2D CanvasItems (UI, sprites) and 3D sprites / mesh materials (e.g. `Nearest` for retro pixel-art or `Linear` for modern smooth textures).
 
 ### Changed & Fixed
 - **In-Game Modding UI**:

@@ -179,7 +179,46 @@ if (Engine.GetMainLoop() is SceneTree tree && tree.Root != null)
 
 ---
 
-## 6. Performance Guidelines
+## 6. Texture Filtering for Canvas and 3D Sprites
+
+Mods can switch texture filtering modes globally or per subtree to achieve retro pixel-art visuals (`Nearest`) or smooth high-definition visuals (`Linear`):
+
+### 6.1 CanvasItem Filtering (UI, 2D Sprites, TextureRect)
+```csharp
+// Set global 2D / UI filter mode to Nearest for a retro pixel-art aesthetic
+context.Graphics.SetGlobalCanvasTextureFilter(CanvasItem.TextureFilterEnum.Nearest);
+
+// Or restore smooth linear filtering
+context.Graphics.SetGlobalCanvasTextureFilter(CanvasItem.TextureFilterEnum.Linear);
+```
+
+### 6.2 3D Sprites & Mesh Materials Filtering
+```csharp
+// Set global 3D sprite and mesh material texture filter mode
+context.Graphics.SetGlobalSprite3DTextureFilter(BaseMaterial3D.TextureFilterEnum.Nearest);
+```
+
+### 6.3 Recursive Subtree Application
+Apply filtering directly to active scene nodes, CanvasItems, Sprite3Ds, and MeshInstance3D materials:
+
+```csharp
+if (Engine.GetMainLoop() is SceneTree tree && tree.Root != null)
+{
+    // Apply configured global filters
+    context.Graphics.ApplyTextureFilters(tree.Root);
+
+    // Or explicitly specify overrides:
+    context.Graphics.ApplyTextureFilters(
+        tree.Root,
+        canvasFilter: CanvasItem.TextureFilterEnum.Nearest,
+        sprite3DFilter: BaseMaterial3D.TextureFilterEnum.Nearest
+    );
+}
+```
+
+---
+
+## 7. Performance Guidelines
 
 1. **Avoid Frequent Allocations**: Register your profiles once during `OnLoad`. Avoid creating new `ModGraphicsProfile` instances in `_Process` or `_PhysicsProcess`.
 2. **Volumetric Fog Cost**: Keep `VolumetricFogDensity` moderate. High-density volumetric fog combined with multiple point lights can impact lower-spec GPUs.
