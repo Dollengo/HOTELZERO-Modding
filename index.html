@@ -132,6 +132,33 @@
 </ol>
 <hr>
 
+    <h2 id="quick-start-create-debug-amp-build-hzmod">
+      Quick Start: Create, Debug &amp; Build (<code>hzmod</code>)
+      <a href="#quick-start-create-debug-amp-build-hzmod" class="header-anchor" aria-label="Link to Quick Start: Create, Debug &amp; Build (hzmod)">#</a>
+    </h2>
+  <p>The <strong>HOTELZERO Modding Toolkit</strong> (<code>tools/hzmod.exe</code> on Windows or <code>tools/hzmod</code> on Linux) provides a single-command developer workflow:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-bash"><span class="hljs-comment"># 1. CRIAR: Crie um novo projeto a partir dos templates oficiais</span>
+hzmod new MeuMod --<span class="hljs-built_in">id</span> meu_mod --author <span class="hljs-string">&quot;SeuNome&quot;</span> --template gameplay
+
+<span class="hljs-comment"># 2. DEBUGAR &amp; TESTAR: Compile, empacote e instale diretamente no jogo (user://Mods/)</span>
+hzmod install ./meu_mod
+
+<span class="hljs-comment"># 3. VER LOGS: Acompanhe os logs da engine filtrados pelo seu mod em tempo real</span>
+hzmod logs --mod meu_mod --level INFO
+
+<span class="hljs-comment"># 4. BUILDAR &amp; LANÇAR: Valide regras, licença e gere o .zip final de distribuição</span>
+hzmod validate ./meu_mod
+hzmod build ./meu_mod --release
+hzmod pack ./meu_mod --output ./dist/MeuMod_v1.0.0.zip</code></pre>
+    </div>
+  <hr>
+
     <h2 id="directory-layout-amp-mod-paths">
       Directory Layout &amp; Mod Paths
       <a href="#directory-layout-amp-mod-paths" class="header-anchor" aria-label="Link to Directory Layout &amp; Mod Paths">#</a>
@@ -321,7 +348,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#key-features-of-the-modding-system" class="toc-link ">Key Features of the Modding System</a></li><li><a href="#directory-layout-mod-paths" class="toc-link ">Directory Layout & Mod Paths</a></li><li><a href="#local-development-testing-directory" class="toc-link subheading">Local Development & Testing Directory</a></li><li><a href="#steam-release-game-directories" class="toc-link subheading">Steam Release Game Directories</a></li><li><a href="#documentation-roadmap" class="toc-link ">Documentation Roadmap</a></li><li><a href="#official-remote-repository" class="toc-link ">Official Remote Repository</a></li>
+        <li><a href="#key-features-of-the-modding-system" class="toc-link ">Key Features of the Modding System</a></li><li><a href="#quick-start-create-debug-build-hzmod" class="toc-link ">Quick Start: Create, Debug & Build (hzmod)</a></li><li><a href="#directory-layout-mod-paths" class="toc-link ">Directory Layout & Mod Paths</a></li><li><a href="#local-development-testing-directory" class="toc-link subheading">Local Development & Testing Directory</a></li><li><a href="#steam-release-game-directories" class="toc-link subheading">Steam Release Game Directories</a></li><li><a href="#documentation-roadmap" class="toc-link ">Documentation Roadmap</a></li><li><a href="#official-remote-repository" class="toc-link ">Official Remote Repository</a></li>
       </ul>
     </aside>
   </div>

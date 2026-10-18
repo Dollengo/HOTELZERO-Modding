@@ -281,9 +281,36 @@ Open PowerShell as your current user and run:</p>
 </ol>
 <hr>
 
-    <h2 id="3-step-by-step-tutorial-creating-your-first-mod">
-      3. Step-by-Step Tutorial: Creating Your First Mod
-      <a href="#3-step-by-step-tutorial-creating-your-first-mod" class="header-anchor" aria-label="Link to 3. Step-by-Step Tutorial: Creating Your First Mod">#</a>
+    <h2 id="3-quick-commands-cheat-sheet-create-debug-amp-build">
+      3. Quick Commands Cheat Sheet: Create, Debug &amp; Build
+      <a href="#3-quick-commands-cheat-sheet-create-debug-amp-build" class="header-anchor" aria-label="Link to 3. Quick Commands Cheat Sheet: Create, Debug &amp; Build">#</a>
+    </h2>
+  <p>If you want the ready-to-run terminal commands right away, use this 4-step workflow:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-bash"><span class="hljs-comment"># 1. CRIAR (Scaffold a new mod from an official template)</span>
+hzmod new MyMod --<span class="hljs-built_in">id</span> my_mod --author <span class="hljs-string">&quot;YourName&quot;</span> --template gameplay
+
+<span class="hljs-comment"># 2. DEBUGAR &amp; TESTAR (Compile, package and auto-install into user://Mods/)</span>
+hzmod install ./my_mod
+
+<span class="hljs-comment"># 3. VER LOGS EM TEMPO REAL (Stream live logs filtered for your mod)</span>
+hzmod logs --mod my_mod --level INFO
+
+<span class="hljs-comment"># 4. BUILDAR &amp; LANÇAR (Validate and package a release-ready .zip)</span>
+hzmod validate ./my_mod
+hzmod build ./my_mod --release
+hzmod pack ./my_mod --output ./dist/MyMod_v1.0.0.zip</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="4-step-by-step-tutorial-creating-your-first-mod">
+      4. Step-by-Step Tutorial: Creating Your First Mod
+      <a href="#4-step-by-step-tutorial-creating-your-first-mod" class="header-anchor" aria-label="Link to 4. Step-by-Step Tutorial: Creating Your First Mod">#</a>
     </h2>
   <p>Follow these steps to create, build, install, and test your first C# gameplay mod.</p>
 
@@ -609,7 +636,7 @@ hzmod logs --mod my_first_mod</code></pre>
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-prerequisites" class="toc-link ">1. Prerequisites</a></li><li><a href="#2-setting-up-the-modding-toolkit-cli-hzmod" class="toc-link ">2. Setting Up the Modding Toolkit CLI (hzmod)</a></li><li><a href="#option-a-run-directly-from-the-tools-folder" class="toc-link subheading">Option A: Run Directly from the Tools Folder</a></li><li><a href="#option-b-add-to-environment-variables-path-recommended" class="toc-link subheading">Option B: Add to Environment Variables (PATH) — Recommended</a></li><li><a href="#3-step-by-step-tutorial-creating-your-first-mod" class="toc-link ">3. Step-by-Step Tutorial: Creating Your First Mod</a></li><li><a href="#step-1-detect-your-installation" class="toc-link subheading">Step 1: Detect Your Installation</a></li><li><a href="#step-2-scaffold-a-new-mod-template" class="toc-link subheading">Step 2: Scaffold a New Mod Template</a></li><li><a href="#step-3-inspect-the-mod-code" class="toc-link subheading">Step 3: Inspect the Mod Code</a></li><li><a href="#step-4-validate-the-project" class="toc-link subheading">Step 4: Validate the Project</a></li><li><a href="#step-5-build-the-c-assembly" class="toc-link subheading">Step 5: Build the C# Assembly</a></li><li><a href="#step-6-package-the-mod-archive" class="toc-link subheading">Step 6: Package the Mod Archive</a></li><li><a href="#step-7-fast-install-for-testing" class="toc-link subheading">Step 7: Fast Install for Testing</a></li><li><a href="#step-8-testing-and-debugging-inside-godot-4-7" class="toc-link subheading">Step 8: Testing and Debugging Inside Godot 4.7+</a></li><li><a href="#4-debugging-log-inspection" class="toc-link ">4. Debugging & Log Inspection</a></li><li><a href="#live-log-streaming-hzmod-logs" class="toc-link subheading">Live Log Streaming (hzmod logs)</a></li><li><a href="#diagnostic-command-hzmod-diag" class="toc-link subheading">Diagnostic Command (hzmod diag)</a></li><li><a href="#in-game-diagnostic-console-dev" class="toc-link subheading">In-Game Diagnostic Console (/dev)</a></li><li><a href="#5-next-steps-advanced-topics" class="toc-link ">5. Next Steps & Advanced Topics</a></li>
+        <li><a href="#1-prerequisites" class="toc-link ">1. Prerequisites</a></li><li><a href="#2-setting-up-the-modding-toolkit-cli-hzmod" class="toc-link ">2. Setting Up the Modding Toolkit CLI (hzmod)</a></li><li><a href="#option-a-run-directly-from-the-tools-folder" class="toc-link subheading">Option A: Run Directly from the Tools Folder</a></li><li><a href="#option-b-add-to-environment-variables-path-recommended" class="toc-link subheading">Option B: Add to Environment Variables (PATH) — Recommended</a></li><li><a href="#3-quick-commands-cheat-sheet-create-debug-build" class="toc-link ">3. Quick Commands Cheat Sheet: Create, Debug & Build</a></li><li><a href="#4-step-by-step-tutorial-creating-your-first-mod" class="toc-link ">4. Step-by-Step Tutorial: Creating Your First Mod</a></li><li><a href="#step-1-detect-your-installation" class="toc-link subheading">Step 1: Detect Your Installation</a></li><li><a href="#step-2-scaffold-a-new-mod-template" class="toc-link subheading">Step 2: Scaffold a New Mod Template</a></li><li><a href="#step-3-inspect-the-mod-code" class="toc-link subheading">Step 3: Inspect the Mod Code</a></li><li><a href="#step-4-validate-the-project" class="toc-link subheading">Step 4: Validate the Project</a></li><li><a href="#step-5-build-the-c-assembly" class="toc-link subheading">Step 5: Build the C# Assembly</a></li><li><a href="#step-6-package-the-mod-archive" class="toc-link subheading">Step 6: Package the Mod Archive</a></li><li><a href="#step-7-fast-install-for-testing" class="toc-link subheading">Step 7: Fast Install for Testing</a></li><li><a href="#step-8-testing-and-debugging-inside-godot-4-7" class="toc-link subheading">Step 8: Testing and Debugging Inside Godot 4.7+</a></li><li><a href="#4-debugging-log-inspection" class="toc-link ">4. Debugging & Log Inspection</a></li><li><a href="#live-log-streaming-hzmod-logs" class="toc-link subheading">Live Log Streaming (hzmod logs)</a></li><li><a href="#diagnostic-command-hzmod-diag" class="toc-link subheading">Diagnostic Command (hzmod diag)</a></li><li><a href="#in-game-diagnostic-console-dev" class="toc-link subheading">In-Game Diagnostic Console (/dev)</a></li><li><a href="#5-next-steps-advanced-topics" class="toc-link ">5. Next Steps & Advanced Topics</a></li>
       </ul>
     </aside>
   </div>

@@ -15,6 +15,41 @@
   },
   {
     "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "Quick Start: Create, Debug & Build (hzmod)",
+    "category": "Getting Started",
+    "url": "/#quick-start-create-debug-build-hzmod",
+    "content": "The HOTELZERO Modding Toolkit tools/hzmod.exe on Windows or tools/hzmod on Linux provides a single-command developer workflow: bash"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "1. CRIAR: Crie um novo projeto a partir dos templates oficiais",
+    "category": "Getting Started",
+    "url": "/#1-criar-crie-um-novo-projeto-a-partir-dos-templates-oficiais",
+    "content": "hzmod new MeuMod --id meu mod --author \"SeuNome\" --template gameplay"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "2. DEBUGAR & TESTAR: Compile, empacote e instale diretamente no jogo (user://Mods/)",
+    "category": "Getting Started",
+    "url": "/#2-debugar-testar-compile-empacote-e-instale-diretamente-no-jogo-user-mods",
+    "content": "hzmod install ./meu mod"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "3. VER LOGS: Acompanhe os logs da engine filtrados pelo seu mod em tempo real",
+    "category": "Getting Started",
+    "url": "/#3-ver-logs-acompanhe-os-logs-da-engine-filtrados-pelo-seu-mod-em-tempo-real",
+    "content": "hzmod logs --mod meu mod --level INFO"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
+    "section": "4. BUILDAR & LANÇAR: Valide regras, licença e gere o .zip final de distribuição",
+    "category": "Getting Started",
+    "url": "/#4-buildar-lan-ar-valide-regras-licen-a-e-gere-o-zip-final-de-distribui-o",
+    "content": "hzmod validate ./meu mod hzmod build ./meu mod --release hzmod pack ./meu mod --output ./dist/MeuMod v1.0.0.zip ---"
+  },
+  {
+    "title": "HOTELZERO Modding Documentation & API Reference",
     "section": "Directory Layout & Mod Paths",
     "category": "Getting Started",
     "url": "/#directory-layout-mod-paths",
@@ -92,9 +127,44 @@
   },
   {
     "title": "Getting Started: Creating Your First HOTELZERO Mod",
-    "section": "3. Step-by-Step Tutorial: Creating Your First Mod",
+    "section": "3. Quick Commands Cheat Sheet: Create, Debug & Build",
     "category": "Getting Started",
-    "url": "/getting-started/#3-step-by-step-tutorial-creating-your-first-mod",
+    "url": "/getting-started/#3-quick-commands-cheat-sheet-create-debug-build",
+    "content": "If you want the ready-to-run terminal commands right away, use this 4-step workflow: bash"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "1. CRIAR (Scaffold a new mod from an official template)",
+    "category": "Getting Started",
+    "url": "/getting-started/#1-criar-scaffold-a-new-mod-from-an-official-template",
+    "content": "hzmod new MyMod --id my mod --author \"YourName\" --template gameplay"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "2. DEBUGAR & TESTAR (Compile, package and auto-install into user://Mods/)",
+    "category": "Getting Started",
+    "url": "/getting-started/#2-debugar-testar-compile-package-and-auto-install-into-user-mods",
+    "content": "hzmod install ./my mod"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "3. VER LOGS EM TEMPO REAL (Stream live logs filtered for your mod)",
+    "category": "Getting Started",
+    "url": "/getting-started/#3-ver-logs-em-tempo-real-stream-live-logs-filtered-for-your-mod",
+    "content": "hzmod logs --mod my mod --level INFO"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "4. BUILDAR & LANÇAR (Validate and package a release-ready .zip)",
+    "category": "Getting Started",
+    "url": "/getting-started/#4-buildar-lan-ar-validate-and-package-a-release-ready-zip",
+    "content": "hzmod validate ./my mod hzmod build ./my mod --release hzmod pack ./my mod --output ./dist/MyMod v1.0.0.zip ---"
+  },
+  {
+    "title": "Getting Started: Creating Your First HOTELZERO Mod",
+    "section": "4. Step-by-Step Tutorial: Creating Your First Mod",
+    "category": "Getting Started",
+    "url": "/getting-started/#4-step-by-step-tutorial-creating-your-first-mod",
     "content": "Follow these steps to create, build, install, and test your first C gameplay mod."
   },
   {
@@ -260,9 +330,135 @@
   },
   {
     "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
-    "section": "3. Command Reference",
+    "section": "3. Quick Command Cheat Sheet: Create, Debug & Build",
     "category": "Getting Started",
-    "url": "/toolkit/#3-command-reference",
+    "url": "/toolkit/#3-quick-command-cheat-sheet-create-debug-build",
+    "content": "Here is the ready-to-use command flow for authoring, testing, and shipping mods with hzmod :"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "⚡ Full Cycle in 4 Commands (Ciclo Rápido)",
+    "category": "Getting Started",
+    "url": "/toolkit/#full-cycle-in-4-commands-ciclo-r-pido",
+    "content": "bash"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "1. Create / Criar (scaffold a new mod project)",
+    "category": "Getting Started",
+    "url": "/toolkit/#1-create-criar-scaffold-a-new-mod-project",
+    "content": "hzmod new MyAwesomeMod --id my awesome mod --author \"YourName\" --template gameplay"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "2. Compile & Install / Instalar (builds, packages, and deploys directly to user://Mods/)",
+    "category": "Getting Started",
+    "url": "/toolkit/#2-compile-install-instalar-builds-packages-and-deploys-directly-to-user-mods",
+    "content": "hzmod install ./my awesome mod"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "3. Debug & Logs / Debugar (streams real-time in-game engine logs filtered for your mod)",
+    "category": "Getting Started",
+    "url": "/toolkit/#3-debug-logs-debugar-streams-real-time-in-game-engine-logs-filtered-for-your-mod",
+    "content": "hzmod logs --mod my awesome mod --level INFO"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "4. Release Build & Pack / Buildar (creates optimized .zip ready for distribution)",
+    "category": "Getting Started",
+    "url": "/toolkit/#4-release-build-pack-buildar-creates-optimized-zip-ready-for-distribution",
+    "content": "hzmod pack ./my awesome mod --output ./dist/MyAwesomeMod v1.0.0.zip ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Step-by-Step Developer Workflows",
+    "category": "Getting Started",
+    "url": "/toolkit/#step-by-step-developer-workflows",
+    "content": "🛠️ 1. Creating a New Mod hzmod new bash"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Gameplay mod (movement, stamina, combat hooks, custom items & synergies)",
+    "category": "Getting Started",
+    "url": "/toolkit/#gameplay-mod-movement-stamina-combat-hooks-custom-items-synergies",
+    "content": "hzmod new SuperSpeedster --id super speedster --author \"DevName\" --template gameplay"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Tools & HUD mod (chat commands with autocomplete, custom input actions, mod settings UI)",
+    "category": "Getting Started",
+    "url": "/toolkit/#tools-hud-mod-chat-commands-with-autocomplete-custom-input-actions-mod-settings-ui",
+    "content": "hzmod new DevRadarHUD --id dev radar hud --author \"DevName\" --template tools 🔍 2. Debugging & Testing hzmod build , install , logs , diag bash"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Compile with debug symbols and line-numbered error reports",
+    "category": "Getting Started",
+    "url": "/toolkit/#compile-with-debug-symbols-and-line-numbered-error-reports",
+    "content": "hzmod build ./my awesome mod --debug"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Fast install into the local game folder (invalidates cache for hot-reloading)",
+    "category": "Getting Started",
+    "url": "/toolkit/#fast-install-into-the-local-game-folder-invalidates-cache-for-hot-reloading",
+    "content": "hzmod install ./my awesome mod"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Stream live engine logs while playing",
+    "category": "Getting Started",
+    "url": "/toolkit/#stream-live-engine-logs-while-playing",
+    "content": "hzmod logs --mod my awesome mod"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Filter logs by errors only",
+    "category": "Getting Started",
+    "url": "/toolkit/#filter-logs-by-errors-only",
+    "content": "hzmod logs --level ERROR"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "Inspect engine diagnostics (installed archives, active settings, input bindings)",
+    "category": "Getting Started",
+    "url": "/toolkit/#inspect-engine-diagnostics-installed-archives-active-settings-input-bindings",
+    "content": "hzmod diag > !TIP > Live Breakpoints in Visual Studio / VS Code / Rider: > After running hzmod install ./my awesome mod , press F5 in Godot Engine 4.7+ .NET edition . In your IDE, use Attach to Process and select HOTELZERO . Breakpoints inside your ModEntry.cs or hooks will pause execution in real time! 📦 3. Building & Packaging for Release hzmod validate , pack bash"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "1. Validate manifest schema, HZML v1.0 license compliance, and SemVer",
+    "category": "Getting Started",
+    "url": "/toolkit/#1-validate-manifest-schema-hzml-v1-0-license-compliance-and-semver",
+    "content": "hzmod validate ./my awesome mod"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "2. Check if mod keeps achievements enabled or triggers the DangerIcon",
+    "category": "Getting Started",
+    "url": "/toolkit/#2-check-if-mod-keeps-achievements-enabled-or-triggers-the-dangericon",
+    "content": "hzmod check-achievements ./my awesome mod"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "3. Compile optimized release binaries",
+    "category": "Getting Started",
+    "url": "/toolkit/#3-compile-optimized-release-binaries",
+    "content": "hzmod build ./my awesome mod --release"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "4. Create the final release .zip package for Steam Workshop or GitHub releases",
+    "category": "Getting Started",
+    "url": "/toolkit/#4-create-the-final-release-zip-package-for-steam-workshop-or-github-releases",
+    "content": "hzmod pack ./my awesome mod --output ./dist/MyAwesomeMod v1.0.0.zip ---"
+  },
+  {
+    "title": "HOTELZERO Modding Toolkit (hzmod) Guide",
+    "section": "4. Command Reference",
+    "category": "Getting Started",
+    "url": "/toolkit/#4-command-reference",
     "content": "| Command | Syntax | Description | |---|---|---| | detect | hzmod detect --game-path <path> | Discovers the game installation, game version, and active mod directory. | | new | hzmod new <Name> --id <id> --author <name> --template <gameplay\\|tools> | Scaffolds a complete, compilable mod project from official templates. | | validate | hzmod validate path | Validates mod.json , checks required files, SemVer syntax, and anti-tamper classification. | | build | hzmod build path --release\\|--debug | Compiles the mod's C project using dotnet build with compiler error line reporting. | | pack | hzmod pack path --output <archive.zip> | Compiles and packages the mod into an official .zip ready for distribution. | | install | hzmod install path --game-path <path> | Compiles, packages, and deploys the mod directly into user://Mods/ , invalidating cache. | | check-achievements | hzmod check-achievements path | Evaluates manifest permissions and capabilities to predict achievement classification. | | diag | hzmod diag --game-path <path> | Prints real-time diagnostics: installed mods, session persistence snapshot, input bindings. | | logs | hzmod logs --level <INFO\\|WARN\\|ERROR> --mod <id> | Tails and filters the official modding.log file with severity and mod ID filters. | | test | hzmod test | Runs the automated test suite verifying all toolkit subsystems and sample mods. | ---"
   },
   {
