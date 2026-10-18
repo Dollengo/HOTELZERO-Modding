@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maps and Procedural Generation Modding — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="The hotel's endless corridors and rooms are generated procedurally per floor. The ILevelGenHook interface allows modders to intercept room layouts, alter floor difficulty, and inject custom rooms.">
+  <title>Priority 3: Floors, Room Packs & Match Events Modding — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="Official technical documentation for HOTELZERO Modding.">
   <meta name="author" content="Dollengo">
-  <meta property="og:title" content="Maps and Procedural Generation Modding — HOTELZERO Modding">
-  <meta property="og:description" content="The hotel's endless corridors and rooms are generated procedurally per floor. The ILevelGenHook interface allows modders to intercept room layouts, alter floor difficulty, and inject custom rooms.">
+  <meta property="og:title" content="Priority 3: Floors, Room Packs & Match Events Modding — HOTELZERO Modding">
+  <meta property="og:description" content="Official technical documentation for HOTELZERO Modding.">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -105,82 +105,168 @@
             <span class="separator">/</span>
             <span>C# Modding API</span>
             <span class="separator">/</span>
-            <span class="current">Maps and Procedural Generation Modding</span>
+            <span class="current">Priority 3: Floors, Room Packs & Match Events Modding</span>
           </nav>
-          <h1 class="article-title">Maps and Procedural Generation Modding</h1>
-          
-          <p class="article-lead">The hotel's endless corridors and rooms are generated procedurally per floor. The ILevelGenHook interface allows modders to intercept room layouts, alter floor difficulty, and inject custom rooms.</p>
+          <h1 class="article-title">Priority 3: Floors, Room Packs & Match Events Modding</h1>
           
         </header>
 
         <div class="content-body">
-          <p>The hotel&#39;s endless corridors and rooms are generated procedurally per floor. The <code>ILevelGenHook</code> interface allows modders to intercept room layouts, alter floor difficulty, and inject custom rooms.</p>
+          <p>The hotel&#39;s endless corridors and rooms are generated procedurally per floor. The <code>IModRoomService</code> and <code>IModScenarioService</code> interfaces allow modders to create entire themed floor packs, puzzle/trap rooms, and dynamic match events.</p>
 <hr>
 
-    <h2 id="1-intercepting-level-generation">
-      1. Intercepting Level Generation
-      <a href="#1-intercepting-level-generation" class="header-anchor" aria-label="Link to 1. Intercepting Level Generation">#</a>
+    <h2 id="1-themed-floor-packs">
+      1. Themed Floor Packs
+      <a href="#1-themed-floor-packs" class="header-anchor" aria-label="Link to 1. Themed Floor Packs">#</a>
     </h2>
-  <p>Implement <code>ILevelGenHook</code> to observe and modify the level generation pipeline:</p>
+  <p>Create complete environmental transformations for the infinite hotel:</p>
 
+    <div class="table-wrapper">
+      <table>
+        <thead><tr>
+<th align="left">Theme</th>
+<th align="left">Suggested Visuals &amp; Props</th>
+<th align="left">Ambient Tone</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td align="left"><strong>Hospital</strong></td>
+<td align="left">Stretchers, flickering fluorescent lamps, operating tables</td>
+<td align="left">Cold Cyan / Sterile White</td>
+</tr>
+<tr>
+<td align="left"><strong>Abandoned Hotel</strong></td>
+<td align="left">Overgrown ivy, broken floorboards, water leaks</td>
+<td align="left">Deep Sepia / Amber</td>
+</tr>
+<tr>
+<td align="left"><strong>Laboratory</strong></td>
+<td align="left">Containment tubes, server racks, warning terminals</td>
+<td align="left">Toxic Green / Dark Blue</td>
+</tr>
+<tr>
+<td align="left"><strong>Underground Vault</strong></td>
+<td align="left">Reinforced blast doors, gold bars, laser grids</td>
+<td align="left">Industrial Yellow / Rust</td>
+</tr>
+</tbody>
+      </table>
+    </div>
+  
+    <h3 id="registering-a-custom-floor-pack">
+      Registering a Custom Floor Pack
+      <a href="#registering-a-custom-floor-pack" class="header-anchor" aria-label="Link to Registering a Custom Floor Pack">#</a>
+    </h3>
+  
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">csharp</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
       <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> Godot;
-<span class="hljs-keyword">using</span> Godot.Collections;
-<span class="hljs-keyword">using</span> HotelZero.Modding.API.Hooks;
+<span class="hljs-keyword">using</span> HotelZero.Modding;
 
-<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">CustomLevelGenHook</span> : <span class="hljs-title">ILevelGenHook</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">HospitalExpansionsMod</span> : <span class="hljs-title">IMod</span>
 {
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; }
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Priority =&gt; <span class="hljs-number">5</span>;
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">CustomLevelGenHook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span> =&gt; ModId = modId;
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">BeforeGenerateLevel</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> floorNumber, Dictionary&lt;<span class="hljs-built_in">string</span>, Variant&gt; parameters</span>)</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
     {
-        GD.Print(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;[CustomLevelGen] Generating Floor <span class="hljs-subst">{floorNumber}</span>&quot;</span>);
-
-        <span class="hljs-comment">// Adjust room count or hazard density</span>
-        <span class="hljs-keyword">if</span> (floorNumber &gt; <span class="hljs-number">5</span>)
+        <span class="hljs-keyword">var</span> hospitalPack = <span class="hljs-keyword">new</span> CustomFloorPack(<span class="hljs-string">&quot;hospital_ward&quot;</span>, <span class="hljs-string">&quot;Abandoned Hospital Ward&quot;</span>, FloorTheme.Hospital)
         {
-            parameters[<span class="hljs-string">&quot;ExtraHazardDensity&quot;</span>] = <span class="hljs-number">1.25f</span>;
-            parameters[<span class="hljs-string">&quot;DarknessLevel&quot;</span>] = <span class="hljs-number">0.8f</span>;
-        }
+            AppliesToFloorMin = <span class="hljs-number">11</span>,
+            AppliesToFloorMax = <span class="hljs-number">20</span>,
+            AmbientLightingColor = <span class="hljs-keyword">new</span> Color(<span class="hljs-number">0.18f</span>, <span class="hljs-number">0.28f</span>, <span class="hljs-number">0.32f</span>),
+            LightEnergy = <span class="hljs-number">0.75f</span>
+        };
+
+        context.Rooms.RegisterFloorPack(hospitalPack);
     }
 
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnRoomSpawned</span>(<span class="hljs-params">Node3D roomNode, <span class="hljs-built_in">string</span> roomType, <span class="hljs-built_in">int</span> floorNumber</span>)</span>
-    {
-        <span class="hljs-comment">// Intercept room placement to add custom props or decals</span>
-        <span class="hljs-keyword">if</span> (roomType == <span class="hljs-string">&quot;Corridor&quot;</span>)
-        {
-            <span class="hljs-comment">// Spawn flickering light effect or custom floor decals</span>
-        }
-    }
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">AfterGenerateLevel</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> floorNumber, Node3D levelRoot</span>)</span>
-    {
-        GD.Print(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;[CustomLevelGen] Completed procedural build of Floor <span class="hljs-subst">{floorNumber}</span>. Total nodes: <span class="hljs-subst">{levelRoot.GetChildCount()}</span>&quot;</span>);
-    }
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span> { }
 }</code></pre>
     </div>
   <hr>
 
-    <h2 id="2-room-types-and-anchors">
-      2. Room Types and Anchors
-      <a href="#2-room-types-and-anchors" class="header-anchor" aria-label="Link to 2. Room Types and Anchors">#</a>
+    <h2 id="2-traps-amp-puzzle-rooms">
+      2. Traps &amp; Puzzle Rooms
+      <a href="#2-traps-amp-puzzle-rooms" class="header-anchor" aria-label="Link to 2. Traps &amp; Puzzle Rooms">#</a>
     </h2>
-  <p>Standard procedural rooms include:</p>
-<ul>
-<li><code>Corridor</code>: Connecting hallways.</li>
-<li><code>GuestRoom</code>: Side bedrooms containing loot or hazards.</li>
-<li><code>Elevator</code>: Entrance and exit transitions between floors.</li>
-<li><code>Lobby</code>: Wide initial staging ground.</li>
-</ul>
-<p>Custom models and scenes placed inside spawned rooms should align with the standard 4-meter corridor grid.</p>
+  <p>Create rooms with hazard mechanics and high-tier loot:</p>
 
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> gasTrapRoom = <span class="hljs-keyword">new</span> TrapRoomDefinition
+{
+    RoomId = <span class="hljs-string">&quot;toxic_chamber&quot;</span>,
+    Trap = TrapType.ToxicGas,
+    Puzzle = PuzzleType.KeycardLock,
+    RewardItemId = <span class="hljs-string">&quot;prototype_revolver&quot;</span>,
+    MoneyReward = <span class="hljs-number">350</span>,
+    OnTrapTriggered = (roomNode, player) =&gt;
+    {
+        <span class="hljs-comment">// Start gas timer or hazard damage</span>
+    },
+    OnPuzzleSolved = (roomNode, player) =&gt;
+    {
+        <span class="hljs-comment">// Unlock vault door</span>
+    }
+};
+
+context.Rooms.RegisterTrapRoom(gasTrapRoom);</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="3-dynamic-floor-match-events">
+      3. Dynamic Floor Match Events
+      <a href="#3-dynamic-floor-match-events" class="header-anchor" aria-label="Link to 3. Dynamic Floor Match Events">#</a>
+    </h2>
+  <p>Create random events that alter pacing across an entire floor:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> blackoutEvent = <span class="hljs-keyword">new</span> CustomFloorEventDefinition(<span class="hljs-string">&quot;blackout&quot;</span>, <span class="hljs-string">&quot;Emergency Blackout&quot;</span>)
+{
+    Description = <span class="hljs-string">&quot;Generators have failed. Corridors are pitch black.&quot;</span>,
+    ChancePerFloor = <span class="hljs-number">0.20f</span>,
+    OnEventStarted = (floorRoot, floorNumber) =&gt;
+    {
+        context.Logger.Info(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Blackout initiated on floor <span class="hljs-subst">{floorNumber}</span>!&quot;</span>);
+    }
+};
+
+context.Rooms.RegisterFloorEvent(blackoutEvent);</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="4-interactive-terminals-amp-characters-attachinteractableicon">
+      4. Interactive Terminals &amp; Characters (<code>AttachInteractableIcon</code>)
+      <a href="#4-interactive-terminals-amp-characters-attachinteractableicon" class="header-anchor" aria-label="Link to 4. Interactive Terminals &amp; Characters (AttachInteractableIcon)">#</a>
+    </h2>
+  <p>The base game does not use autonomous NPCs; lore terminals, characters, and examine triggers can be added with custom 3D models and <code>AttachInteractableIcon</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// Attach an official HOTELZERO InteractableIcon prompt to any 3D node</span>
+context.Interactions.AttachInteractableIcon(
+    parent: characterOrTerminalNode,
+    localOffset: <span class="hljs-keyword">new</span> Vector3(<span class="hljs-number">0</span>, <span class="hljs-number">1.8f</span>, <span class="hljs-number">0</span>),
+    prompt: <span class="hljs-string">&quot;Examine Terminal&quot;</span>,
+    onInteract: (interactor) =&gt;
+    {
+        context.Logger.Info(<span class="hljs-string">&quot;Terminal accessed by player!&quot;</span>);
+    },
+    radius: <span class="hljs-number">2.5f</span>
+);</code></pre>
+    </div>
+  
         </div>
 
         <!-- Next / Previous Page Navigation -->
@@ -204,7 +290,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-intercepting-level-generation" class="toc-link ">1. Intercepting Level Generation</a></li><li><a href="#2-room-types-and-anchors" class="toc-link ">2. Room Types and Anchors</a></li>
+        <li><a href="#1-themed-floor-packs" class="toc-link ">1. Themed Floor Packs</a></li><li><a href="#registering-a-custom-floor-pack" class="toc-link subheading">Registering a Custom Floor Pack</a></li><li><a href="#2-traps-puzzle-rooms" class="toc-link ">2. Traps & Puzzle Rooms</a></li><li><a href="#3-dynamic-floor-match-events" class="toc-link ">3. Dynamic Floor Match Events</a></li><li><a href="#4-interactive-terminals-characters-attachinteractableicon" class="toc-link ">4. Interactive Terminals & Characters (AttachInteractableIcon)</a></li>
       </ul>
     </aside>
   </div>

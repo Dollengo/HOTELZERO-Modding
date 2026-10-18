@@ -119,6 +119,95 @@
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <hr>
 
+    <h2 id="v1-2-1-2026-10-18">
+      [v1.2.1] - 2026-10-18
+      <a href="#v1-2-1-2026-10-18" class="header-anchor" aria-label="Link to [v1.2.1] - 2026-10-18">#</a>
+    </h2>
+  
+    <h3 id="added">
+      Added
+      <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
+    </h3>
+  <ul>
+<li><strong>Priority 1: Items &amp; Equipment System (<code>IModItemService</code>)</strong>:<ul>
+<li>Expanded <code>CustomModItem</code> with <code>Category</code> (<code>Weapon</code>, <code>TacticalEquipment</code>, <code>Armor</code>, <code>Consumable</code>, <code>PassiveRelic</code>, <code>Material</code>), <code>Rarity</code> (<code>Common</code> to <code>Cursed</code>), and <code>ArmorRating</code>.</li>
+<li>Added combat triggers and side-effects: <code>OnHitEnemy</code>, <code>OnTakeDamage</code>, <code>OnKillEnemy</code>, <code>OnSideEffectTick</code>, and <code>SideEffectDescription</code> for risk/reward and cursed items.</li>
+<li>Secret item combinations &amp; synergies (<code>ItemSynergyDefinition</code>): dynamically detect equipped item sets and trigger powerful combo perks.</li>
+</ul>
+</li>
+<li><strong>Priority 2: Enemies &amp; Bosses System (<code>IModEnemyService</code>)</strong>:<ul>
+<li>Full enemy &amp; milestone boss definitions (<code>CustomEnemyDefinition</code>, <code>CustomBossDefinition</code>).</li>
+<li>Milestone 10-floor encounter alternatives (<code>RegisterFloorBossAlternative</code> for floor 10, 20, 30, etc.).</li>
+<li>Stalker / Hunter archetype (<code>HunterBossArchetype</code>) specifically tracking and ambushing isolated players separated from allies.</li>
+<li>Mimic enemy archetype (<code>MimicPropDefinition</code>) disguising as hotel props (plants, chairs, luggage, crates).</li>
+<li>Open AI Hook Architecture (<code>IEnemyAiHook</code>): allows modders to optimize, modernize, or completely rewrite enemy decision making, pathfinding adjustments, and attack aggression.</li>
+</ul>
+</li>
+<li><strong>Priority 3: Rooms, Floors &amp; Room Packs (<code>IModRoomService</code>)</strong>:<ul>
+<li>Themed floor packs (<code>CustomFloorPack</code>): Hospital, Abandoned Hotel, Laboratory, Luxury Hotel, Underground Vault.</li>
+<li>Trap &amp; Puzzle room templates (<code>TrapRoomDefinition</code>): toxic gas, laser grids, floor spikes, sequence puzzles, and rare vault rewards.</li>
+<li>Random floor match events (<code>CustomFloorEventDefinition</code>): blackouts, toxic gas leaks, and security lockdowns altering match pacing.</li>
+</ul>
+</li>
+<li><strong>Priority 4: Custom Builds &amp; Abilities (<code>IModAbilityService</code>)</strong>:<ul>
+<li>Active abilities (<code>CustomAbilityDefinition</code>) with stamina costs and cooldowns.</li>
+<li>Passive builds (<code>CustomPassiveEffect</code>) supporting Speedster (dash cooldown resets, sprint scaling), Immortal Tank (damage absorption, posture resistance, thorns), and Demolitionist (on-kill chain reaction explosions).</li>
+<li>Upgrade Cards &amp; Progression (<code>UpgradeCardDefinition</code>): roguelike perk draft selection on floor completion.</li>
+</ul>
+</li>
+<li><strong>Priority 5: Chaos &amp; Challenge Mods / Match Rules (<code>IModRuleService</code>)</strong>:<ul>
+<li>Match mutators (<code>CustomMatchRule</code>) modifying global floor rules.</li>
+<li>Built-in challenge mutators: escalating floor hazards (+X% damage/speed per floor), cyclic chaos effects, party size boss scaling, time trial countdown mode, and hardcore scarcity.</li>
+</ul>
+</li>
+<li><strong>Priority 6: UI, HUD &amp; Customization (<code>IModUiService</code>)</strong>:<ul>
+<li>Custom HUD elements (<code>CustomHudElement</code>) rendered on customizable CanvasLayers.</li>
+<li>Camera modifiers (<code>CameraModifierConfig</code>): FOV offsets, camera bobbing adjustments, screen shake scaling.</li>
+<li>Dynamic crosshair customization and accessibility flash reduction.</li>
+</ul>
+</li>
+<li><strong>Priority 7: Audio &amp; Interaction Events (<code>IModAudioService</code>)</strong>:<ul>
+<li>Spatial 3D sound emitters (<code>PlaySpatialSound</code>), ambient sound cues (<code>PlayAmbientCue</code>), and jumpscare/terror event triggers (<code>TriggerTerrorEvent</code>).</li>
+<li>First-class native <code>InteractableIcon</code> integration (<code>IModInteractionService.AttachInteractableIcon</code>) for attaching interactive prompt icons to any 3D node or character model without requiring an NPC API.</li>
+</ul>
+</li>
+<li><strong>Priority 8: Synchronized Multiplayer API (<code>IModMultiplayerService</code>)</strong>:<ul>
+<li>Custom packet channels, peer-to-peer RPCs, and state synchronization across network peers.</li>
+</ul>
+</li>
+<li><strong>Optimization &amp; Performance API (<code>IModOptimizationService</code>)</strong>:<ul>
+<li>Programmable render culling distance, dynamic shadows, entity LOD thresholds, decal lifespans, and distant enemy AI tick rate throttling.</li>
+</ul>
+</li>
+<li><strong>Base Game Asset Overrides (<code>IModGraphicsService</code>)</strong>:<ul>
+<li><code>RegisterTextureOverride</code> and <code>ApplyTextureOverrides</code> supporting <code>Sprite2D</code>, <code>Sprite3D</code>, <code>TextureRect</code>, and <code>MeshInstance3D</code> standard materials to replace any base game textures and sprites.</li>
+</ul>
+</li>
+</ul>
+
+    <h3 id="changed-amp-fixed">
+      Changed &amp; Fixed
+      <a href="#changed-amp-fixed" class="header-anchor" aria-label="Link to Changed &amp; Fixed">#</a>
+    </h3>
+  <ul>
+<li><strong>In-Game Modding UI</strong>:<ul>
+<li>Hover delay to display mod descriptions and danger disqualification tooltips reduced from 2.0s to 1.0s.</li>
+<li>Portuguese localization key <code>MODS</code> updated to <code>&quot;Mods&quot;</code> instead of all-caps.</li>
+<li>Dynamic smooth vertical repositioning of tooltips when mod card settings are expanded or collapsed.</li>
+</ul>
+</li>
+<li><strong>Example Mods</strong>:<ul>
+<li><code>RetroHotel_Cosmetic</code>: Updated full-screen post-processing shader with <code>hint_screen_texture</code>, subtle CRT barrel curvature, chromatic aberration, scanlines, vignette, and live analog grain.</li>
+<li><code>ModdingDeveloperToolsDemo</code>: Implemented real-time floating Developer Tools HUD overlay (<code>CanvasLayer</code> 95) with live FPS, frametime, memory MB, and node metrics, togglable with F8 or <code>/devtools toggle_hud</code>.</li>
+</ul>
+</li>
+<li><strong>API Cleanup</strong>:<ul>
+<li>Deprecated <code>IModNpcService</code> with guidance to use <code>IModInteractionService.AttachInteractableIcon</code> on custom 3D scenes.</li>
+</ul>
+</li>
+</ul>
+<hr>
+
     <h2 id="v1-2-0-2026-10-17">
       [v1.2.0] - 2026-10-17
       <a href="#v1-2-0-2026-10-17" class="header-anchor" aria-label="Link to [v1.2.0] - 2026-10-17">#</a>
@@ -317,7 +406,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#v1-2-0-2026-10-17" class="toc-link ">[v1.2.0] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
+        <li><a href="#v1-2-1-2026-10-18" class="toc-link ">[v1.2.1] - 2026-10-18</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-fixed" class="toc-link subheading">Changed & Fixed</a></li><li><a href="#v1-2-0-2026-10-17" class="toc-link ">[v1.2.0] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
       </ul>
     </aside>
   </div>

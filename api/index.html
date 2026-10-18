@@ -168,14 +168,23 @@
 <li><code>string ModDirectory { get; }</code>: Absolute path to extracted mod folder in <code>user://Mods/Installed/&lt;id&gt;/</code>.</li>
 <li><code>ModLogger Logger { get; }</code>: Scoped logger writing to console and <code>user://Mods/logs/modding.log</code>.</li>
 <li><code>IModRegistry Registry { get; }</code>: Registry for gameplay hooks and assets.</li>
+<li><code>IModItemService Items { get; }</code>: <strong>[Priority 1]</strong> Custom weapons, tactical gear, armor, consumables, and item synergies.</li>
+<li><code>IModEnemyService Enemies { get; }</code>: <strong>[Priority 2]</strong> Custom enemies, milestone bosses, floor boss alternatives, stalkers, mimics, and AI decision hooks.</li>
+<li><code>IModRoomService Rooms { get; }</code>: <strong>[Priority 3]</strong> Themed floor packs (Hospital, Lab, Abandoned Hotel), puzzle/trap rooms, and floor events.</li>
+<li><code>IModAbilityService Abilities { get; }</code>: <strong>[Priority 4]</strong> Active abilities, passive builds (Speedster, Tank, Chain Explosions), and upgrade cards.</li>
+<li><code>IModRuleService Rules { get; }</code>: <strong>[Priority 5]</strong> Match mutators, escalating floor hazards, chaos modes, time trial, and party scaling.</li>
+<li><code>IModUiService UI { get; }</code>: <strong>[Priority 6]</strong> Custom HUD overlays, indicators, camera configurations, and crosshairs.</li>
+<li><code>IModAudioService Audio { get; }</code>: <strong>[Priority 7]</strong> Spatial 3D audio, ambient sound cues, and horror/terror jumpscare triggers.</li>
+<li><code>IModMultiplayerService Multiplayer { get; }</code>: <strong>[Priority 8]</strong> Synchronized multiplayer packet channels and state replication.</li>
+<li><code>IModOptimizationService Optimization { get; }</code>: Performance culling, entity LOD, dynamic shadows, and AI tick rate throttling.</li>
+<li><code>IModGraphicsService Graphics { get; }</code>: Shaders, post-processing profiles, and base game texture/sprite overrides.</li>
+<li><code>IModInteractionService Interactions { get; }</code>: 3D interactables and first-class native <code>AttachInteractableIcon</code> integration.</li>
 <li><code>IModCommandService Commands { get; }</code>: Service for registering custom chat commands and autocomplete.</li>
 <li><code>IModInputService Input { get; }</code>: Service for registering Godot InputMap actions and keybindings.</li>
 <li><code>IModScenarioService Scenario { get; }</code>: Service for injecting 3D props and custom rooms into procedural generation.</li>
-<li><code>IModItemService Items { get; }</code>: Service for registering custom usable and equipable items.</li>
 <li><code>IModNarrativeService Stories { get; }</code>: Service for registering custom story quests, dialogues, and narratives.</li>
 <li><code>IModSaveService Save { get; }</code>: Service for recording world persistence and run snapshot metadata.</li>
 <li><code>IModSettingsService Settings { get; }</code>: Service for declaring, reading, and handling configurable mod settings.</li>
-<li><code>IModGraphicsService Graphics { get; }</code>: Service for post-processing profiles, bloom, ACES tonemapper, and shader overrides.</li>
 </ul>
 <hr>
 

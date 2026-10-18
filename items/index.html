@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Items and Abilities Modding — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="HOTELZERO features modular weapon handling and item definitions that can be extended or overridden via the modding API.">
+  <title>Items, Equipment, and Abilities Modding — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="HOTELZERO features modular item definitions, combat hooks, equipment systems, secret synergies, and character abilities.">
   <meta name="author" content="Dollengo">
-  <meta property="og:title" content="Items and Abilities Modding — HOTELZERO Modding">
-  <meta property="og:description" content="HOTELZERO features modular weapon handling and item definitions that can be extended or overridden via the modding API.">
+  <meta property="og:title" content="Items, Equipment, and Abilities Modding — HOTELZERO Modding">
+  <meta property="og:description" content="HOTELZERO features modular item definitions, combat hooks, equipment systems, secret synergies, and character abilities.">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -105,118 +105,187 @@
             <span class="separator">/</span>
             <span>C# Modding API</span>
             <span class="separator">/</span>
-            <span class="current">Items and Abilities Modding</span>
+            <span class="current">Items, Equipment, and Abilities Modding</span>
           </nav>
-          <h1 class="article-title">Items and Abilities Modding</h1>
+          <h1 class="article-title">Items, Equipment, and Abilities Modding</h1>
           
-          <p class="article-lead">HOTELZERO features modular weapon handling and item definitions that can be extended or overridden via the modding API.</p>
+          <p class="article-lead">HOTELZERO features modular item definitions, combat hooks, equipment systems, secret synergies, and character abilities.</p>
           
         </header>
 
         <div class="content-body">
-          <p>HOTELZERO features modular weapon handling and item definitions that can be extended or overridden via the modding API.</p>
+          <p>HOTELZERO features modular item definitions, combat hooks, equipment systems, secret synergies, and character abilities.</p>
 <hr>
 
-    <h2 id="1-registering-custom-items">
-      1. Registering Custom Items
-      <a href="#1-registering-custom-items" class="header-anchor" aria-label="Link to 1. Registering Custom Items">#</a>
+    <h2 id="1-priority-1-more-items-amp-equipment">
+      1. Priority 1: More Items &amp; Equipment
+      <a href="#1-priority-1-more-items-amp-equipment" class="header-anchor" aria-label="Link to 1. Priority 1: More Items &amp; Equipment">#</a>
     </h2>
-  <p>You can register custom items into <code>ModRegistry</code> during <code>OnModLoaded</code>:</p>
+  <p>Modders can create custom weapons with unique mechanics, tactical equipment, armor, consumables, and passive relics using <code>context.Items</code>.</p>
 
+    <h3 id="1-1-weapons-with-unique-effects-amp-side-effects">
+      1.1. Weapons with Unique Effects &amp; Side-Effects
+      <a href="#1-1-weapons-with-unique-effects-amp-side-effects" class="header-anchor" aria-label="Link to 1.1. Weapons with Unique Effects &amp; Side-Effects">#</a>
+    </h3>
+  
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">csharp</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> HotelZero.Modding;
-<span class="hljs-keyword">using</span> HotelZero.Modding.API;
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> Godot;
+<span class="hljs-keyword">using</span> HotelZero.Modding;
 
-<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">CustomWeaponMod</span> : <span class="hljs-title">IModEntry</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">CustomWeaponsMod</span> : <span class="hljs-title">IMod</span>
 {
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnModLoaded</span>(<span class="hljs-params">ModContext context</span>)</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
     {
-        <span class="hljs-comment">// Define item properties</span>
-        <span class="hljs-keyword">var</span> itemDef = <span class="hljs-keyword">new</span> CustomItemDefinition
+        <span class="hljs-keyword">var</span> bloodPactBlade = <span class="hljs-keyword">new</span> CustomModItem(<span class="hljs-string">&quot;blood_pact_blade&quot;</span>, <span class="hljs-string">&quot;Blood Pact Dagger&quot;</span>)
         {
-            Id = <span class="hljs-string">&quot;revolver_incendiary&quot;</span>,
-            DisplayName = <span class="hljs-string">&quot;Incendiary Revolver&quot;</span>,
-            ItemType = <span class="hljs-string">&quot;Weapon&quot;</span>,
-            Description = <span class="hljs-string">&quot;A custom revolver loaded with incendiary hollow-point rounds.&quot;</span>,
-            MaxStack = <span class="hljs-number">1</span>,
-            CustomProperties = <span class="hljs-keyword">new</span> Dictionary&lt;<span class="hljs-built_in">string</span>, <span class="hljs-built_in">object</span>&gt;
+            Category = ModItemCategory.Weapon,
+            Rarity = ModItemRarity.Cursed,
+            IsEquippable = <span class="hljs-literal">true</span>,
+            Description = <span class="hljs-string">&quot;Deals massive damage, but slowly drains health while drawn.&quot;</span>,
+            SideEffectDescription = <span class="hljs-string">&quot;Drains 1.5 HP/s while equipped.&quot;</span>,
+            
+            <span class="hljs-comment">// Damage scaling</span>
+            ModifyDamageDealt = (baseDmg) =&gt; baseDmg * <span class="hljs-number">2.2f</span>,
+
+            <span class="hljs-comment">// Cursed side effect</span>
+            OnSideEffectTick = (player, delta) =&gt;
             {
-                { <span class="hljs-string">&quot;Damage&quot;</span>, <span class="hljs-number">45f</span> },
-                { <span class="hljs-string">&quot;FireRate&quot;</span>, <span class="hljs-number">1.8f</span> },
-                { <span class="hljs-string">&quot;BurnDuration&quot;</span>, <span class="hljs-number">3.0f</span> }
+                <span class="hljs-comment">// Custom tick logic (e.g. minor health drain)</span>
+            },
+
+            <span class="hljs-comment">// On-hit lifesteal proc</span>
+            OnHitEnemy = (player, target, damage) =&gt;
+            {
+                context.Logger.Info(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Blood Pact struck enemy for <span class="hljs-subst">{damage}</span> damage!&quot;</span>);
             }
         };
 
-        context.Registry.RegisterCustomItem(itemDef.Id, itemDef);
-        context.Logger.Info(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Registered custom weapon: <span class="hljs-subst">{itemDef.DisplayName}</span>&quot;</span>);
+        context.Items.RegisterItem(bloodPactBlade);
     }
 
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnModUnloaded</span>()</span>
-    {
-        <span class="hljs-comment">// Handled automatically by ModRegistry.UnregisterAllForMod</span>
-    }
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span> { }
 }</code></pre>
     </div>
-  <hr>
-
-    <h2 id="2-modifying-weapon-damage-at-runtime">
-      2. Modifying Weapon Damage at Runtime
-      <a href="#2-modifying-weapon-damage-at-runtime" class="header-anchor" aria-label="Link to 2. Modifying Weapon Damage at Runtime">#</a>
-    </h2>
-  <p>Using <code>ICombatHook</code>, you can dynamically modify the damage inflicted by specific weapons or create custom status effects:</p>
+  
+    <h3 id="1-2-secret-item-combinations-amp-synergies">
+      1.2. Secret Item Combinations &amp; Synergies
+      <a href="#1-2-secret-item-combinations-amp-synergies" class="header-anchor" aria-label="Link to 1.2. Secret Item Combinations &amp; Synergies">#</a>
+    </h3>
+  <p>Pairing specific items together automatically triggers exclusive synergy bonuses:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">csharp</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">FireDamageCombatHook</span> : <span class="hljs-title">ICombatHook</span>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> adrenalineSynergy = <span class="hljs-keyword">new</span> ItemSynergyDefinition(<span class="hljs-string">&quot;chem_overdrive&quot;</span>, <span class="hljs-string">&quot;Chemical Overdrive&quot;</span>)
 {
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; }
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Priority =&gt; <span class="hljs-number">10</span>;
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">FireDamageCombatHook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span> =&gt; ModId = modId;
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">IsInvulnerabilityRequested</span>()</span> =&gt; <span class="hljs-literal">false</span>;
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">ModifyDamageReceived</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> incomingDamage, Node3D? attacker</span>)</span> =&gt; incomingDamage;
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> <span class="hljs-title">ModifyDamageDealt</span>(<span class="hljs-params"><span class="hljs-built_in">float</span> baseDamage, Node3D target, <span class="hljs-built_in">string</span> weaponId</span>)</span>
+    Description = <span class="hljs-string">&quot;Equipping both Combat Stims and Energy Drink grants +50% sprint speed.&quot;</span>,
+    RequiredItemIds = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;combat_stim&quot;</span>, <span class="hljs-string">&quot;energy_drink&quot;</span> },
+    OnActivated = (player) =&gt;
     {
-        <span class="hljs-keyword">if</span> (weaponId == <span class="hljs-string">&quot;revolver_incendiary&quot;</span>)
-        {
-            <span class="hljs-keyword">return</span> baseDamage * <span class="hljs-number">1.3f</span>; <span class="hljs-comment">// 30% additional incendiary blast damage</span>
-        }
-        <span class="hljs-keyword">return</span> baseDamage;
-    }
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnHitLanded</span>(<span class="hljs-params">Node3D victim, <span class="hljs-built_in">float</span> finalDamage, <span class="hljs-built_in">bool</span> isHeadshot</span>)</span>
+        GD.Print(<span class="hljs-string">&quot;[Synergy Active] Chemical Overdrive activated!&quot;</span>);
+    },
+    OnDeactivated = (player) =&gt;
     {
-        <span class="hljs-keyword">if</span> (isHeadshot)
-        {
-            GD.Print(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Critical headshot registered: <span class="hljs-subst">{finalDamage}</span> damage!&quot;</span>);
-        }
+        GD.Print(<span class="hljs-string">&quot;[Synergy Deactivated] Chemical Overdrive ended.&quot;</span>);
     }
-}</code></pre>
+};
+
+context.Items.RegisterSynergy(adrenalineSynergy);</code></pre>
     </div>
   <hr>
 
-    <h2 id="3-custom-item-icons-and-visuals">
-      3. Custom Item Icons and Visuals
-      <a href="#3-custom-item-icons-and-visuals" class="header-anchor" aria-label="Link to 3. Custom Item Icons and Visuals">#</a>
+    <h2 id="2-priority-4-custom-builds-amp-abilities">
+      2. Priority 4: Custom Builds &amp; Abilities
+      <a href="#2-priority-4-custom-builds-amp-abilities" class="header-anchor" aria-label="Link to 2. Priority 4: Custom Builds &amp; Abilities">#</a>
     </h2>
-  <p>Store custom item icons in <code>assets/textures/</code> inside your <code>.zip</code>. Load them at runtime:</p>
+  <p>Create specialized archetypes with <code>context.Abilities</code>:</p>
+
+    <h3 id="2-1-build-archetypes">
+      2.1. Build Archetypes
+      <a href="#2-1-build-archetypes" class="header-anchor" aria-label="Link to 2.1. Build Archetypes">#</a>
+    </h3>
+  
+    <div class="table-wrapper">
+      <table>
+        <thead><tr>
+<th align="left">Build Archetype</th>
+<th align="left">Primary Mechanics</th>
+<th align="left">API Points</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td align="left"><strong>Speedster</strong></td>
+<td align="left">Extreme sprint multipliers, dash cooldown resets, momentum slide</td>
+<td align="left"><code>ModifyMoveSpeed</code>, <code>OnActivate</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Immortal Tank</strong></td>
+<td align="left">High armor rating, posture resistance, thorns damage reflection</td>
+<td align="left"><code>ArmorRating</code>, <code>ModifyDamageTaken</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Demolitionist</strong></td>
+<td align="left">On-kill chain reaction explosions, cluster shrapnel</td>
+<td align="left"><code>OnKillEnemy</code>, <code>OnHitEnemy</code></td>
+</tr>
+</tbody>
+      </table>
+    </div>
+  
+    <h3 id="2-2-registering-an-explosive-chain-reaction-passive">
+      2.2. Registering an Explosive Chain Reaction Passive
+      <a href="#2-2-registering-an-explosive-chain-reaction-passive" class="header-anchor" aria-label="Link to 2.2. Registering an Explosive Chain Reaction Passive">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> chainExplosion = <span class="hljs-keyword">new</span> CustomPassiveEffect(<span class="hljs-string">&quot;chain_demolition&quot;</span>, <span class="hljs-string">&quot;Chain Demolition&quot;</span>)
+{
+    Description = <span class="hljs-string">&quot;Defeating an enemy triggers a volatile detonation dealing 60 AoE damage.&quot;</span>,
+    OnKillEnemy = (player, killedTarget, overkillDamage) =&gt;
+    {
+        <span class="hljs-keyword">if</span> (killedTarget != <span class="hljs-literal">null</span>)
+        {
+            <span class="hljs-comment">// Spawn explosion AoE effect at enemy position</span>
+            Vector3 pos = killedTarget.GlobalPosition;
+            context.Audio.PlaySpatialSound(explosionSfx, pos, volumeDb: <span class="hljs-number">4.0f</span>);
+        }
+    }
+};
+
+context.Abilities.RegisterPassive(chainExplosion);</code></pre>
+    </div>
+  
+    <h3 id="2-3-roguelike-upgrade-cards">
+      2.3. Roguelike Upgrade Cards
+      <a href="#2-3-roguelike-upgrade-cards" class="header-anchor" aria-label="Link to 2.3. Roguelike Upgrade Cards">#</a>
+    </h3>
+  <p>Offer players selectable upgrade cards upon floor completion:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">csharp</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-csharp"><span class="hljs-built_in">string</span> iconPath = System.IO.Path.Combine(context.ModDirectory, <span class="hljs-string">&quot;assets/textures/weapon_icon.png&quot;</span>);
-<span class="hljs-keyword">var</span> iconTexture = ModAssetLoader.LoadTexture(iconPath);</code></pre>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> ironWillCard = <span class="hljs-keyword">new</span> UpgradeCardDefinition(<span class="hljs-string">&quot;card_iron_will&quot;</span>, <span class="hljs-string">&quot;Iron Will&quot;</span>, <span class="hljs-string">&quot;Take 25% less damage for the rest of the run.&quot;</span>)
+{
+    Rarity = ModItemRarity.Rare,
+    OnSelected = (player) =&gt;
+    {
+        context.Abilities.ApplyPassive(player, <span class="hljs-string">&quot;perk_iron_will&quot;</span>);
+    }
+};
+
+context.Abilities.RegisterUpgradeCard(ironWillCard);</code></pre>
     </div>
   
         </div>
@@ -242,7 +311,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-registering-custom-items" class="toc-link ">1. Registering Custom Items</a></li><li><a href="#2-modifying-weapon-damage-at-runtime" class="toc-link ">2. Modifying Weapon Damage at Runtime</a></li><li><a href="#3-custom-item-icons-and-visuals" class="toc-link ">3. Custom Item Icons and Visuals</a></li>
+        <li><a href="#1-priority-1-more-items-equipment" class="toc-link ">1. Priority 1: More Items & Equipment</a></li><li><a href="#1-1-weapons-with-unique-effects-side-effects" class="toc-link subheading">1.1. Weapons with Unique Effects & Side-Effects</a></li><li><a href="#1-2-secret-item-combinations-synergies" class="toc-link subheading">1.2. Secret Item Combinations & Synergies</a></li><li><a href="#2-priority-4-custom-builds-abilities" class="toc-link ">2. Priority 4: Custom Builds & Abilities</a></li><li><a href="#2-1-build-archetypes" class="toc-link subheading">2.1. Build Archetypes</a></li><li><a href="#2-2-registering-an-explosive-chain-reaction-passive" class="toc-link subheading">2.2. Registering an Explosive Chain Reaction Passive</a></li><li><a href="#2-3-roguelike-upgrade-cards" class="toc-link subheading">2.3. Roguelike Upgrade Cards</a></li>
       </ul>
     </aside>
   </div>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Enemies and AI Modding — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="HOTELZERO allows modders to intercept monster spawning, modify existing enemy stats, and create custom AI behaviors through IEnemyHook.">
+  <title>Priority 2: Enemies, Bosses, and AI Modding — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="Official technical documentation for HOTELZERO Modding.">
   <meta name="author" content="Dollengo">
-  <meta property="og:title" content="Enemies and AI Modding — HOTELZERO Modding">
-  <meta property="og:description" content="HOTELZERO allows modders to intercept monster spawning, modify existing enemy stats, and create custom AI behaviors through IEnemyHook.">
+  <meta property="og:title" content="Priority 2: Enemies, Bosses, and AI Modding — HOTELZERO Modding">
+  <meta property="og:description" content="Official technical documentation for HOTELZERO Modding.">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -105,23 +105,26 @@
             <span class="separator">/</span>
             <span>C# Modding API</span>
             <span class="separator">/</span>
-            <span class="current">Enemies and AI Modding</span>
+            <span class="current">Priority 2: Enemies, Bosses, and AI Modding</span>
           </nav>
-          <h1 class="article-title">Enemies and AI Modding</h1>
-          
-          <p class="article-lead">HOTELZERO allows modders to intercept monster spawning, modify existing enemy stats, and create custom AI behaviors through IEnemyHook.</p>
+          <h1 class="article-title">Priority 2: Enemies, Bosses, and AI Modding</h1>
           
         </header>
 
         <div class="content-body">
-          <p>HOTELZERO allows modders to intercept monster spawning, modify existing enemy stats, and create custom AI behaviors through <code>IEnemyHook</code>.</p>
+          <p>HOTELZERO allows modders to create custom enemies, mini-bosses, full milestone bosses, mimic prop disguises, isolated-player hunters, and custom AI decision hooks via <code>context.Enemies</code> and <code>context.Optimization</code>.</p>
 <hr>
 
-    <h2 id="1-intercepting-enemy-stats">
-      1. Intercepting Enemy Stats
-      <a href="#1-intercepting-enemy-stats" class="header-anchor" aria-label="Link to 1. Intercepting Enemy Stats">#</a>
+    <h2 id="1-custom-enemies-amp-boss-encounters">
+      1. Custom Enemies &amp; Boss Encounters
+      <a href="#1-custom-enemies-amp-boss-encounters" class="header-anchor" aria-label="Link to 1. Custom Enemies &amp; Boss Encounters">#</a>
     </h2>
-  <p>Using <code>IEnemyHook.ModifyEnemyStats</code>, you can tune the difficulty of hotel threats, scale health per floor, or create nightmare variants:</p>
+  
+    <h3 id="1-1-10-floor-alternative-bosses">
+      1.1. 10-Floor Alternative Bosses
+      <a href="#1-1-10-floor-alternative-bosses" class="header-anchor" aria-label="Link to 1.1. 10-Floor Alternative Bosses">#</a>
+    </h3>
+  <p>Milestone floors (Floors 10, 20, 30, etc.) can be given custom alternative boss encounters:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
@@ -129,83 +132,143 @@
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
       <pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> Godot;
-<span class="hljs-keyword">using</span> HotelZero.Modding.API.Hooks;
+<span class="hljs-keyword">using</span> HotelZero.Modding;
 
-<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">NightmareEnemyHook</span> : <span class="hljs-title">IEnemyHook</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">HotelBossesMod</span> : <span class="hljs-title">IMod</span>
 {
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; }
-    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Priority =&gt; <span class="hljs-number">10</span>;
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">NightmareEnemyHook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span> =&gt; ModId = modId;
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnEnemySpawned</span>(<span class="hljs-params">Node3D enemy, <span class="hljs-built_in">string</span> enemyType</span>)</span>
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
     {
-        GD.Print(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;[NightmareMod] Spawned enemy of type: <span class="hljs-subst">{enemyType}</span>&quot;</span>);
-        <span class="hljs-comment">// Attach custom particle VFX, audio emitters, or secondary scripts</span>
-    }
-
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">ModifyEnemyStats</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> enemyType, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">float</span> health, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">float</span> speed, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">float</span> damage</span>)</span>
-    {
-        <span class="hljs-comment">// Buff all standard stalkers</span>
-        <span class="hljs-keyword">if</span> (enemyType == <span class="hljs-string">&quot;Stalker&quot;</span> || enemyType == <span class="hljs-string">&quot;Crawler&quot;</span>)
+        <span class="hljs-keyword">var</span> mirrorShadowBoss = <span class="hljs-keyword">new</span> CustomBossDefinition(<span class="hljs-string">&quot;mirror_shadow_boss&quot;</span>, <span class="hljs-string">&quot;The Mirror Shadow&quot;</span>)
         {
-            health *= <span class="hljs-number">1.5f</span>; <span class="hljs-comment">// 50% more health</span>
-            speed *= <span class="hljs-number">1.2f</span>;  <span class="hljs-comment">// 20% faster movement</span>
-            damage *= <span class="hljs-number">1.3f</span>; <span class="hljs-comment">// 30% more lethal</span>
-        }
+            BossTitle = <span class="hljs-string">&quot;THE DOPPELGÄNGER&quot;</span>,
+            BossSubtitle = <span class="hljs-string">&quot;Floor 10 Nightmare&quot;</span>,
+            MaxHealth = <span class="hljs-number">2200f</span>,
+            AttackDamage = <span class="hljs-number">50f</span>,
+            PhasesCount = <span class="hljs-number">3</span>,
+            TargetFloors = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">int</span>&gt; { <span class="hljs-number">10</span>, <span class="hljs-number">20</span> },
+            OnPhaseChanged = (bossBody, newPhase) =&gt;
+            {
+                context.Logger.Info(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Boss entered phase <span class="hljs-subst">{newPhase}</span>!&quot;</span>);
+            }
+        };
+
+        context.Enemies.RegisterBoss(mirrorShadowBoss);
+        context.Enemies.RegisterFloorBossAlternative(<span class="hljs-number">10</span>, mirrorShadowBoss, weight: <span class="hljs-number">1.5f</span>);
     }
 
-    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnEnemyKilled</span>(<span class="hljs-params">Node3D enemy, Node3D? killer</span>)</span>
-    {
-        <span class="hljs-comment">// Custom drop logic or explosion effects</span>
-        GD.Print(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;[NightmareMod] Enemy eliminated by: <span class="hljs-subst">{killer?.Name ?? <span class="hljs-string">&quot;environment&quot;</span>}</span>&quot;</span>);
-    }
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span> { }
 }</code></pre>
     </div>
-  <hr>
-
-    <h2 id="2-spawning-custom-3d-monster-models">
-      2. Spawning Custom 3D Monster Models
-      <a href="#2-spawning-custom-3d-monster-models" class="header-anchor" aria-label="Link to 2. Spawning Custom 3D Monster Models">#</a>
-    </h2>
-  <p>You can load a custom 3D model at runtime using <code>ModAssetLoader.LoadGltfModel</code> and attach it to an enemy instance:</p>
+  
+    <h3 id="1-2-hunter-stalker-boss-archetype">
+      1.2. Hunter / Stalker Boss Archetype
+      <a href="#1-2-hunter-stalker-boss-archetype" class="header-anchor" aria-label="Link to 1.2. Hunter / Stalker Boss Archetype">#</a>
+    </h3>
+  <p>Create an intelligent hunter that actively tracks isolated players:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">csharp</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnEnemySpawned</span>(<span class="hljs-params">Node3D enemy, <span class="hljs-built_in">string</span> enemyType</span>)</span>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> stalker = <span class="hljs-keyword">new</span> CustomBossDefinition(<span class="hljs-string">&quot;shadow_stalker&quot;</span>, <span class="hljs-string">&quot;Shadow Stalker&quot;</span>)
 {
-    <span class="hljs-keyword">if</span> (enemyType == <span class="hljs-string">&quot;Boss&quot;</span>)
+    Archetype = EnemyBehaviorArchetype.HunterStalker,
+    AttackDamage = <span class="hljs-number">65f</span>,
+    BaseSpeed = <span class="hljs-number">7.0f</span>
+};
+
+context.Enemies.RegisterBoss(stalker);</code></pre>
+    </div>
+  
+    <h3 id="1-3-mimic-prop-disguises">
+      1.3. Mimic Prop Disguises
+      <a href="#1-3-mimic-prop-disguises" class="header-anchor" aria-label="Link to 1.3. Mimic Prop Disguises">#</a>
+    </h3>
+  <p>Turn ordinary hotel objects (potted plants, armchairs, luggage, crates) into lethal surprises:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> plantMimic = <span class="hljs-keyword">new</span> MimicPropDefinition
+{
+    MimicId = <span class="hljs-string">&quot;potted_plant_mimic&quot;</span>,
+    DisguisePropType = <span class="hljs-string">&quot;plant&quot;</span>,
+    AmbushEnemyId = <span class="hljs-string">&quot;crawler_ambusher&quot;</span>,
+    TriggerRadius = <span class="hljs-number">2.0f</span>,
+    SurpriseAttackDamage = <span class="hljs-number">40f</span>,
+    OnAmbushTriggered = (propNode, player) =&gt;
     {
-        <span class="hljs-built_in">string</span> customModelPath = System.IO.Path.Combine(ModDir, <span class="hljs-string">&quot;assets/models/custom_boss.glb&quot;</span>);
-        <span class="hljs-keyword">var</span> customVisual = HotelZero.Modding.ModAssetLoader.LoadGltfModel(customModelPath);
-
-        <span class="hljs-keyword">if</span> (customVisual != <span class="hljs-literal">null</span>)
-        {
-            <span class="hljs-comment">// Replace or hide default mesh</span>
-            <span class="hljs-keyword">var</span> defaultMesh = enemy.FindChild(<span class="hljs-string">&quot;MeshInstance3D&quot;</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>) <span class="hljs-keyword">as</span> VisualInstance3D;
-            <span class="hljs-keyword">if</span> (defaultMesh != <span class="hljs-literal">null</span>)
-                defaultMesh.Visible = <span class="hljs-literal">false</span>;
-
-            enemy.AddChild(customVisual);
-        }
+        context.Audio.PlaySpatialSound(jumpscareSound, propNode.GlobalPosition, volumeDb: <span class="hljs-number">3.0f</span>);
     }
-}</code></pre>
+};
+
+context.Enemies.RegisterMimic(plantMimic);</code></pre>
     </div>
   <hr>
 
-    <h2 id="3-best-practices">
-      3. Best Practices
-      <a href="#3-best-practices" class="header-anchor" aria-label="Link to 3. Best Practices">#</a>
+    <h2 id="2-improving-and-customizing-enemy-ai-ienemyaihook">
+      2. Improving and Customizing Enemy AI (<code>IEnemyAiHook</code>)
+      <a href="#2-improving-and-customizing-enemy-ai-ienemyaihook" class="header-anchor" aria-label="Link to 2. Improving and Customizing Enemy AI (IEnemyAiHook)">#</a>
     </h2>
-  <ul>
-<li>Always check for null when accessing nodes in <code>OnEnemySpawned</code>.</li>
-<li>Use <code>ModLogger</code> to output informative debug messages.</li>
-<li>Clean up any spawned audio emitters or custom timers in <code>OnModUnloaded()</code>.</li>
-</ul>
+  <p>Modders can modernize, tune, or rewrite enemy decision making at runtime:</p>
 
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">AdvancedCombatAiHook</span> : <span class="hljs-title">IEnemyAiHook</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> HookId =&gt; <span class="hljs-string">&quot;advanced_combat_ai&quot;</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId =&gt; <span class="hljs-string">&quot;ai_overhaul_mod&quot;</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Priority =&gt; <span class="hljs-number">100</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> <span class="hljs-title">ShouldIntercept</span>(<span class="hljs-params">CharacterBody3D enemy</span>)</span> =&gt; <span class="hljs-literal">true</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnAiDecision</span>(<span class="hljs-params">CharacterBody3D enemy, CharacterBody3D currentTarget, <span class="hljs-keyword">ref</span> Vector3 targetVelocity, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">bool</span> shouldAttack, <span class="hljs-built_in">double</span> delta</span>)</span>
+    {
+        <span class="hljs-comment">// Custom flanking or evasion logic</span>
+        <span class="hljs-keyword">if</span> (currentTarget != <span class="hljs-literal">null</span>)
+        {
+            <span class="hljs-built_in">float</span> dist = enemy.GlobalPosition.DistanceTo(currentTarget.GlobalPosition);
+            <span class="hljs-keyword">if</span> (dist &lt; <span class="hljs-number">4.0f</span>)
+            {
+                shouldAttack = <span class="hljs-literal">true</span>;
+            }
+        }
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnEnemyDamaged</span>(<span class="hljs-params">CharacterBody3D enemy, <span class="hljs-keyword">ref</span> <span class="hljs-built_in">float</span> damage, Node3D attacker</span>)</span> { }
+    <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnEnemyAlerted</span>(<span class="hljs-params">CharacterBody3D enemy, CharacterBody3D target</span>)</span> { }
+}
+
+<span class="hljs-comment">// In OnLoad:</span>
+context.Enemies.RegisterAiHook(<span class="hljs-keyword">new</span> AdvancedCombatAiHook());</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="3-performance-amp-ai-optimization">
+      3. Performance &amp; AI Optimization
+      <a href="#3-performance-amp-ai-optimization" class="header-anchor" aria-label="Link to 3. Performance &amp; AI Optimization">#</a>
+    </h2>
+  <p>For dense hordes or large hotel corridors, throttle AI update frequency for distant enemies using <code>context.Optimization</code>:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp">context.Optimization.ApplySettings(<span class="hljs-keyword">new</span> ModOptimizationSettings
+{
+    MaxDrawDistance = <span class="hljs-number">85.0f</span>,
+    EntityLodDistance = <span class="hljs-number">25.0f</span>,
+    AiTickThrottleInterval = <span class="hljs-number">2</span> <span class="hljs-comment">// Distant enemies calculate navigation on alternating frames</span>
+});</code></pre>
+    </div>
+  
         </div>
 
         <!-- Next / Previous Page Navigation -->
@@ -229,7 +292,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-intercepting-enemy-stats" class="toc-link ">1. Intercepting Enemy Stats</a></li><li><a href="#2-spawning-custom-3d-monster-models" class="toc-link ">2. Spawning Custom 3D Monster Models</a></li><li><a href="#3-best-practices" class="toc-link ">3. Best Practices</a></li>
+        <li><a href="#1-custom-enemies-boss-encounters" class="toc-link ">1. Custom Enemies & Boss Encounters</a></li><li><a href="#1-1-10-floor-alternative-bosses" class="toc-link subheading">1.1. 10-Floor Alternative Bosses</a></li><li><a href="#1-2-hunter-stalker-boss-archetype" class="toc-link subheading">1.2. Hunter / Stalker Boss Archetype</a></li><li><a href="#1-3-mimic-prop-disguises" class="toc-link subheading">1.3. Mimic Prop Disguises</a></li><li><a href="#2-improving-and-customizing-enemy-ai-ienemyaihook" class="toc-link ">2. Improving and Customizing Enemy AI (IEnemyAiHook)</a></li><li><a href="#3-performance-ai-optimization" class="toc-link ">3. Performance & AI Optimization</a></li>
       </ul>
     </aside>
   </div>

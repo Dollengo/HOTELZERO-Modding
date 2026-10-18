@@ -288,9 +288,38 @@ ModGraphicsService.Instance.RegisterMaterialOverride(
   <p>When the game requests or checks materials, <code>ModGraphicsService.GetShaderOverride(...)</code> or <code>GetMaterialOverride(...)</code> returns the custom asset if registered.</p>
 <hr>
 
-    <h2 id="5-performance-guidelines">
-      5. Performance Guidelines
-      <a href="#5-performance-guidelines" class="header-anchor" aria-label="Link to 5. Performance Guidelines">#</a>
+    <h2 id="5-base-game-texture-amp-sprite-overrides">
+      5. Base Game Texture &amp; Sprite Overrides
+      <a href="#5-base-game-texture-amp-sprite-overrides" class="header-anchor" aria-label="Link to 5. Base Game Texture &amp; Sprite Overrides">#</a>
+    </h2>
+  <p>Modders can easily replace base game 2D sprites, HUD icons, and 3D surface textures:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// Load replacement texture from mod directory</span>
+<span class="hljs-keyword">var</span> customCarpet = context.AssetLoader.LoadTexture(<span class="hljs-string">&quot;textures/luxury_carpet.png&quot;</span>);
+
+<span class="hljs-comment">// Register override for official base game texture</span>
+context.Graphics.RegisterTextureOverride(
+    modId: context.Manifest.Id,
+    targetResPath: <span class="hljs-string">&quot;res://Textures/Corridor_Carpet.png&quot;</span>,
+    texture: customCarpet
+);
+
+<span class="hljs-comment">// Apply overrides recursively across active 2D and 3D scene nodes</span>
+<span class="hljs-keyword">if</span> (Engine.GetMainLoop() <span class="hljs-keyword">is</span> SceneTree tree &amp;&amp; tree.Root != <span class="hljs-literal">null</span>)
+{
+    context.Graphics.ApplyTextureOverrides(tree.Root);
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="6-performance-guidelines">
+      6. Performance Guidelines
+      <a href="#6-performance-guidelines" class="header-anchor" aria-label="Link to 6. Performance Guidelines">#</a>
     </h2>
   <ol>
 <li><strong>Avoid Frequent Allocations</strong>: Register your profiles once during <code>OnLoad</code>. Avoid creating new <code>ModGraphicsProfile</code> instances in <code>_Process</code> or <code>_PhysicsProcess</code>.</li>
@@ -322,7 +351,7 @@ ModGraphicsService.Instance.RegisterMaterialOverride(
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-overview-architecture" class="toc-link ">1. Overview & Architecture</a></li><li><a href="#core-features" class="toc-link subheading">Core Features</a></li><li><a href="#2-modgraphicsprofile-reference" class="toc-link ">2. ModGraphicsProfile Reference</a></li><li><a href="#3-registering-a-graphics-profile" class="toc-link ">3. Registering a Graphics Profile</a></li><li><a href="#4-shader-material-overrides" class="toc-link ">4. Shader & Material Overrides</a></li><li><a href="#5-performance-guidelines" class="toc-link ">5. Performance Guidelines</a></li>
+        <li><a href="#1-overview-architecture" class="toc-link ">1. Overview & Architecture</a></li><li><a href="#core-features" class="toc-link subheading">Core Features</a></li><li><a href="#2-modgraphicsprofile-reference" class="toc-link ">2. ModGraphicsProfile Reference</a></li><li><a href="#3-registering-a-graphics-profile" class="toc-link ">3. Registering a Graphics Profile</a></li><li><a href="#4-shader-material-overrides" class="toc-link ">4. Shader & Material Overrides</a></li><li><a href="#5-base-game-texture-sprite-overrides" class="toc-link ">5. Base Game Texture & Sprite Overrides</a></li><li><a href="#6-performance-guidelines" class="toc-link ">6. Performance Guidelines</a></li>
       </ul>
     </aside>
   </div>

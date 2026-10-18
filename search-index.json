@@ -11,7 +11,7 @@
     "section": "Key Features of the Modding System",
     "category": "Getting Started",
     "url": "/#key-features-of-the-modding-system",
-    "content": "1. Zero-Configuration .zip Packages : Players install mods simply by placing .zip archives into the mods folder. The engine handles inspection, validation, extraction, and loading automatically. 2. Deep Extensibility : Extend or replace mechanics through typed hook interfaces IStaminaHook , IJumpHook , IMovementHook , ICombatHook , IEnemyHook , ILevelGenHook , IGameEventHook . 3. Asset & Resource Loading : Load textures, audio OGG/MP3/WAV , and 3D models GLTF/GLB/FBX at runtime into game scenes safely. 4. Achievement Integrity Protection : Protects game accomplishments using an automated 5-tier classification algorithm Cosmetic , CompatibleContent , GameplayImpact , CheatOrTamper , Unverifiable . Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator DangerIcon with clear explanatory tooltips. 5. Session-Level Integrity : Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements. 6. Native Menu Integration : Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes and 2-second hover tooltips. ---"
+    "content": "1. Zero-Configuration .zip Packages : Players install mods simply by placing .zip archives into the mods folder. The engine handles inspection, validation, extraction, and loading automatically. 2. Deep Extensibility : Extend or replace mechanics through typed hook interfaces IStaminaHook , IJumpHook , IMovementHook , ICombatHook , IEnemyHook , ILevelGenHook , IGameEventHook . 3. Asset & Resource Loading : Load textures, audio OGG/MP3/WAV , and 3D models GLTF/GLB/FBX at runtime into game scenes safely. 4. Achievement Integrity Protection : Protects game accomplishments using an automated 5-tier classification algorithm Cosmetic , CompatibleContent , GameplayImpact , CheatOrTamper , Unverifiable . Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator DangerIcon with clear explanatory tooltips. 5. Session-Level Integrity : Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements. 6. Native Menu Integration : Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes, live settings dropdowns, and 1-second hover tooltips. ---"
   },
   {
     "title": "HOTELZERO Modding Documentation & API Reference",
@@ -389,7 +389,7 @@
     "section": "Developer Kit Download",
     "category": "Getting Started",
     "url": "/download/",
-    "content": "Welcome to the official developer distribution portal for HOTELZERO. The developer kit contains the C SDK contracts, the hzmod CLI toolkit, reference sample mods, and offline specifications. > !TIP > No Git Clone Required > > You do not need to install Git or clone this repository. The standalone .zip distribution package below contains everything required to develop, compile, test, and package mods for HOTELZERO. <div class=\"download-portal\"> <div class=\"download-hero-card\"> <div class=\"download-hero-header\"> <div class=\"download-hero-titles\"> <h3 class=\"download-hero-title\">HOTELZERO Modding Developer SDK</h3> <p class=\"download-hero-subtitle\">Standalone developer suite &middot; Offline Reference &amp; CLI Toolkit &middot; Sample Mods</p> </div> <div class=\"download-hero-badge\"> <span class=\"download-hero-badge-dot\"></span> v1.2.0 STABLE </div> </div> <div class=\"download-hero-actions\"> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases/download/v1.2.0/HOTELZERO Modding SDK v1.2.0.zip\" class=\"download-btn-primary\" target=\" blank\" rel=\"noopener\"> <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"></line></svg> Download Developer SDK .ZIP </a> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases\" target=\" blank\" rel=\"noopener\" class=\"download-btn-secondary\"> <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z\"/></svg> View GitHub Releases </a> </div> <div class=\"download-meta-grid\"> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Package Name</span> <span class=\"download-meta-val\"><code>HOTELZERO Modding SDK v1.2.0.zip</code></span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Archive Size</span> <span class=\"download-meta-val\">~8.1 MB</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Target Engine</span> <span class=\"download-meta-val\">.NET 8.0 &bull; Godot 4.7+</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Software License</span> <span class=\"download-meta-val\">HZML v1.0 Modding </span> </div> </div> </div> </div>"
+    "content": "Welcome to the official developer distribution portal for HOTELZERO. The developer kit contains the C SDK contracts, the hzmod CLI toolkit, reference sample mods, and offline specifications. > !TIP > No Git Clone Required > > You do not need to install Git or clone this repository. The standalone .zip distribution package below contains everything required to develop, compile, test, and package mods for HOTELZERO. <div class=\"download-portal\"> <div class=\"download-hero-card\"> <div class=\"download-hero-header\"> <div class=\"download-hero-titles\"> <h3 class=\"download-hero-title\">HOTELZERO Modding Developer SDK</h3> <p class=\"download-hero-subtitle\">Standalone developer suite &middot; Offline Reference &amp; CLI Toolkit &middot; Sample Mods</p> </div> <div class=\"download-hero-badge\"> <span class=\"download-hero-badge-dot\"></span> v1.2.1 STABLE </div> </div> <div class=\"download-hero-actions\"> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases/download/v1.2.1/HOTELZERO Modding SDK v1.2.1.zip\" class=\"download-btn-primary\" target=\" blank\" rel=\"noopener\"> <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><polyline points=\"7 10 12 15 17 10\"></polyline><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"></line></svg> Download Developer SDK .ZIP </a> <a href=\"https://github.com/Dollengo/HOTELZERO-Modding/releases\" target=\" blank\" rel=\"noopener\" class=\"download-btn-secondary\"> <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z\"/></svg> View GitHub Releases </a> </div> <div class=\"download-meta-grid\"> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Package Name</span> <span class=\"download-meta-val\"><code>HOTELZERO Modding SDK v1.2.1.zip</code></span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Archive Size</span> <span class=\"download-meta-val\">~8.1 MB</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Target Engine</span> <span class=\"download-meta-val\">.NET 8.0 &bull; Godot 4.7+</span> </div> <div class=\"download-meta-item\"> <span class=\"download-meta-label\">Software License</span> <span class=\"download-meta-val\">HZML v1.0 Modding </span> </div> </div> </div> </div>"
   },
   {
     "title": "Developer Kit Download",
@@ -410,7 +410,7 @@
     "section": "1. Extract the Archive",
     "category": "Getting Started",
     "url": "/download/#1-extract-the-archive",
-    "content": "Extract HOTELZERO Modding SDK v1.2.0.zip to a permanent folder on your computer, for example: - Windows: C:\\HOTELZERO Modding or D:\\Modding\\HOTELZERO Modding - Linux/macOS: ~/HOTELZERO Modding"
+    "content": "Extract HOTELZERO Modding SDK v1.2.1.zip to a permanent folder on your computer, for example: - Windows: C:\\HOTELZERO Modding or D:\\Modding\\HOTELZERO Modding - Linux/macOS: ~/HOTELZERO Modding"
   },
   {
     "title": "Developer Kit Download",
@@ -459,7 +459,7 @@
     "section": "2. Complete Manifest Schema (mod.json)",
     "category": "Architecture & Packaging",
     "url": "/mod-structure/#2-complete-manifest-schema-mod-json",
-    "content": "The mod.json file must be encoded in UTF-8 without BOM. json { \"$schema\": \"https://raw.githubusercontent.com/Dollengo/HOTELZERO-Modding/main/schemas/mod.schema.json\", \"id\": \"my unique mod id\", \"name\": \"My Mod Display Name\", \"version\": \"v1.2.0\", \"license id\": \"HZML\", \"license version\": \"1.0\", \"min api version\": \"v1.0.0\", \"max api version\": \"\", \"game version\": \" \", \"description\": \"A detailed description of the mod displayed on hover.\", \"author\": \"ModderName\", \"icon\": \"icon.png\", \"dependencies\": { \"core lib mod\": \"v1.0.0\" }, \"incompatibilities\": \"conflicting mod id\" , \"extension points\": \"gameplay.stamina\", \"assets.texture\" , \"permissions\": \"asset override\" , \"achievement category\": \"Cosmetic\", \"achievement restriction reason\": \"\", \"gameplay systems\": \"textures\" , \"entry dll\": \"bin/MyMod.dll\", \"entry class\": \"MyNamespace.MyModEntry\" }"
+    "content": "The mod.json file must be encoded in UTF-8 without BOM. json { \"$schema\": \"https://raw.githubusercontent.com/Dollengo/HOTELZERO-Modding/main/schemas/mod.schema.json\", \"id\": \"my unique mod id\", \"name\": \"My Mod Display Name\", \"version\": \"v1.2.1\", \"license id\": \"HZML\", \"license version\": \"1.0\", \"min api version\": \"v1.0.0\", \"max api version\": \"\", \"game version\": \" \", \"description\": \"A detailed description of the mod displayed on hover.\", \"author\": \"ModderName\", \"icon\": \"icon.png\", \"dependencies\": { \"core lib mod\": \"v1.0.0\" }, \"incompatibilities\": \"conflicting mod id\" , \"extension points\": \"gameplay.stamina\", \"assets.texture\" , \"permissions\": \"asset override\" , \"achievement category\": \"Cosmetic\", \"achievement restriction reason\": \"\", \"gameplay systems\": \"textures\" , \"entry dll\": \"bin/MyMod.dll\", \"entry class\": \"MyNamespace.MyModEntry\" }"
   },
   {
     "title": "Mod Structure and Manifest Schema",
@@ -606,7 +606,7 @@
     "section": "IModContext Services & Properties",
     "category": "C# Modding API",
     "url": "/api/#imodcontext-services-properties",
-    "content": "- ModManifest Manifest { get; } : Full manifest configuration mod.json . - string ModDirectory { get; } : Absolute path to extracted mod folder in user://Mods/Installed/<id>/ . - ModLogger Logger { get; } : Scoped logger writing to console and user://Mods/logs/modding.log . - IModRegistry Registry { get; } : Registry for gameplay hooks and assets. - IModCommandService Commands { get; } : Service for registering custom chat commands and autocomplete. - IModInputService Input { get; } : Service for registering Godot InputMap actions and keybindings. - IModScenarioService Scenario { get; } : Service for injecting 3D props and custom rooms into procedural generation. - IModItemService Items { get; } : Service for registering custom usable and equipable items. - IModNarrativeService Stories { get; } : Service for registering custom story quests, dialogues, and narratives. - IModSaveService Save { get; } : Service for recording world persistence and run snapshot metadata. - IModSettingsService Settings { get; } : Service for declaring, reading, and handling configurable mod settings. - IModGraphicsService Graphics { get; } : Service for post-processing profiles, bloom, ACES tonemapper, and shader overrides. ---"
+    "content": "- ModManifest Manifest { get; } : Full manifest configuration mod.json . - string ModDirectory { get; } : Absolute path to extracted mod folder in user://Mods/Installed/<id>/ . - ModLogger Logger { get; } : Scoped logger writing to console and user://Mods/logs/modding.log . - IModRegistry Registry { get; } : Registry for gameplay hooks and assets. - IModItemService Items { get; } : Priority 1 Custom weapons, tactical gear, armor, consumables, and item synergies. - IModEnemyService Enemies { get; } : Priority 2 Custom enemies, milestone bosses, floor boss alternatives, stalkers, mimics, and AI decision hooks. - IModRoomService Rooms { get; } : Priority 3 Themed floor packs Hospital, Lab, Abandoned Hotel , puzzle/trap rooms, and floor events. - IModAbilityService Abilities { get; } : Priority 4 Active abilities, passive builds Speedster, Tank, Chain Explosions , and upgrade cards. - IModRuleService Rules { get; } : Priority 5 Match mutators, escalating floor hazards, chaos modes, time trial, and party scaling. - IModUiService UI { get; } : Priority 6 Custom HUD overlays, indicators, camera configurations, and crosshairs. - IModAudioService Audio { get; } : Priority 7 Spatial 3D audio, ambient sound cues, and horror/terror jumpscare triggers. - IModMultiplayerService Multiplayer { get; } : Priority 8 Synchronized multiplayer packet channels and state replication. - IModOptimizationService Optimization { get; } : Performance culling, entity LOD, dynamic shadows, and AI tick rate throttling. - IModGraphicsService Graphics { get; } : Shaders, post-processing profiles, and base game texture/sprite overrides. - IModInteractionService Interactions { get; } : 3D interactables and first-class native AttachInteractableIcon integration. - IModCommandService Commands { get; } : Service for registering custom chat commands and autocomplete. - IModInputService Input { get; } : Service for registering Godot InputMap actions and keybindings. - IModScenarioService Scenario { get; } : Service for injecting 3D props and custom rooms into procedural generation. - IModNarrativeService Stories { get; } : Service for registering custom story quests, dialogues, and narratives. - IModSaveService Save { get; } : Service for recording world persistence and run snapshot metadata. - IModSettingsService Settings { get; } : Service for declaring, reading, and handling configurable mod settings. ---"
   },
   {
     "title": "HOTELZERO Modding API Reference",
@@ -833,53 +833,102 @@
     "content": "Hooks can specify a numeric Priority : - Range: any integer default is 0 . - Hooks with higher priority values execute first. - Modders can use priority values e.g. 100 or -50 to ensure compatibility with other mods."
   },
   {
-    "title": "Items and Abilities Modding",
-    "section": "Items and Abilities Modding",
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "Items, Equipment, and Abilities Modding",
     "category": "C# Modding API",
     "url": "/items/",
-    "content": "HOTELZERO features modular weapon handling and item definitions that can be extended or overridden via the modding API. ---"
+    "content": "HOTELZERO features modular item definitions, combat hooks, equipment systems, secret synergies, and character abilities. ---"
   },
   {
-    "title": "Items and Abilities Modding",
-    "section": "1. Registering Custom Items",
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "1. Priority 1: More Items & Equipment",
     "category": "C# Modding API",
-    "url": "/items/#1-registering-custom-items",
-    "content": "You can register custom items into ModRegistry during OnModLoaded : csharp using HotelZero.Modding; using HotelZero.Modding.API; public class CustomWeaponMod : IModEntry { public void OnModLoaded ModContext context { // Define item properties var itemDef = new CustomItemDefinition { Id = \"revolver incendiary\", DisplayName = \"Incendiary Revolver\", ItemType = \"Weapon\", Description = \"A custom revolver loaded with incendiary hollow-point rounds.\", MaxStack = 1, CustomProperties = new Dictionary<string, object> { { \"Damage\", 45f }, { \"FireRate\", 1.8f }, { \"BurnDuration\", 3.0f } } }; context.Registry.RegisterCustomItem itemDef.Id, itemDef ; context.Logger.Info $\"Registered custom weapon: {itemDef.DisplayName}\" ; } public void OnModUnloaded { // Handled automatically by ModRegistry.UnregisterAllForMod } } ---"
+    "url": "/items/#1-priority-1-more-items-equipment",
+    "content": "Modders can create custom weapons with unique mechanics, tactical equipment, armor, consumables, and passive relics using context.Items ."
   },
   {
-    "title": "Items and Abilities Modding",
-    "section": "2. Modifying Weapon Damage at Runtime",
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "1.1. Weapons with Unique Effects & Side-Effects",
     "category": "C# Modding API",
-    "url": "/items/#2-modifying-weapon-damage-at-runtime",
-    "content": "Using ICombatHook , you can dynamically modify the damage inflicted by specific weapons or create custom status effects: csharp public class FireDamageCombatHook : ICombatHook { public string ModId { get; } public int Priority => 10; public FireDamageCombatHook string modId => ModId = modId; public bool IsInvulnerabilityRequested => false; public float ModifyDamageReceived float incomingDamage, Node3D? attacker => incomingDamage; public float ModifyDamageDealt float baseDamage, Node3D target, string weaponId { if weaponId == \"revolver incendiary\" { return baseDamage 1.3f; // 30% additional incendiary blast damage } return baseDamage; } public void OnHitLanded Node3D victim, float finalDamage, bool isHeadshot { if isHeadshot { GD.Print $\"Critical headshot registered: {finalDamage} damage!\" ; } } } ---"
+    "url": "/items/#1-1-weapons-with-unique-effects-side-effects",
+    "content": "csharp using Godot; using HotelZero.Modding; public class CustomWeaponsMod : IMod { public void OnLoad IModContext context { var bloodPactBlade = new CustomModItem \"blood pact blade\", \"Blood Pact Dagger\" { Category = ModItemCategory.Weapon, Rarity = ModItemRarity.Cursed, IsEquippable = true, Description = \"Deals massive damage, but slowly drains health while drawn.\", SideEffectDescription = \"Drains 1.5 HP/s while equipped.\", // Damage scaling ModifyDamageDealt = baseDmg => baseDmg 2.2f, // Cursed side effect OnSideEffectTick = player, delta => { // Custom tick logic e.g. minor health drain }, // On-hit lifesteal proc OnHitEnemy = player, target, damage => { context.Logger.Info $\"Blood Pact struck enemy for {damage} damage!\" ; } }; context.Items.RegisterItem bloodPactBlade ; } public void OnUnload { } }"
   },
   {
-    "title": "Items and Abilities Modding",
-    "section": "3. Custom Item Icons and Visuals",
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "1.2. Secret Item Combinations & Synergies",
     "category": "C# Modding API",
-    "url": "/items/#3-custom-item-icons-and-visuals",
-    "content": "Store custom item icons in assets/textures/ inside your .zip . Load them at runtime: csharp string iconPath = System.IO.Path.Combine context.ModDirectory, \"assets/textures/weapon icon.png\" ; var iconTexture = ModAssetLoader.LoadTexture iconPath ;"
+    "url": "/items/#1-2-secret-item-combinations-synergies",
+    "content": "Pairing specific items together automatically triggers exclusive synergy bonuses: csharp var adrenalineSynergy = new ItemSynergyDefinition \"chem overdrive\", \"Chemical Overdrive\" { Description = \"Equipping both Combat Stims and Energy Drink grants +50% sprint speed.\", RequiredItemIds = new List<string> { \"combat stim\", \"energy drink\" }, OnActivated = player => { GD.Print \" Synergy Active Chemical Overdrive activated!\" ; }, OnDeactivated = player => { GD.Print \" Synergy Deactivated Chemical Overdrive ended.\" ; } }; context.Items.RegisterSynergy adrenalineSynergy ; ---"
   },
   {
-    "title": "Maps and Procedural Generation Modding",
-    "section": "Maps and Procedural Generation Modding",
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "2. Priority 4: Custom Builds & Abilities",
+    "category": "C# Modding API",
+    "url": "/items/#2-priority-4-custom-builds-abilities",
+    "content": "Create specialized archetypes with context.Abilities :"
+  },
+  {
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "2.1. Build Archetypes",
+    "category": "C# Modding API",
+    "url": "/items/#2-1-build-archetypes",
+    "content": "| Build Archetype | Primary Mechanics | API Points | | :--- | :--- | :--- | | Speedster | Extreme sprint multipliers, dash cooldown resets, momentum slide | ModifyMoveSpeed , OnActivate | | Immortal Tank | High armor rating, posture resistance, thorns damage reflection | ArmorRating , ModifyDamageTaken | | Demolitionist | On-kill chain reaction explosions, cluster shrapnel | OnKillEnemy , OnHitEnemy |"
+  },
+  {
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "2.2. Registering an Explosive Chain Reaction Passive",
+    "category": "C# Modding API",
+    "url": "/items/#2-2-registering-an-explosive-chain-reaction-passive",
+    "content": "csharp var chainExplosion = new CustomPassiveEffect \"chain demolition\", \"Chain Demolition\" { Description = \"Defeating an enemy triggers a volatile detonation dealing 60 AoE damage.\", OnKillEnemy = player, killedTarget, overkillDamage => { if killedTarget != null { // Spawn explosion AoE effect at enemy position Vector3 pos = killedTarget.GlobalPosition; context.Audio.PlaySpatialSound explosionSfx, pos, volumeDb: 4.0f ; } } }; context.Abilities.RegisterPassive chainExplosion ;"
+  },
+  {
+    "title": "Items, Equipment, and Abilities Modding",
+    "section": "2.3. Roguelike Upgrade Cards",
+    "category": "C# Modding API",
+    "url": "/items/#2-3-roguelike-upgrade-cards",
+    "content": "Offer players selectable upgrade cards upon floor completion: csharp var ironWillCard = new UpgradeCardDefinition \"card iron will\", \"Iron Will\", \"Take 25% less damage for the rest of the run.\" { Rarity = ModItemRarity.Rare, OnSelected = player => { context.Abilities.ApplyPassive player, \"perk iron will\" ; } }; context.Abilities.RegisterUpgradeCard ironWillCard ;"
+  },
+  {
+    "title": "Priority 3: Floors, Room Packs & Match Events Modding",
+    "section": "Priority 3: Floors, Room Packs & Match Events Modding",
     "category": "C# Modding API",
     "url": "/scenarios/",
-    "content": "The hotel's endless corridors and rooms are generated procedurally per floor. The ILevelGenHook interface allows modders to intercept room layouts, alter floor difficulty, and inject custom rooms. ---"
+    "content": "The hotel's endless corridors and rooms are generated procedurally per floor. The IModRoomService and IModScenarioService interfaces allow modders to create entire themed floor packs, puzzle/trap rooms, and dynamic match events. ---"
   },
   {
-    "title": "Maps and Procedural Generation Modding",
-    "section": "1. Intercepting Level Generation",
+    "title": "Priority 3: Floors, Room Packs & Match Events Modding",
+    "section": "1. Themed Floor Packs",
     "category": "C# Modding API",
-    "url": "/scenarios/#1-intercepting-level-generation",
-    "content": "Implement ILevelGenHook to observe and modify the level generation pipeline: csharp using Godot; using Godot.Collections; using HotelZero.Modding.API.Hooks; public class CustomLevelGenHook : ILevelGenHook { public string ModId { get; } public int Priority => 5; public CustomLevelGenHook string modId => ModId = modId; public void BeforeGenerateLevel int floorNumber, Dictionary<string, Variant> parameters { GD.Print $\" CustomLevelGen Generating Floor {floorNumber}\" ; // Adjust room count or hazard density if floorNumber > 5 { parameters \"ExtraHazardDensity\" = 1.25f; parameters \"DarknessLevel\" = 0.8f; } } public void OnRoomSpawned Node3D roomNode, string roomType, int floorNumber { // Intercept room placement to add custom props or decals if roomType == \"Corridor\" { // Spawn flickering light effect or custom floor decals } } public void AfterGenerateLevel int floorNumber, Node3D levelRoot { GD.Print $\" CustomLevelGen Completed procedural build of Floor {floorNumber}. Total nodes: {levelRoot.GetChildCount }\" ; } } ---"
+    "url": "/scenarios/#1-themed-floor-packs",
+    "content": "Create complete environmental transformations for the infinite hotel: | Theme | Suggested Visuals & Props | Ambient Tone | | :--- | :--- | :--- | | Hospital | Stretchers, flickering fluorescent lamps, operating tables | Cold Cyan / Sterile White | | Abandoned Hotel | Overgrown ivy, broken floorboards, water leaks | Deep Sepia / Amber | | Laboratory | Containment tubes, server racks, warning terminals | Toxic Green / Dark Blue | | Underground Vault | Reinforced blast doors, gold bars, laser grids | Industrial Yellow / Rust |"
   },
   {
-    "title": "Maps and Procedural Generation Modding",
-    "section": "2. Room Types and Anchors",
+    "title": "Priority 3: Floors, Room Packs & Match Events Modding",
+    "section": "Registering a Custom Floor Pack",
     "category": "C# Modding API",
-    "url": "/scenarios/#2-room-types-and-anchors",
-    "content": "Standard procedural rooms include: - Corridor : Connecting hallways. - GuestRoom : Side bedrooms containing loot or hazards. - Elevator : Entrance and exit transitions between floors. - Lobby : Wide initial staging ground. Custom models and scenes placed inside spawned rooms should align with the standard 4-meter corridor grid."
+    "url": "/scenarios/#registering-a-custom-floor-pack",
+    "content": "csharp using Godot; using HotelZero.Modding; public class HospitalExpansionsMod : IMod { public void OnLoad IModContext context { var hospitalPack = new CustomFloorPack \"hospital ward\", \"Abandoned Hospital Ward\", FloorTheme.Hospital { AppliesToFloorMin = 11, AppliesToFloorMax = 20, AmbientLightingColor = new Color 0.18f, 0.28f, 0.32f , LightEnergy = 0.75f }; context.Rooms.RegisterFloorPack hospitalPack ; } public void OnUnload { } } ---"
+  },
+  {
+    "title": "Priority 3: Floors, Room Packs & Match Events Modding",
+    "section": "2. Traps & Puzzle Rooms",
+    "category": "C# Modding API",
+    "url": "/scenarios/#2-traps-puzzle-rooms",
+    "content": "Create rooms with hazard mechanics and high-tier loot: csharp var gasTrapRoom = new TrapRoomDefinition { RoomId = \"toxic chamber\", Trap = TrapType.ToxicGas, Puzzle = PuzzleType.KeycardLock, RewardItemId = \"prototype revolver\", MoneyReward = 350, OnTrapTriggered = roomNode, player => { // Start gas timer or hazard damage }, OnPuzzleSolved = roomNode, player => { // Unlock vault door } }; context.Rooms.RegisterTrapRoom gasTrapRoom ; ---"
+  },
+  {
+    "title": "Priority 3: Floors, Room Packs & Match Events Modding",
+    "section": "3. Dynamic Floor Match Events",
+    "category": "C# Modding API",
+    "url": "/scenarios/#3-dynamic-floor-match-events",
+    "content": "Create random events that alter pacing across an entire floor: csharp var blackoutEvent = new CustomFloorEventDefinition \"blackout\", \"Emergency Blackout\" { Description = \"Generators have failed. Corridors are pitch black.\", ChancePerFloor = 0.20f, OnEventStarted = floorRoot, floorNumber => { context.Logger.Info $\"Blackout initiated on floor {floorNumber}!\" ; } }; context.Rooms.RegisterFloorEvent blackoutEvent ; ---"
+  },
+  {
+    "title": "Priority 3: Floors, Room Packs & Match Events Modding",
+    "section": "4. Interactive Terminals & Characters (AttachInteractableIcon)",
+    "category": "C# Modding API",
+    "url": "/scenarios/#4-interactive-terminals-characters-attachinteractableicon",
+    "content": "The base game does not use autonomous NPCs; lore terminals, characters, and examine triggers can be added with custom 3D models and AttachInteractableIcon : csharp // Attach an official HOTELZERO InteractableIcon prompt to any 3D node context.Interactions.AttachInteractableIcon parent: characterOrTerminalNode, localOffset: new Vector3 0, 1.8f, 0 , prompt: \"Examine Terminal\", onInteract: interactor => { context.Logger.Info \"Terminal accessed by player!\" ; }, radius: 2.5f ;"
   },
   {
     "title": "Story, Dialogue, and Game Events",
@@ -924,32 +973,53 @@
     "content": "For branching narratives or quests: csharp var dialogue = new ModDialogueTree { InitialNodeId = \"start\" }; dialogue.AddNode new ModDialogueNode { NodeId = \"start\", SpeakerName = \"Room 302 Inhabitant\", MessageText = \"Did you find the bronze key down the hall?\", Choices = new List<ModDialogueChoice> { new ModDialogueChoice { Text = \"Yes, here it is.\", OnSelected = player => GiveReward player }, new ModDialogueChoice { Text = \"Still searching.\", ClosesDialogue = true } } } ; context.Npcs.RegisterNpc new ModNpcDefinition { NpcId = \"room 302 guest\", DisplayName = \"Mysterious Guest\", PromptText = \"Converse\", DialogueTree = dialogue, InteractionRadius = 2.5f } ;"
   },
   {
-    "title": "Enemies and AI Modding",
-    "section": "Enemies and AI Modding",
+    "title": "Priority 2: Enemies, Bosses, and AI Modding",
+    "section": "Priority 2: Enemies, Bosses, and AI Modding",
     "category": "C# Modding API",
     "url": "/enemies/",
-    "content": "HOTELZERO allows modders to intercept monster spawning, modify existing enemy stats, and create custom AI behaviors through IEnemyHook . ---"
+    "content": "HOTELZERO allows modders to create custom enemies, mini-bosses, full milestone bosses, mimic prop disguises, isolated-player hunters, and custom AI decision hooks via context.Enemies and context.Optimization . ---"
   },
   {
-    "title": "Enemies and AI Modding",
-    "section": "1. Intercepting Enemy Stats",
+    "title": "Priority 2: Enemies, Bosses, and AI Modding",
+    "section": "1. Custom Enemies & Boss Encounters",
     "category": "C# Modding API",
-    "url": "/enemies/#1-intercepting-enemy-stats",
-    "content": "Using IEnemyHook.ModifyEnemyStats , you can tune the difficulty of hotel threats, scale health per floor, or create nightmare variants: csharp using Godot; using HotelZero.Modding.API.Hooks; public class NightmareEnemyHook : IEnemyHook { public string ModId { get; } public int Priority => 10; public NightmareEnemyHook string modId => ModId = modId; public void OnEnemySpawned Node3D enemy, string enemyType { GD.Print $\" NightmareMod Spawned enemy of type: {enemyType}\" ; // Attach custom particle VFX, audio emitters, or secondary scripts } public void ModifyEnemyStats string enemyType, ref float health, ref float speed, ref float damage { // Buff all standard stalkers if enemyType == \"Stalker\" || enemyType == \"Crawler\" { health = 1.5f; // 50% more health speed = 1.2f; // 20% faster movement damage = 1.3f; // 30% more lethal } } public void OnEnemyKilled Node3D enemy, Node3D? killer { // Custom drop logic or explosion effects GD.Print $\" NightmareMod Enemy eliminated by: {killer?.Name ?? \"environment\"}\" ; } } ---"
+    "url": "/enemies/#1-custom-enemies-boss-encounters",
+    "content": ""
   },
   {
-    "title": "Enemies and AI Modding",
-    "section": "2. Spawning Custom 3D Monster Models",
+    "title": "Priority 2: Enemies, Bosses, and AI Modding",
+    "section": "1.1. 10-Floor Alternative Bosses",
     "category": "C# Modding API",
-    "url": "/enemies/#2-spawning-custom-3d-monster-models",
-    "content": "You can load a custom 3D model at runtime using ModAssetLoader.LoadGltfModel and attach it to an enemy instance: csharp public void OnEnemySpawned Node3D enemy, string enemyType { if enemyType == \"Boss\" { string customModelPath = System.IO.Path.Combine ModDir, \"assets/models/custom boss.glb\" ; var customVisual = HotelZero.Modding.ModAssetLoader.LoadGltfModel customModelPath ; if customVisual != null { // Replace or hide default mesh var defaultMesh = enemy.FindChild \"MeshInstance3D\", true, false as VisualInstance3D; if defaultMesh != null defaultMesh.Visible = false; enemy.AddChild customVisual ; } } } ---"
+    "url": "/enemies/#1-1-10-floor-alternative-bosses",
+    "content": "Milestone floors Floors 10, 20, 30, etc. can be given custom alternative boss encounters: csharp using Godot; using HotelZero.Modding; public class HotelBossesMod : IMod { public void OnLoad IModContext context { var mirrorShadowBoss = new CustomBossDefinition \"mirror shadow boss\", \"The Mirror Shadow\" { BossTitle = \"THE DOPPELGÄNGER\", BossSubtitle = \"Floor 10 Nightmare\", MaxHealth = 2200f, AttackDamage = 50f, PhasesCount = 3, TargetFloors = new List<int> { 10, 20 }, OnPhaseChanged = bossBody, newPhase => { context.Logger.Info $\"Boss entered phase {newPhase}!\" ; } }; context.Enemies.RegisterBoss mirrorShadowBoss ; context.Enemies.RegisterFloorBossAlternative 10, mirrorShadowBoss, weight: 1.5f ; } public void OnUnload { } }"
   },
   {
-    "title": "Enemies and AI Modding",
-    "section": "3. Best Practices",
+    "title": "Priority 2: Enemies, Bosses, and AI Modding",
+    "section": "1.2. Hunter / Stalker Boss Archetype",
     "category": "C# Modding API",
-    "url": "/enemies/#3-best-practices",
-    "content": "- Always check for null when accessing nodes in OnEnemySpawned . - Use ModLogger to output informative debug messages. - Clean up any spawned audio emitters or custom timers in OnModUnloaded ."
+    "url": "/enemies/#1-2-hunter-stalker-boss-archetype",
+    "content": "Create an intelligent hunter that actively tracks isolated players: csharp var stalker = new CustomBossDefinition \"shadow stalker\", \"Shadow Stalker\" { Archetype = EnemyBehaviorArchetype.HunterStalker, AttackDamage = 65f, BaseSpeed = 7.0f }; context.Enemies.RegisterBoss stalker ;"
+  },
+  {
+    "title": "Priority 2: Enemies, Bosses, and AI Modding",
+    "section": "1.3. Mimic Prop Disguises",
+    "category": "C# Modding API",
+    "url": "/enemies/#1-3-mimic-prop-disguises",
+    "content": "Turn ordinary hotel objects potted plants, armchairs, luggage, crates into lethal surprises: csharp var plantMimic = new MimicPropDefinition { MimicId = \"potted plant mimic\", DisguisePropType = \"plant\", AmbushEnemyId = \"crawler ambusher\", TriggerRadius = 2.0f, SurpriseAttackDamage = 40f, OnAmbushTriggered = propNode, player => { context.Audio.PlaySpatialSound jumpscareSound, propNode.GlobalPosition, volumeDb: 3.0f ; } }; context.Enemies.RegisterMimic plantMimic ; ---"
+  },
+  {
+    "title": "Priority 2: Enemies, Bosses, and AI Modding",
+    "section": "2. Improving and Customizing Enemy AI (IEnemyAiHook)",
+    "category": "C# Modding API",
+    "url": "/enemies/#2-improving-and-customizing-enemy-ai-ienemyaihook",
+    "content": "Modders can modernize, tune, or rewrite enemy decision making at runtime: csharp public class AdvancedCombatAiHook : IEnemyAiHook { public string HookId => \"advanced combat ai\"; public string ModId => \"ai overhaul mod\"; public int Priority => 100; public bool ShouldIntercept CharacterBody3D enemy => true; public void OnAiDecision CharacterBody3D enemy, CharacterBody3D currentTarget, ref Vector3 targetVelocity, ref bool shouldAttack, double delta { // Custom flanking or evasion logic if currentTarget != null { float dist = enemy.GlobalPosition.DistanceTo currentTarget.GlobalPosition ; if dist < 4.0f { shouldAttack = true; } } } public void OnEnemyDamaged CharacterBody3D enemy, ref float damage, Node3D attacker { } public void OnEnemyAlerted CharacterBody3D enemy, CharacterBody3D target { } } // In OnLoad: context.Enemies.RegisterAiHook new AdvancedCombatAiHook ; ---"
+  },
+  {
+    "title": "Priority 2: Enemies, Bosses, and AI Modding",
+    "section": "3. Performance & AI Optimization",
+    "category": "C# Modding API",
+    "url": "/enemies/#3-performance-ai-optimization",
+    "content": "For dense hordes or large hotel corridors, throttle AI update frequency for distant enemies using context.Optimization : csharp context.Optimization.ApplySettings new ModOptimizationSettings { MaxDrawDistance = 85.0f, EntityLodDistance = 25.0f, AiTickThrottleInterval = 2 // Distant enemies calculate navigation on alternating frames } ;"
   },
   {
     "title": "Custom Input Actions & Rebinding API Guide",
@@ -1177,9 +1247,16 @@
   },
   {
     "title": "HOTELZERO Graphics Modding API",
-    "section": "5. Performance Guidelines",
+    "section": "5. Base Game Texture & Sprite Overrides",
     "category": "Systems & Configuration",
-    "url": "/graphics/#5-performance-guidelines",
+    "url": "/graphics/#5-base-game-texture-sprite-overrides",
+    "content": "Modders can easily replace base game 2D sprites, HUD icons, and 3D surface textures: csharp // Load replacement texture from mod directory var customCarpet = context.AssetLoader.LoadTexture \"textures/luxury carpet.png\" ; // Register override for official base game texture context.Graphics.RegisterTextureOverride modId: context.Manifest.Id, targetResPath: \"res://Textures/Corridor Carpet.png\", texture: customCarpet ; // Apply overrides recursively across active 2D and 3D scene nodes if Engine.GetMainLoop is SceneTree tree && tree.Root != null { context.Graphics.ApplyTextureOverrides tree.Root ; } ---"
+  },
+  {
+    "title": "HOTELZERO Graphics Modding API",
+    "section": "6. Performance Guidelines",
+    "category": "Systems & Configuration",
+    "url": "/graphics/#6-performance-guidelines",
     "content": "1. Avoid Frequent Allocations : Register your profiles once during OnLoad . Avoid creating new ModGraphicsProfile instances in Process or PhysicsProcess . 2. Volumetric Fog Cost : Keep VolumetricFogDensity moderate. High-density volumetric fog combined with multiple point lights can impact lower-spec GPUs. 3. Texture References : When using ColorCorrectionTexture LUTs , ensure the texture is pre-loaded or compressed as .ctex / .png . 4. Clean Unloading : Always call graphicsService.UnregisterAllForMod modId inside your mod's OnUnload to ensure zero memory leaks and prevent persistent graphical artifacts when players return to the main menu."
   },
   {
@@ -1545,6 +1622,27 @@
     "category": "Examples & Maintenance",
     "url": "/changelog/",
     "content": "All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here. The format is based on Keep a Changelog https://keepachangelog.com/en/1.0.0/ , and this project adheres to Semantic Versioning https://semver.org/spec/v2.0.0.html . ---"
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "[v1.2.1] - 2026-10-18",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#v1-2-1-2026-10-18",
+    "content": ""
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "Added",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#added",
+    "content": "- Priority 1: Items & Equipment System IModItemService : - Expanded CustomModItem with Category Weapon , TacticalEquipment , Armor , Consumable , PassiveRelic , Material , Rarity Common to Cursed , and ArmorRating . - Added combat triggers and side-effects: OnHitEnemy , OnTakeDamage , OnKillEnemy , OnSideEffectTick , and SideEffectDescription for risk/reward and cursed items. - Secret item combinations & synergies ItemSynergyDefinition : dynamically detect equipped item sets and trigger powerful combo perks. - Priority 2: Enemies & Bosses System IModEnemyService : - Full enemy & milestone boss definitions CustomEnemyDefinition , CustomBossDefinition . - Milestone 10-floor encounter alternatives RegisterFloorBossAlternative for floor 10, 20, 30, etc. . - Stalker / Hunter archetype HunterBossArchetype specifically tracking and ambushing isolated players separated from allies. - Mimic enemy archetype MimicPropDefinition disguising as hotel props plants, chairs, luggage, crates . - Open AI Hook Architecture IEnemyAiHook : allows modders to optimize, modernize, or completely rewrite enemy decision making, pathfinding adjustments, and attack aggression. - Priority 3: Rooms, Floors & Room Packs IModRoomService : - Themed floor packs CustomFloorPack : Hospital, Abandoned Hotel, Laboratory, Luxury Hotel, Underground Vault. - Trap & Puzzle room templates TrapRoomDefinition : toxic gas, laser grids, floor spikes, sequence puzzles, and rare vault rewards. - Random floor match events CustomFloorEventDefinition : blackouts, toxic gas leaks, and security lockdowns altering match pacing. - Priority 4: Custom Builds & Abilities IModAbilityService : - Active abilities CustomAbilityDefinition with stamina costs and cooldowns. - Passive builds CustomPassiveEffect supporting Speedster dash cooldown resets, sprint scaling , Immortal Tank damage absorption, posture resistance, thorns , and Demolitionist on-kill chain reaction explosions . - Upgrade Cards & Progression UpgradeCardDefinition : roguelike perk draft selection on floor completion. - Priority 5: Chaos & Challenge Mods / Match Rules IModRuleService : - Match mutators CustomMatchRule modifying global floor rules. - Built-in challenge mutators: escalating floor hazards +X% damage/speed per floor , cyclic chaos effects, party size boss scaling, time trial countdown mode, and hardcore scarcity. - Priority 6: UI, HUD & Customization IModUiService : - Custom HUD elements CustomHudElement rendered on customizable CanvasLayers. - Camera modifiers CameraModifierConfig : FOV offsets, camera bobbing adjustments, screen shake scaling. - Dynamic crosshair customization and accessibility flash reduction. - Priority 7: Audio & Interaction Events IModAudioService : - Spatial 3D sound emitters PlaySpatialSound , ambient sound cues PlayAmbientCue , and jumpscare/terror event triggers TriggerTerrorEvent . - First-class native InteractableIcon integration IModInteractionService.AttachInteractableIcon for attaching interactive prompt icons to any 3D node or character model without requiring an NPC API. - Priority 8: Synchronized Multiplayer API IModMultiplayerService : - Custom packet channels, peer-to-peer RPCs, and state synchronization across network peers. - Optimization & Performance API IModOptimizationService : - Programmable render culling distance, dynamic shadows, entity LOD thresholds, decal lifespans, and distant enemy AI tick rate throttling. - Base Game Asset Overrides IModGraphicsService : - RegisterTextureOverride and ApplyTextureOverrides supporting Sprite2D , Sprite3D , TextureRect , and MeshInstance3D standard materials to replace any base game textures and sprites."
+  },
+  {
+    "title": "Modding API Changelog",
+    "section": "Changed & Fixed",
+    "category": "Examples & Maintenance",
+    "url": "/changelog/#changed-fixed",
+    "content": "- In-Game Modding UI : - Hover delay to display mod descriptions and danger disqualification tooltips reduced from 2.0s to 1.0s. - Portuguese localization key MODS updated to \"Mods\" instead of all-caps. - Dynamic smooth vertical repositioning of tooltips when mod card settings are expanded or collapsed. - Example Mods : - RetroHotel Cosmetic : Updated full-screen post-processing shader with hint screen texture , subtle CRT barrel curvature, chromatic aberration, scanlines, vignette, and live analog grain. - ModdingDeveloperToolsDemo : Implemented real-time floating Developer Tools HUD overlay CanvasLayer 95 with live FPS, frametime, memory MB, and node metrics, togglable with F8 or /devtools toggle hud . - API Cleanup : - Deprecated IModNpcService with guidance to use IModInteractionService.AttachInteractableIcon on custom 3D scenes. ---"
   },
   {
     "title": "Modding API Changelog",
