@@ -102,7 +102,29 @@ $ToolsPath = "D:\Projetos\Godot\HOTELZERO\HOTELZERO_Modding\tools"
 
 ---
 
-## 3. Step-by-Step Tutorial: Creating Your First Mod
+## 3. Quick Commands Cheat Sheet: Create, Debug & Build
+
+If you want the ready-to-run terminal commands right away, use this 4-step workflow:
+
+```bash
+# 1. CRIAR (Scaffold a new mod from an official template)
+hzmod new MyMod --id my_mod --author "YourName" --template gameplay
+
+# 2. DEBUGAR & TESTAR (Compile, package and auto-install into user://Mods/)
+hzmod install ./my_mod
+
+# 3. VER LOGS EM TEMPO REAL (Stream live logs filtered for your mod)
+hzmod logs --mod my_mod --level INFO
+
+# 4. BUILDAR & LANÇAR (Validate and package a release-ready .zip)
+hzmod validate ./my_mod
+hzmod build ./my_mod --release
+hzmod pack ./my_mod --output ./dist/MyMod_v1.0.0.zip
+```
+
+---
+
+## 4. Step-by-Step Tutorial: Creating Your First Mod
 
 Follow these steps to create, build, install, and test your first C# gameplay mod.
 

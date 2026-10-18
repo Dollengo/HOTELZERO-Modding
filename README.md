@@ -17,6 +17,28 @@ HOTELZERO features a modular, secure, and extensible modding architecture design
 
 ---
 
+## Quick Start: Create, Debug & Build (`hzmod`)
+
+The **HOTELZERO Modding Toolkit** (`tools/hzmod.exe` on Windows or `tools/hzmod` on Linux) provides a single-command developer workflow:
+
+```bash
+# 1. CRIAR: Crie um novo projeto a partir dos templates oficiais
+hzmod new MeuMod --id meu_mod --author "SeuNome" --template gameplay
+
+# 2. DEBUGAR & TESTAR: Compile, empacote e instale diretamente no jogo (user://Mods/)
+hzmod install ./meu_mod
+
+# 3. VER LOGS: Acompanhe os logs da engine filtrados pelo seu mod em tempo real
+hzmod logs --mod meu_mod --level INFO
+
+# 4. BUILDAR & LANÇAR: Valide regras, licença e gere o .zip final de distribuição
+hzmod validate ./meu_mod
+hzmod build ./meu_mod --release
+hzmod pack ./meu_mod --output ./dist/MeuMod_v1.0.0.zip
+```
+
+---
+
 ## Directory Layout & Mod Paths
 
 ### Local Development & Testing Directory

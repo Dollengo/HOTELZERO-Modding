@@ -102,7 +102,77 @@ dotnet run --project tools/HOTELZERO-Modding-Toolkit/HotelZero.Modding.Toolkit.c
 
 ---
 
-## 3. Command Reference
+## 3. Quick Command Cheat Sheet: Create, Debug & Build
+
+Here is the ready-to-use command flow for authoring, testing, and shipping mods with `hzmod`:
+
+### ⚡ Full Cycle in 4 Commands (Ciclo Rápido)
+```bash
+# 1. Create / Criar (scaffold a new mod project)
+hzmod new MyAwesomeMod --id my_awesome_mod --author "YourName" --template gameplay
+
+# 2. Compile & Install / Instalar (builds, packages, and deploys directly to user://Mods/)
+hzmod install ./my_awesome_mod
+
+# 3. Debug & Logs / Debugar (streams real-time in-game engine logs filtered for your mod)
+hzmod logs --mod my_awesome_mod --level INFO
+
+# 4. Release Build & Pack / Buildar (creates optimized .zip ready for distribution)
+hzmod pack ./my_awesome_mod --output ./dist/MyAwesomeMod_v1.0.0.zip
+```
+
+---
+
+### Step-by-Step Developer Workflows
+
+#### 🛠️ 1. Creating a New Mod (`hzmod new`)
+```bash
+# Gameplay mod (movement, stamina, combat hooks, custom items & synergies)
+hzmod new SuperSpeedster --id super_speedster --author "DevName" --template gameplay
+
+# Tools & HUD mod (chat commands with autocomplete, custom input actions, mod settings UI)
+hzmod new DevRadarHUD --id dev_radar_hud --author "DevName" --template tools
+```
+
+#### 🔍 2. Debugging & Testing (`hzmod build`, `install`, `logs`, `diag`)
+```bash
+# Compile with debug symbols and line-numbered error reports
+hzmod build ./my_awesome_mod --debug
+
+# Fast install into the local game folder (invalidates cache for hot-reloading)
+hzmod install ./my_awesome_mod
+
+# Stream live engine logs while playing
+hzmod logs --mod my_awesome_mod
+
+# Filter logs by errors only
+hzmod logs --level ERROR
+
+# Inspect engine diagnostics (installed archives, active settings, input bindings)
+hzmod diag
+```
+> [!TIP]
+> **Live Breakpoints in Visual Studio / VS Code / Rider:**
+> After running `hzmod install ./my_awesome_mod`, press **F5** in Godot Engine 4.7+ (.NET edition). In your IDE, use **Attach to Process** and select `HOTELZERO`. Breakpoints inside your `ModEntry.cs` or hooks will pause execution in real time!
+
+#### 📦 3. Building & Packaging for Release (`hzmod validate`, `pack`)
+```bash
+# 1. Validate manifest schema, HZML v1.0 license compliance, and SemVer
+hzmod validate ./my_awesome_mod
+
+# 2. Check if mod keeps achievements enabled or triggers the DangerIcon
+hzmod check-achievements ./my_awesome_mod
+
+# 3. Compile optimized release binaries
+hzmod build ./my_awesome_mod --release
+
+# 4. Create the final release .zip package for Steam Workshop or GitHub releases
+hzmod pack ./my_awesome_mod --output ./dist/MyAwesomeMod_v1.0.0.zip
+```
+
+---
+
+## 4. Command Reference
 
 | Command | Syntax | Description |
 |---|---|---|
