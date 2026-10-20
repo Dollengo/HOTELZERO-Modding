@@ -352,7 +352,7 @@ View GitHub Releases
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Archive Size</span>
-<span class="download-meta-val">~8.1 MB</span>
+<span class="download-meta-val">~8.7 MB</span>
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Target Engine</span>
@@ -374,8 +374,8 @@ The downloaded package is clean of any website source or git tracking files, and
 | :--- | :--- | :--- |
 | **CLI Toolkit** | \`tools/\` | Pre-compiled \`hzmod.exe\` (Win) & \`hzmod\` (Linux) ready to use. |
 | **Reference Assemblies** | \`lib/\` | \`HotelZero.ModAPI.dll\`, \`GodotSharp.dll\` for building C# mods. |
-| **ModAPI Source** | \`sdk/\` | \`HotelZero.ModAPI.csproj\` and interface definitions for IDE intellisense. |
-| **Sample Mods** | \`examples/\` | 3 complete working mods (Showcase, DevTools Demo, RetroHotel Cosmetic). |
+| **ModAPI Source & Scenes** | \`sdk/\` | \`HotelZero.ModAPI.csproj\`, interface definitions, and base scenes (\`elevator.tscn\`, \`interactable_icon.tscn\`). |
+| **Sample Mods** | \`examples/\` | 5 complete working mod kits (Showcase, DevTools Demo, RetroHotel Cosmetic, Hotel Expansion Kit, UI & Elevator Expansion Kit). |
 | **Offline Guides** | \`*.md\` | Full technical documentation and API reference for offline use. |
 | **License** | \`LICENSE_HZML.txt\` | Official HOTELZERO Modding License agreements and guidelines. |
 
@@ -412,7 +412,7 @@ Navigate to the [Getting Started Guide](${BASE_PATH}/getting-started/) to build 
 }
 
 function getExamplesPageContent() {
-  return `HOTELZERO includes three complete, officially maintained example mods in the \`examples/\` directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, and achievement classifications.
+  return `HOTELZERO includes five complete, officially maintained example mod kits in the \`examples/\` directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, procedural generation, UI extensions, and scene customization.
 
 ## 1. HOTELZERO Modding Showcase (\`modding_showcase\`)
 
@@ -452,9 +452,35 @@ A purely cosmetic visual enhancement mod showcasing camera post-processing, film
   - Multiple color grading palettes (Classic Hotel, Sepia 1984, Cold Corridor).
   - Strict \`cosmetic_only\` permission certification.
 
+## 4. Hotel Expansion Kit (\`hotel_expansion_kit\`) — v1.2.2
+
+Demonstrates scene overrides and procedural generation extensions introduced in SDK v1.2.2:
+
+- **Directory:** \`examples/HotelExpansionKit/\`
+- **Achievement Classification:** \`CompatibleContent\` (Visual & environmental expansion).
+- **5 Core Demonstrations:**
+  1. **Lobby Customization & Composition:** Modifying \`hotel.tscn\` nodes, dynamic decorative banners, lighting adjustments.
+  2. **Corridor Ambient Customization:** Enriching \`hotel_corridors.tscn\` with custom lighting, atmospheric fog, and wall sconces.
+  3. **Procedural Room Registration:** Registering custom \`CustomProceduralRoom\` definitions into the world generator via \`IModRoomService.RegisterRoom()\`, respecting floor ranges and selection weights.
+  4. **Outside Environment Override:** Replacing and customizing \`outside_enviroment.tscn\` with custom sky tint, terrain meshes, and vegetation.
+  5. **Main Menu Background Customization:** Overriding \`main_menu_bg.tscn\` with procedural 3D scenery without affecting the core UI.
+
+## 5. UI and Elevator Expansion Kit (\`ui_and_elevator_expansion_kit\`) — v1.2.2
+
+Demonstrates anti-tamper UI extensions, credits roll integration, and elevator reuse introduced in SDK v1.2.2:
+
+- **Directory:** \`examples/UIAndElevatorExpansionKit/\`
+- **Achievement Classification:** \`CompatibleContent\` (UI enhancement & asset variations).
+- **5 Core Demonstrations:**
+  6. **Main Menu Layout Customization:** Customizing main menu composition while strictly honoring the protected \`Menu/DollengoLogo\` credits button.
+  7. **Official Mod Credits Registration:** Registering mod author and contributor metadata into the game credits screen via \`IModCreditsService.RegisterCredit()\`.
+  8. **HUD, Pause Menu & Equipment Menu Extensions:** Listening to live telemetry via \`IModUiService.PlayerHudState\` and customizing in-game menus.
+  9. **In-Engine Elevator Instance Reuse:** Instantiating the official base \`elevator.tscn\` asset and binding arrival triggers via \`IModElevatorService\`.
+  10. **Elevator Visual Variations:** Modifying elevator cabin materials, lighting, floor indicators, and door models without extracting base game code.
+
 ## Testing Example Mods In-Game
 
-When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts all three example mods into your user data directory (\`user://Mods/\`). Open the Main Menu or Pause Menu, click **MODS**, and use the arrow button to inspect and tweak real-time settings for each mod!
+When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts example mods into your user data directory (\`user://Mods/\`). Open the Main Menu or Pause Menu, click **MODS**, and inspect or tweak real-time settings for each mod!
 `;
 }
 

@@ -1,0 +1,986 @@
+[gd_scene format=3 uid="uid://c36mwemwa15rw"]
+
+[ext_resource type="AudioStream" uid="uid://fev4aqeub41i" path="res://SFX/ElevatorAlarm.mp3" id="1_cyba6"]
+[ext_resource type="ArrayOccluder3D" uid="uid://h4ior71dbiar" path="res://Scenes/elevator_floor.occ" id="1_v7c3i"]
+[ext_resource type="AudioStream" uid="uid://dvbhtgu6ndqe4" path="res://SFX/EndRoundAlarm.mp3" id="2_7i85y"]
+[ext_resource type="ArrayOccluder3D" uid="uid://l3rs42k18cp5" path="res://Scenes/elevator_roof.occ" id="2_sa8xe"]
+[ext_resource type="FontFile" uid="uid://cdeqmflgdo410" path="res://Fonts/Elms_Sans/static/ElmsSans-Bold.ttf" id="3_1gjip"]
+[ext_resource type="ArrayOccluder3D" uid="uid://dxnwu51g6en7" path="res://Scenes/elevator_wall1.occ" id="3_bmvlq"]
+[ext_resource type="AudioStream" uid="uid://cy0js035gqj0s" path="res://SFX/ElevatorArrivedBell.MP3" id="3_sdfrh"]
+[ext_resource type="ArrayOccluder3D" uid="uid://bgarv2gnte4ul" path="res://Scenes/elevator_wall3.occ" id="4_r7x4b"]
+[ext_resource type="ArrayOccluder3D" uid="uid://bnn4bal2cg6fc" path="res://Scenes/elevator_wall2.occ" id="5_d1ymr"]
+[ext_resource type="AudioStream" uid="uid://dk37n87t7hrrm" path="res://Soundtracks/ElevatorMusic.MP3" id="5_i2rfo"]
+[ext_resource type="AudioStream" uid="uid://ddil20by13645" path="res://SFX/SlidingDoor.MP3" id="5_uble1"]
+[ext_resource type="AudioStream" uid="uid://d4e4pxi7o4p5e" path="res://SFX/BPress.MP3" id="6_0r1lu"]
+[ext_resource type="ArrayOccluder3D" uid="uid://d0hvdruwdnu1f" path="res://Scenes/elevator_wall4.occ" id="6_e57yb"]
+[ext_resource type="AudioStream" uid="uid://bd5ncrxgoovsi" path="res://SFX/ElevatorTransition.mp3" id="6_sopnf"]
+[ext_resource type="AudioStream" uid="uid://23v0plt8s8cf" path="res://SFX/BRelease.MP3" id="7_7ad3g"]
+[ext_resource type="ArrayOccluder3D" uid="uid://m08061leejju" path="res://Scenes/elevator_wall5.occ" id="7_18j26"]
+[ext_resource type="PackedScene" uid="uid://b4n4a77vgmqiv" path="res://Scenes/interactable_icon.tscn" id="7_i2rfo"]
+[ext_resource type="Material" uid="uid://bhgj8x7jp1y51" path="res://Shaders/mat_sign.tres" id="8_sopnf"]
+[ext_resource type="ArrayOccluder3D" uid="uid://d12e3l7rbmbf3" path="res://Scenes/elevator_wall6.occ" id="8_vr6rb"]
+[ext_resource type="ArrayOccluder3D" uid="uid://cwbrfus7js0ih" path="res://Scenes/elevator_door1.occ" id="9_682da"]
+[ext_resource type="ArrayOccluder3D" uid="uid://n2ix2iefr6e5" path="res://Scenes/elevator_door2.occ" id="10_xxncq"]
+[ext_resource type="AudioStream" uid="uid://ppgfklvjhvw1" path="res://SFX/LampBreaking.MP3" id="12_7ad3g"]
+[ext_resource type="Script" uid="uid://cbn147wkl0awb" path="res://addons/spatial_audio_3d/spatial_audio_3d.gd" id="ext_spatial_audio"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ip31b"]
+albedo_color = Color(0.1942226, 0.19422263, 0.1942226, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ip31b"]
+material = SubResource("StandardMaterial3D_ip31b")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cyba6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cyba6"]
+albedo_color = Color(0.1942226, 0.19422263, 0.1942226, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7i85y"]
+material = SubResource("StandardMaterial3D_cyba6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7i85y"]
+albedo_color = Color(0.1942226, 0.19422263, 0.1942226, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jd6vs"]
+material = SubResource("StandardMaterial3D_7i85y")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gjip"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sdfrh"]
+albedo_color = Color(0.1942226, 0.19422263, 0.1942226, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ehl1p"]
+material = SubResource("StandardMaterial3D_sdfrh")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ip31b"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ip31b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jd6vs"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cyba6"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7i85y"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jd6vs"]
+albedo_color = Color(0.70790124, 0.7079011, 0.7079011, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1gjip"]
+material = SubResource("StandardMaterial3D_jd6vs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0r1lu"]
+albedo_color = Color(0.48007554, 0.48007554, 0.48007554, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ad3g"]
+material = SubResource("StandardMaterial3D_0r1lu")
+size = Vector3(0.009887695, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sdfrh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u00w3"]
+albedo_color = Color(0.70790124, 0.7079011, 0.7079011, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dpvw3"]
+material = SubResource("StandardMaterial3D_u00w3")
+size = Vector3(0.007824219, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i2rfo"]
+size = Vector3(0.3602295, 0.81140137, 0.44921875)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i2rfo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sopnf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uble1"]
+material = SubResource("StandardMaterial3D_sopnf")
+
+[sub_resource type="Animation" id="Animation_i2rfo"]
+resource_name = "PressButton"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buttons/MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.469285, 0.8),
+"transitions": PackedFloat32Array(0.40612632, 0.45062542, 1),
+"update": 0,
+"values": [Vector3(-1.4738259, 2.1514373, 2.144179), Vector3(-1.4738259, 2.1514373, 2.1631844), Vector3(-1.4738259, 2.1514373, 2.144179)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ElevatorArrivedBell:playing")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.565508),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../ElevatorButtonPress:playing")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../ElevatorButtonRelease:playing")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.43333334),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_uble1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Buttons/MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.4738259, 2.1514373, 2.144179)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../ElevatorArrivedBell:playing")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../ElevatorButtonPress:playing")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../ElevatorButtonRelease:playing")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_terx2"]
+_data = {
+&"PressButton": SubResource("Animation_i2rfo"),
+&"RESET": SubResource("Animation_uble1")
+}
+
+[sub_resource type="Animation" id="Animation_7i85y"]
+resource_name = "Close"
+length = 0.0365
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("InteractArea/Door2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333334),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(-1.875, 0, 0), Vector3(-1, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea/Door1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.03333334),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(0.9, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea/Door1/MeshInstance3D2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_cyba6"]
+resource_name = "Open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("InteractArea/Door2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(-1, 0, 0), Vector3(-1.875, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea/Door1:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.9, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea/Door1/MeshInstance3D2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.17081416),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_ip31b"]
+length = 0.001
+step = 0.0333
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("InteractArea/Door2:position:z")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("InteractArea/Door2:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("InteractArea/Door2:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("InteractArea/Door1:position:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("InteractArea/Door1:position:y")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("InteractArea/Door1:position:x")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("InteractArea/Door2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1, 0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("InteractArea/Door1:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("InteractAreaButton/Buttons/MeshInstance3D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.4738259, 2.1514373, 2.144179)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("InteractArea/Door1/MeshInstance3D2:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7i85y"]
+_data = {
+&"Close": SubResource("Animation_7i85y"),
+&"Open": SubResource("Animation_cyba6"),
+&"RESET": SubResource("Animation_ip31b")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ehl1p"]
+size = Vector3(4.3077393, 4.017456, 2.5845947)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sdfrh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ad3g"]
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u00w3"]
+material = SubResource("StandardMaterial3D_7ad3g")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5t5vs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5t5vs"]
+albedo_color = Color(0, 0, 0, 1)
+metallic = 1.0
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_5t5vs"]
+material = SubResource("StandardMaterial3D_5t5vs")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5t5vs"]
+size = Vector3(1, 1.4541016, 0.46972656)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5t5vs"]
+
+[sub_resource type="Animation" id="Animation_0r1lu"]
+resource_name = "PressButton"
+length = 0.41
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ButtonMesh:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1.624505, 0.4204483, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0.0045278072), Vector3(0, 0, -0.0063328743), Vector3(0, 0, 0.0045278072)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ElevatorButtonPress:playing")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.16666667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ElevatorButtonRelease:playing")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_7ad3g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ButtonMesh:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0.0045278072)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ElevatorButtonPress:playing")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ElevatorButtonRelease:playing")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u00w3"]
+_data = {
+&"PressButton": SubResource("Animation_0r1lu"),
+&"RESET": SubResource("Animation_7ad3g")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kffko"]
+
+[node name="Elevator" type="Node3D" unique_id=1370195139]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1542476805]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1885164936]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+layers = 5
+mesh = SubResource("BoxMesh_ip31b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1844655164]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_cyba6")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Floor" unique_id=36713881]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+occluder = ExtResource("1_v7c3i")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Floor" unique_id=235076123]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+size = Vector3(1, 1, 1)
+
+[node name="Roof" type="StaticBody3D" parent="." unique_id=1710786002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Roof" unique_id=1807152460]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+size = Vector3(1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Roof" unique_id=292708581]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_7i85y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Roof" unique_id=402417125]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_cyba6")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Roof" unique_id=901335087]
+transform = Transform3D(4.5, 0, 0, 0, 0.1, 0, 0, 0, 4.5, 0, 0, 0)
+occluder = ExtResource("2_sa8xe")
+
+[node name="Wall1" type="StaticBody3D" parent="." unique_id=1598876432]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall1" unique_id=569243828]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+mesh = SubResource("BoxMesh_jd6vs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall1" unique_id=319248555]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+shape = SubResource("BoxShape3D_1gjip")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Wall1" unique_id=2093373771]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+occluder = ExtResource("3_bmvlq")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Wall1" unique_id=628688484]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+size = Vector3(1, 1, 1)
+
+[node name="Wall3" type="StaticBody3D" parent="." unique_id=1850429412]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall3" unique_id=845059629]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+mesh = SubResource("BoxMesh_jd6vs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall3" unique_id=830524877]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+shape = SubResource("BoxShape3D_1gjip")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Wall3" unique_id=59575104]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+occluder = ExtResource("4_r7x4b")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Wall3" unique_id=1531424364]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+size = Vector3(1, 1, 1)
+
+[node name="Wall2" type="StaticBody3D" parent="." unique_id=1270473720]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall2" unique_id=1623022656]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+mesh = SubResource("BoxMesh_jd6vs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall2" unique_id=519550783]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+shape = SubResource("BoxShape3D_1gjip")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Wall2" unique_id=987534544]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+occluder = ExtResource("5_d1ymr")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Wall2" unique_id=348857641]
+transform = Transform3D(4.5, 0, 0, 0, 4, 0, 0, 0, 0.1, 0, 2.05, -2.2)
+size = Vector3(1, 1, 1)
+
+[node name="Wall4" type="StaticBody3D" parent="." unique_id=1131808914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.51, 2.05, 2.2)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall4" unique_id=1186059102]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, -0.02510643, 0, 0)
+mesh = SubResource("BoxMesh_ehl1p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall4" unique_id=205565838]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, -0.02510643, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_ip31b")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Wall4" unique_id=907689564]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, -0.02510643, 0, 0)
+occluder = ExtResource("6_e57yb")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Wall4" unique_id=511703767]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, -0.02510643, 0, 0)
+size = Vector3(1, 1, 1)
+
+[node name="Wall5" type="StaticBody3D" parent="." unique_id=1400627999]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall5" unique_id=606710192]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, 1.5289199, 2.05, 2.2)
+mesh = SubResource("BoxMesh_ehl1p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall5" unique_id=1331028901]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, 1.5289199, 2.05, 2.2)
+shape = SubResource("BoxShape3D_ip31b")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Wall5" unique_id=1171735394]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, 1.5289199, 2.05, 2.2)
+occluder = ExtResource("7_18j26")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Wall5" unique_id=475169663]
+transform = Transform3D(1.25, 0, 0, 0, 4, 0, 0, 0, 0.1, 1.5289199, 2.05, 2.2)
+size = Vector3(1, 1, 1)
+
+[node name="Wall6" type="StaticBody3D" parent="." unique_id=947908876]
+transform = Transform3D(-4.371139e-08, -0.45, 0, 1, -1.9670125e-08, 0, 0, 0, 1, 0.9218979, 1.7233739, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall6" unique_id=1844150959]
+transform = Transform3D(1.5, 0, 0, 0, 4.155, 0, 0, 0, 0.1, 1.5, 2.0556061, 2.2)
+mesh = SubResource("BoxMesh_ehl1p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall6" unique_id=1861727902]
+transform = Transform3D(1.5, 0, 0, 0, 4.155, 0, 0, 0, 0.1, 1.5, 2.0556064, 2.2)
+shape = SubResource("BoxShape3D_jd6vs")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="Wall6" unique_id=1081898883]
+transform = Transform3D(1.5, 0, 0, 0, 4.155, 0, 0, 0, 0.1, 1.5, 2.0556064, 2.2)
+occluder = ExtResource("8_vr6rb")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Wall6" unique_id=1393660778]
+transform = Transform3D(1.5, 0, 0, 0, 4.155, 0, 0, 0, 0.1, 1.5, 2.0556064, 2.2)
+size = Vector3(1, 1, 1)
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=1232825144]
+collision_layer = 8192
+collision_mask = 16384
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="InteractArea" unique_id=886595938]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, 0.5, 1.2419457, 2.2)
+shape = SubResource("ConvexPolygonShape3D_cyba6")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="InteractArea" unique_id=117865609]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, -0.5, 1.2419457, 2.2)
+shape = SubResource("ConvexPolygonShape3D_7i85y")
+
+[node name="Door1" type="StaticBody3D" parent="InteractArea" unique_id=1480859146]
+collision_layer = 129
+collision_mask = 129
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="InteractArea/Door1" unique_id=960371925]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, 0.5, 1.2419457, 2.2)
+size = Vector3(1, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="InteractArea/Door1" unique_id=837903269]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, 0.5, 1.2419457, 2.2)
+mesh = SubResource("BoxMesh_1gjip")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="InteractArea/Door1" unique_id=569514448]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.07, 0.0049438477, 1.2419457, 2.2)
+mesh = SubResource("BoxMesh_7ad3g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea/Door1" unique_id=73736001]
+transform = Transform3D(1.095, 0, 0, 0, 2.725, 0, 0, 0, 0.165, 0.5, 1.2419457, 2.2)
+shape = SubResource("BoxShape3D_sdfrh")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="InteractArea/Door1" unique_id=1870120046]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, 0.5, 1.2419457, 2.2)
+occluder = ExtResource("9_682da")
+
+[node name="Door2" type="StaticBody3D" parent="InteractArea" unique_id=543410828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+collision_layer = 129
+collision_mask = 129
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="InteractArea/Door2" unique_id=589401182]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, 0.5, 1.2419457, 2.2)
+mesh = SubResource("BoxMesh_1gjip")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="InteractArea/Door2" unique_id=424625463]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.07, 0.99608785, 1.2419457, 2.2)
+mesh = SubResource("BoxMesh_dpvw3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea/Door2" unique_id=1515335387]
+transform = Transform3D(1.095, 0, 0, 0, 2.725, 0, 0, 0, 0.165, 0.5, 1.2419457, 2.2)
+shape = SubResource("BoxShape3D_sdfrh")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="InteractArea/Door2" unique_id=49251431]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, 0.5, 1.2419457, 2.2)
+occluder = ExtResource("10_xxncq")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="InteractArea/Door2" unique_id=1381938461]
+transform = Transform3D(1, 0, 0, 0, 2.5, 0, 0, 0, 0.05, 0.5, 1.2419457, 2.2)
+size = Vector3(1, 1, 1)
+
+[node name="InteractAreaButton" type="Area3D" parent="." unique_id=585621990]
+collision_layer = 8192
+collision_mask = 16384
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractAreaButton" unique_id=1779898256]
+transform = Transform3D(2.555, 0, 0, 0, 1.605, 0, 0, 0, 1, -1.5508217, 1.8459939, 1.920826)
+shape = SubResource("BoxShape3D_i2rfo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="InteractAreaButton" unique_id=178446361]
+transform = Transform3D(0.35, 0, 0, 0, 0.815, 0, 0, 0, 0.1, -1.5523654, 1.8471797, 2.1651137)
+mesh = SubResource("BoxMesh_i2rfo")
+
+[node name="Buttons" type="Node3D" parent="InteractAreaButton" unique_id=1435838236]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=566532336]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.4738259, 2.1514373, 2.144179)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=1410961378]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.6412418, 2.1514373, 2.144179)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=323641403]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.6412418, 1.9974794, 2.144179)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=2075257238]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.474, 1.997, 2.144)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=2112677137]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.474, 1.843, 2.144)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=1164721719]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.474, 1.689, 2.144)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=346907018]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.474, 1.535, 2.144)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=803821359]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.641, 1.843, 2.144)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=1027841324]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.641, 1.689, 2.144)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="InteractAreaButton/Buttons" unique_id=622909958]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.1, -1.641, 1.535, 2.144)
+mesh = SubResource("BoxMesh_uble1")
+skeleton = NodePath("../..")
+
+[node name="InteractableIcon" parent="InteractAreaButton" unique_id=688714347 instance=ExtResource("7_i2rfo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5667068, 1.7239531, 2.0455058)
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InteractAreaButton" unique_id=145230291]
+libraries/ = SubResource("AnimationLibrary_terx2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=111059269]
+libraries/ = SubResource("AnimationLibrary_7i85y")
+
+[node name="ActivateElevator" type="Area3D" parent="." unique_id=495635247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5199981, 0)
+collision_layer = 1024
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ActivateElevator" unique_id=1801937999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030334473, 0.4673462, -0.82489014)
+shape = SubResource("BoxShape3D_ehl1p")
+
+[node name="ElevatorAlarm" type="AudioStreamPlayer3D" parent="." unique_id=256600845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8492869, 0)
+stream = ExtResource("1_cyba6")
+volume_db = 1.0
+unit_size = 24.6
+max_db = 0.0
+max_distance = 2000.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="EndRoundAlarm" type="AudioStreamPlayer3D" parent="." unique_id=1459468286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3500388, 0)
+stream = ExtResource("2_7i85y")
+volume_db = 1.0
+max_distance = 2000.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="ElevatorArrivedBell" type="AudioStreamPlayer3D" parent="." unique_id=1424278675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0670938, 0)
+stream = ExtResource("3_sdfrh")
+volume_db = 5.0
+max_db = 5.0
+max_distance = 20.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="ElevatorSlidingDoor" type="AudioStreamPlayer3D" parent="." unique_id=772858336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5788708, 2.2358267)
+stream = ExtResource("5_uble1")
+volume_db = 4.0
+unit_size = 8.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="ElevatorButtonPress" type="AudioStreamPlayer3D" parent="." unique_id=1812122486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5579591, 1.9761565, 1.9757283)
+stream = ExtResource("6_0r1lu")
+volume_db = 3.0
+unit_size = 7.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="ElevatorButtonRelease" type="AudioStreamPlayer3D" parent="." unique_id=1969461090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5579591, 1.9761565, 1.9757283)
+stream = ExtResource("7_7ad3g")
+volume_db = 3.0
+unit_size = 7.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="ElevatorMusic" type="AudioStreamPlayer3D" parent="." unique_id=1637250379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6434648, 0)
+stream = ExtResource("5_i2rfo")
+volume_db = -15.0
+unit_size = 0.75
+max_db = 0.0
+max_distance = 20.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="ElevatorTransition" type="AudioStreamPlayer3D" parent="." unique_id=495706657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.741234, 0)
+stream = ExtResource("6_sopnf")
+volume_db = -5.0
+max_db = 0.0
+max_distance = 20.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="FloorPanel" type="Node3D" parent="." unique_id=1037366807]
+
+[node name="FloorLabel" type="Label3D" parent="FloorPanel" unique_id=241904336]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 2.8804734, 2.1166954)
+shaded = true
+text = "Lobby"
+font = ExtResource("3_1gjip")
+outline_size = 8
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FloorPanel" unique_id=70098833]
+transform = Transform3D(0.745, 0, 0, 0, 0.235, 0, 0, 0, 0.01, 0, 2.88, 2.1243758)
+layers = 5
+mesh = SubResource("BoxMesh_sdfrh")
+skeleton = NodePath("../..")
+surface_material_override/0 = ExtResource("8_sopnf")
+
+[node name="InteractableIcon" parent="." unique_id=344815904 instance=ExtResource("7_i2rfo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84263813, 2.2393527)
+visible = false
+
+[node name="MainLight" type="Node3D" parent="." unique_id=803599294]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, 3.9886522, 0)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MainLight" unique_id=898952083]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, 0, -0.41430473, 0)
+layers = 4
+mesh = SubResource("CylinderMesh_u00w3")
+skeleton = NodePath("../..")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="MainLight" unique_id=1616888400]
+transform = Transform3D(1, 0, 0, 0, 10, 0, 0, 0, 1, 0, -0.9250679, 0)
+shadow_enabled = true
+shadow_caster_mask = 4293918727
+omni_range = 5.16
+omni_attenuation = -0.27
+
+[node name="BreakLight" type="AudioStreamPlayer3D" parent="MainLight" unique_id=962619197]
+stream = ExtResource("12_7ad3g")
+
+[node name="Area3D" type="Area3D" parent="MainLight" unique_id=1202117195]
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainLight/Area3D" unique_id=1615274797]
+transform = Transform3D(1.1, 0, 0, 0, 0.752, 0, 0, 0, 1.1, 0, -0.41430283, 0)
+shape = SubResource("CylinderShape3D_5t5vs")
+
+[node name="InteractOutsideButton" type="Area3D" parent="." unique_id=1891218935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5559903, 1.6747162, 2.2622404)
+collision_layer = 8192
+collision_mask = 16384
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="InteractOutsideButton" unique_id=1869169806]
+transform = Transform3D(0.28, 0, 0, 0, 0.555, 0, 0, 0, 0.02, 0, 0, 0)
+mesh = SubResource("BoxMesh_5t5vs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractOutsideButton" unique_id=498000651]
+transform = Transform3D(0.67, 0, 0, 0, 0.64, 0, 0, 0, 0.63, 0, 0, 0.13622904)
+shape = SubResource("BoxShape3D_5t5vs")
+
+[node name="ButtonMesh" type="MeshInstance3D" parent="InteractOutsideButton" unique_id=1325720687]
+transform = Transform3D(0.1, 0, 0, 0, -8.7422775e-10, -0.1, 0, 0.02, -4.371139e-09, 0, 0, 0.0045278072)
+mesh = SubResource("CylinderMesh_5t5vs")
+
+[node name="InteractableIcon" parent="InteractOutsideButton" unique_id=1222630096 instance=ExtResource("7_i2rfo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.16725326)
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="InteractOutsideButton" unique_id=1735186494]
+libraries/ = SubResource("AnimationLibrary_u00w3")
+
+[node name="ElevatorButtonPress" type="AudioStreamPlayer3D" parent="InteractOutsideButton" unique_id=521488475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07496691)
+stream = ExtResource("6_0r1lu")
+volume_db = 3.0
+unit_size = 7.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="ElevatorButtonRelease" type="AudioStreamPlayer3D" parent="InteractOutsideButton" unique_id=254380058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07496691)
+stream = ExtResource("7_7ad3g")
+volume_db = 3.0
+unit_size = 7.0
+bus = &"SoundEffects"
+script = ExtResource("ext_spatial_audio")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1935504377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9454173, 0.45790303)
+collision_layer = 1024
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1623418449]
+transform = Transform3D(4.37, 0, 0, 0, 4.37, 0, 0, 0, 4.37, 0, 0, 0)
+shape = SubResource("BoxShape3D_kffko")

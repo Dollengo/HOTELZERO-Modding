@@ -119,6 +119,69 @@
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <hr>
 
+    <h2 id="v1-2-2-2026-10-19">
+      [v1.2.2] - 2026-10-19
+      <a href="#v1-2-2-2026-10-19" class="header-anchor" aria-label="Link to [v1.2.2] - 2026-10-19">#</a>
+    </h2>
+  
+    <h3 id="added">
+      Added
+      <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
+    </h3>
+  <ul>
+<li><strong>Official Mod Credits API (<code>IModCreditsService</code>)</strong>:<ul>
+<li><code>ModCreditEntry</code> data model capturing <code>ModId</code>, <code>ModName</code>, <code>Author</code>, <code>RoleOrDescription</code>, and <code>Contributors</code>.</li>
+<li>Registration methods <code>RegisterModCredit(ModCreditEntry)</code>, convenience overload, and <code>UnregisterModCredit</code>.</li>
+<li>Seamless automatic integration into the official HOTELZERO credits screen, appending a dedicated community contributors section.</li>
+</ul>
+</li>
+<li><strong>Elevator Customization &amp; Instance System (<code>IModElevatorService</code>)</strong>:<ul>
+<li>Reusable official base elevator scene (<code>res://Scenes/elevator.tscn</code>) made available in the SDK (<code>sdk/scenes/elevator.tscn</code>) as a public reusable asset (matching the <code>InteractableIcon</code> model).</li>
+<li>Instantiation via <code>CreateElevatorInstance(ElevatorVisualConfig)</code> and real-time styling with <code>CustomizeElevator</code>.</li>
+<li><code>ElevatorVisualConfig</code> allows fine-grained customization of wall, floor, door, and roof materials/colors, lighting colors and energy, music, and door sliding/arrival sound effects.</li>
+<li><code>RegisterElevatorVariation</code> for registering complete custom elevator variations.</li>
+<li><code>ConnectElevatorTrigger</code> allows binding custom map completion and transition callbacks without exposing private game loop scripts.</li>
+</ul>
+</li>
+<li><strong>Controlled Scene Overrides &amp; Customization Architecture (<code>IModSceneService</code>)</strong>:<ul>
+<li><code>ModAuthorizedScene</code> enum defining authorized base game scenes: <code>Lobby</code>, <code>Corridors</code>, <code>BaseRoom</code>, <code>OutsideEnvironment</code>, <code>MainMenuBackground</code>, <code>MainMenu</code>, <code>PauseMenu</code>, and <code>Elevator</code>.</li>
+<li>Controlled scene overrides via <code>RegisterSceneOverride</code> and <code>GetSceneOverride</code>.</li>
+<li>Post-instantiation scene customizer pipeline via <code>RegisterSceneCustomizer</code> and <code>ApplySceneCustomizers</code>, enabling mods to modify visual and spatial decoration while base game logic remains protected.</li>
+</ul>
+</li>
+<li><strong>Procedural Room Generation API (<code>IModRoomService</code>)</strong>:<ul>
+<li><code>CustomProceduralRoom</code> model supporting unique <code>RoomId</code>, <code>RoomScene</code>, <code>SelectionWeight</code>, <code>MinFloor</code>, <code>MaxFloor</code>, <code>CompatibleCorridorContexts</code>, and <code>OnRoomSpawned</code> lifecycle hooks.</li>
+<li>Full procedural integration in <code>HotelCorridors.cs</code> procedural room spawner (<code>SpawnRoomCustom</code>), allowing community rooms to generate seamlessly across singleplayer and multiplayer.</li>
+</ul>
+</li>
+<li><strong>Menu Customizers &amp; Safe Player Telemetry (<code>IModUiService</code>)</strong>:<ul>
+<li>Read-only player telemetry snapshot <code>PlayerHudState</code> providing <code>CurrentHealth</code>, <code>MaxHealth</code>, <code>CurrentMoney</code>, <code>CurrentFloor</code>, <code>IsAlive</code>, <code>CurrentAmmo</code>, <code>CurrentReserveAmmo</code>, etc., enabling rich custom HUD widgets without requiring base game internal player scripts.</li>
+<li>Dedicated menu customizer hooks: <code>RegisterMainMenuCustomizer</code>, <code>RegisterPauseMenuCustomizer</code>, and <code>RegisterEquipmentMenuCustomizer</code>.</li>
+</ul>
+</li>
+<li><strong>Anti-Tamper Protections</strong>:<ul>
+<li>Main Menu: The credits button <code>Menu/DollengoLogo</code> is actively monitored and protected; mods cannot remove, hide, disable, or unhook it even when replacing the main menu layout.</li>
+<li>Pause Menu: <code>Main/DangerIcon</code> (<code>TextureRect</code>) and <code>Main/DangerIcon/ModName</code> (<code>Label</code>) are actively protected and enforced whenever active mods disable achievements or alter game balance.</li>
+</ul>
+</li>
+<li><strong>New Official Example Suites (<code>examples/</code>)</strong>:<ul>
+<li><code>HotelExpansionKit</code>: Functional reference mod demonstrating Lobby customization, Corridor customization, Procedural room registration, Outside environment replacement, and Main menu background override.</li>
+<li><code>UIAndElevatorExpansionKit</code>: Functional reference mod demonstrating Main menu customization (preserving DollengoLogo), Mod credits registration, HUD widgets with telemetry, Equipment/Pause menu styling, and Elevator reuse/variations.</li>
+</ul>
+</li>
+</ul>
+
+    <h3 id="changed-amp-protected">
+      Changed &amp; Protected
+      <a href="#changed-amp-protected" class="header-anchor" aria-label="Link to Changed &amp; Protected">#</a>
+    </h3>
+  <ul>
+<li>Separated public modding interfaces from base game internal scripts: SDK now distributes clean public interfaces, reusable scene templates (<code>interactable_icon.tscn</code>, <code>elevator.tscn</code>), and pre-compiled <code>HotelZero.ModAPI.dll</code>.</li>
+<li>Outside environment in <code>Room.cs</code> now natively resolves mod overrides and applies registered customizers.</li>
+<li>Re-architected elevator handling in corridors and lobby to support custom visual variations while preserving core interaction safety.</li>
+</ul>
+<hr>
+
     <h2 id="v1-2-1-2026-10-18">
       [v1.2.1] - 2026-10-18
       <a href="#v1-2-1-2026-10-18" class="header-anchor" aria-label="Link to [v1.2.1] - 2026-10-18">#</a>
@@ -410,7 +473,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#v1-2-1-2026-10-18" class="toc-link ">[v1.2.1] - 2026-10-18</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-fixed" class="toc-link subheading">Changed & Fixed</a></li><li><a href="#v1-2-0-2026-10-17" class="toc-link ">[v1.2.0] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
+        <li><a href="#v1-2-2-2026-10-19" class="toc-link ">[v1.2.2] - 2026-10-19</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-protected" class="toc-link subheading">Changed & Protected</a></li><li><a href="#v1-2-1-2026-10-18" class="toc-link ">[v1.2.1] - 2026-10-18</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-fixed" class="toc-link subheading">Changed & Fixed</a></li><li><a href="#v1-2-0-2026-10-17" class="toc-link ">[v1.2.0] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
       </ul>
     </aside>
   </div>

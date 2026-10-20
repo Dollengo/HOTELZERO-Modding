@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Priority 3: Floors, Room Packs & Match Events Modding — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="Official technical documentation for HOTELZERO Modding.">
+  <meta name="description" content="- RoomId: Unique resource identifier preventing collisions.">
   <meta name="author" content="Dollengo">
   <meta property="og:title" content="Priority 3: Floors, Room Packs & Match Events Modding — HOTELZERO Modding">
-  <meta property="og:description" content="Official technical documentation for HOTELZERO Modding.">
+  <meta property="og:description" content="- RoomId: Unique resource identifier preventing collisions.">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -108,6 +108,8 @@
             <span class="current">Priority 3: Floors, Room Packs & Match Events Modding</span>
           </nav>
           <h1 class="article-title">Priority 3: Floors, Room Packs & Match Events Modding</h1>
+          
+          <p class="article-lead">- RoomId: Unique resource identifier preventing collisions.</p>
           
         </header>
 
@@ -266,6 +268,165 @@ context.Interactions.AttachInteractableIcon(
     radius: <span class="hljs-number">2.5f</span>
 );</code></pre>
     </div>
+  <hr>
+
+    <h2 id="5-procedural-room-registration-customproceduralroom">
+      5. Procedural Room Registration (<code>CustomProceduralRoom</code>)
+      <a href="#5-procedural-room-registration-customproceduralroom" class="header-anchor" aria-label="Link to 5. Procedural Room Registration (CustomProceduralRoom)">#</a>
+    </h2>
+  <p>In SDK v1.2.2, modders can directly inject custom room scenes into the base procedural generation system (<code>HotelCorridors.cs</code>) without modifying procedural source code:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> customRoom = <span class="hljs-keyword">new</span> CustomProceduralRoom
+{
+    RoomId = <span class="hljs-string">&quot;mod_secret_laboratory&quot;</span>,
+    ModId = context.Manifest.Id,
+    RoomScene = GD.Load&lt;PackedScene&gt;(<span class="hljs-string">&quot;res://Scenes/room.tscn&quot;</span>),
+    SelectionWeight = <span class="hljs-number">1.5f</span>,
+    MinFloor = <span class="hljs-number">2</span>,
+    MaxFloor = <span class="hljs-number">50</span>,
+    CompatibleCorridorContexts = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;Standard&quot;</span>, <span class="hljs-string">&quot;*&quot;</span> },
+    OnRoomSpawned = (roomInstance, floorNumber) =&gt;
+    {
+        context.Logger.Info(<span class="hljs-string">{{ARTICLE_CONTENT}}quot;Lab room generated on floor <span class="hljs-subst">{floorNumber}</span>!&quot;</span>);
+        <span class="hljs-comment">// Safely add props, clues, or custom hazards</span>
+    }
+};
+
+context.Rooms.RegisterProceduralRoom(customRoom);</code></pre>
+    </div>
+  
+    <h3 id="key-parameters">
+      Key Parameters:
+      <a href="#key-parameters" class="header-anchor" aria-label="Link to Key Parameters:">#</a>
+    </h3>
+  <ul>
+<li><code>RoomId</code>: Unique resource identifier preventing collisions.</li>
+<li><code>SelectionWeight</code>: Float weight determining relative spawn probability compared to base game rooms.</li>
+<li><code>MinFloor</code> / <code>MaxFloor</code>: Floor constraints controlling when the room begins and ceases to appear.</li>
+<li><code>CompatibleCorridorContexts</code>: Context tags for corridor matching (e.g. <code>&quot;Standard&quot;</code>, <code>&quot;Hospital&quot;</code>, or <code>&quot;*&quot;</code>).</li>
+<li><code>OnRoomSpawned</code>: Lifecycle action invoked immediately after procedural placement and door alignment.</li>
+</ul>
+<hr>
+
+    <h2 id="6-controlled-scene-customization-amp-overrides">
+      6. Controlled Scene Customization &amp; Overrides
+      <a href="#6-controlled-scene-customization-amp-overrides" class="header-anchor" aria-label="Link to 6. Controlled Scene Customization &amp; Overrides">#</a>
+    </h2>
+  <p>SDK v1.2.2 establishes a secure architecture where authorized scenes can be visually customized post-instantiation while internal game mechanics remain protected:</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead><tr>
+<th align="left">Authorized Scene</th>
+<th align="left">Path</th>
+<th align="left">Typical Customizations</th>
+</tr>
+</thead>
+        <tbody><tr>
+<td align="left"><strong><code>ModAuthorizedScene.Lobby</code></strong></td>
+<td align="left"><code>res://Scenes/hotel.tscn</code></td>
+<td align="left">Amber lighting, welcome counters, decorative furniture</td>
+</tr>
+<tr>
+<td align="left"><strong><code>ModAuthorizedScene.Corridors</code></strong></td>
+<td align="left"><code>res://Scenes/hotel_corridors.tscn</code></td>
+<td align="left">Navigation lighting, atmospheric fog, posters, flickering bulbs</td>
+</tr>
+<tr>
+<td align="left"><strong><code>ModAuthorizedScene.BaseRoom</code></strong></td>
+<td align="left"><code>res://Scenes/room.tscn</code></td>
+<td align="left">Interior wall materials, bed/desk variations, clutter</td>
+</tr>
+<tr>
+<td align="left"><strong><code>ModAuthorizedScene.OutsideEnvironment</code></strong></td>
+<td align="left"><code>res://Scenes/outside_enviroment.tscn</code></td>
+<td align="left">Weather effects, exterior moonlighting, window vistas</td>
+</tr>
+<tr>
+<td align="left"><strong><code>ModAuthorizedScene.MainMenuBackground</code></strong></td>
+<td align="left"><code>res://Scenes/main_menu_bg.tscn</code></td>
+<td align="left">Background neon lighting, vehicle models, street props</td>
+</tr>
+</tbody>
+      </table>
+    </div>
+  
+    <h3 id="example-customizing-the-lobby-and-corridors">
+      Example: Customizing the Lobby and Corridors
+      <a href="#example-customizing-the-lobby-and-corridors" class="header-anchor" aria-label="Link to Example: Customizing the Lobby and Corridors">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp">context.Scenes.RegisterSceneCustomizer(ModAuthorizedScene.Lobby, lobbyRoot =&gt;
+{
+    <span class="hljs-keyword">var</span> lamps = lobbyRoot.GetNodeOrNull&lt;Node3D&gt;(<span class="hljs-string">&quot;Enviroment/Lamps&quot;</span>);
+    <span class="hljs-comment">// Restyle lighting without touching base game elevator or round timers</span>
+});
+
+context.Scenes.RegisterSceneCustomizer(ModAuthorizedScene.Corridors, corridorsRoot =&gt;
+{
+    <span class="hljs-comment">// Restyle corridor decor post-instantiation</span>
+});</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="7-official-elevator-reuse-amp-visual-variations-imodelevatorservice">
+      7. Official Elevator Reuse &amp; Visual Variations (<code>IModElevatorService</code>)
+      <a href="#7-official-elevator-reuse-amp-visual-variations-imodelevatorservice" class="header-anchor" aria-label="Link to 7. Official Elevator Reuse &amp; Visual Variations (IModElevatorService)">#</a>
+    </h2>
+  <p>The official elevator (<code>res://Scenes/elevator.tscn</code>, provided in <code>sdk/scenes/elevator.tscn</code>) is available as a public reusable asset:</p>
+
+    <h3 id="7-1-instantiating-the-base-elevator">
+      7.1. Instantiating the Base Elevator
+      <a href="#7-1-instantiating-the-base-elevator" class="header-anchor" aria-label="Link to 7.1. Instantiating the Base Elevator">#</a>
+    </h3>
+  
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> elevator = context.Elevators.CreateElevatorInstance();
+context.Elevators.ConnectElevatorTrigger(elevator, onActivated: () =&gt;
+{
+    context.Logger.Info(<span class="hljs-string">&quot;Elevator activated in custom level!&quot;</span>);
+});</code></pre>
+    </div>
+  
+    <h3 id="7-2-themed-visual-variations">
+      7.2. Themed Visual Variations
+      <a href="#7-2-themed-visual-variations" class="header-anchor" aria-label="Link to 7.2. Themed Visual Variations">#</a>
+    </h3>
+  <p>Modders can customize wall, floor, door, and roof materials/colors, lights, and soundtracks without touching private scripts:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> neonConfig = <span class="hljs-keyword">new</span> ElevatorVisualConfig
+{
+    WallColor = <span class="hljs-keyword">new</span> Color(<span class="hljs-number">0.1f</span>, <span class="hljs-number">0.12f</span>, <span class="hljs-number">0.18f</span>),
+    DoorColor = <span class="hljs-keyword">new</span> Color(<span class="hljs-number">0.15f</span>, <span class="hljs-number">0.18f</span>, <span class="hljs-number">0.25f</span>),
+    LightColor = <span class="hljs-keyword">new</span> Color(<span class="hljs-number">0.2f</span>, <span class="hljs-number">0.85f</span>, <span class="hljs-number">1.0f</span>),
+    LightEnergy = <span class="hljs-number">1.4f</span>,
+    CustomDecorator = root =&gt;
+    {
+        <span class="hljs-comment">// Add custom neon sign</span>
+    }
+};
+
+<span class="hljs-keyword">var</span> themedElevator = context.Elevators.CreateElevatorInstance(neonConfig);</code></pre>
+    </div>
   
         </div>
 
@@ -290,7 +451,7 @@ context.Interactions.AttachInteractableIcon(
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#1-themed-floor-packs" class="toc-link ">1. Themed Floor Packs</a></li><li><a href="#registering-a-custom-floor-pack" class="toc-link subheading">Registering a Custom Floor Pack</a></li><li><a href="#2-traps-puzzle-rooms" class="toc-link ">2. Traps & Puzzle Rooms</a></li><li><a href="#3-dynamic-floor-match-events" class="toc-link ">3. Dynamic Floor Match Events</a></li><li><a href="#4-interactive-terminals-characters-attachinteractableicon" class="toc-link ">4. Interactive Terminals & Characters (AttachInteractableIcon)</a></li>
+        <li><a href="#1-themed-floor-packs" class="toc-link ">1. Themed Floor Packs</a></li><li><a href="#registering-a-custom-floor-pack" class="toc-link subheading">Registering a Custom Floor Pack</a></li><li><a href="#2-traps-puzzle-rooms" class="toc-link ">2. Traps & Puzzle Rooms</a></li><li><a href="#3-dynamic-floor-match-events" class="toc-link ">3. Dynamic Floor Match Events</a></li><li><a href="#4-interactive-terminals-characters-attachinteractableicon" class="toc-link ">4. Interactive Terminals & Characters (AttachInteractableIcon)</a></li><li><a href="#5-procedural-room-registration-customproceduralroom" class="toc-link ">5. Procedural Room Registration (CustomProceduralRoom)</a></li><li><a href="#key-parameters" class="toc-link subheading">Key Parameters:</a></li><li><a href="#6-controlled-scene-customization-overrides" class="toc-link ">6. Controlled Scene Customization & Overrides</a></li><li><a href="#example-customizing-the-lobby-and-corridors" class="toc-link subheading">Example: Customizing the Lobby and Corridors</a></li><li><a href="#7-official-elevator-reuse-visual-variations-imodelevatorservice" class="toc-link ">7. Official Elevator Reuse & Visual Variations (IModElevatorService)</a></li><li><a href="#7-1-instantiating-the-base-elevator" class="toc-link subheading">7.1. Instantiating the Base Elevator</a></li><li><a href="#7-2-themed-visual-variations" class="toc-link subheading">7.2. Themed Visual Variations</a></li>
       </ul>
     </aside>
   </div>

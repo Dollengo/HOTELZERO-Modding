@@ -176,6 +176,9 @@
 <li><code>IModUiService UI { get; }</code>: <strong>[Priority 6]</strong> Custom HUD overlays, indicators, camera configurations, and crosshairs.</li>
 <li><code>IModAudioService Audio { get; }</code>: <strong>[Priority 7]</strong> Spatial 3D audio, ambient sound cues, and horror/terror jumpscare triggers.</li>
 <li><code>IModMultiplayerService Multiplayer { get; }</code>: <strong>[Priority 8]</strong> Synchronized multiplayer packet channels and state replication.</li>
+<li><code>IModCreditsService Credits { get; }</code>: Official community attribution and credits screen registration.</li>
+<li><code>IModElevatorService Elevators { get; }</code>: Base elevator instantiation, visual customization, variations, and trigger integration.</li>
+<li><code>IModSceneService Scenes { get; }</code>: Controlled scene overrides, secret rooms, and post-instantiation scene customizers.</li>
 <li><code>IModOptimizationService Optimization { get; }</code>: Performance culling, entity LOD, dynamic shadows, and AI tick rate throttling.</li>
 <li><code>IModGraphicsService Graphics { get; }</code>: Shaders, post-processing profiles, and base game texture/sprite overrides.</li>
 <li><code>IModInteractionService Interactions { get; }</code>: 3D interactables and first-class native <code>AttachInteractableIcon</code> integration.</li>
@@ -669,6 +672,196 @@ context.Npcs.RegisterNpc(<span class="hljs-keyword">new</span> ModNpcDefinition
     <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SyncMissionProgress</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> missionId, <span class="hljs-built_in">int</span> progress, MissionStatus status</span>)</span>;
 }</code></pre>
     </div>
+  <hr>
+
+    <h2 id="13-official-mod-credits-api-imodcreditsservice">
+      13. Official Mod Credits API (<code>IModCreditsService</code>)
+      <a href="#13-official-mod-credits-api-imodcreditsservice" class="header-anchor" aria-label="Link to 13. Official Mod Credits API (IModCreditsService)">#</a>
+    </h2>
+  <p>Allows mod authors to register attribution metadata automatically appended to the game&#39;s official Credits roll accessible from the Main Menu.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ModCreditEntry</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModName { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Author { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> RoleOrDescription { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> List&lt;<span class="hljs-built_in">string</span>&gt; Contributors { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-keyword">new</span>();
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModCreditsService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterModCredit</span>(<span class="hljs-params">ModCreditEntry credit</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterModCredit</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modName, <span class="hljs-built_in">string</span> author, <span class="hljs-built_in">string</span> roleOrDescription = <span class="hljs-string">&quot;&quot;</span>, IEnumerable&lt;<span class="hljs-built_in">string</span>&gt; contributors = <span class="hljs-literal">null</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterModCredit</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+    <span class="hljs-function">IReadOnlyList&lt;ModCreditEntry&gt; <span class="hljs-title">GetAllModCredits</span>()</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="14-elevator-system-amp-themed-variations-imodelevatorservice">
+      14. Elevator System &amp; Themed Variations (<code>IModElevatorService</code>)
+      <a href="#14-elevator-system-amp-themed-variations-imodelevatorservice" class="header-anchor" aria-label="Link to 14. Elevator System &amp; Themed Variations (IModElevatorService)">#</a>
+    </h2>
+  <p>The official base elevator scene (<code>res://Scenes/elevator.tscn</code>, mirrored in <code>sdk/scenes/elevator.tscn</code>) is available as a public reusable asset. Mods can instantiate, customize visual styling, and connect triggers without accessing base game internal scripts.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ElevatorVisualConfig</span>
+{
+    <span class="hljs-keyword">public</span> Material WallMaterial { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Color? WallColor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Material DoorMaterial { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Color? DoorColor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Material FloorMaterial { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Color? FloorColor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Material RoofMaterial { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Color? RoofColor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Color? LightColor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span>? LightEnergy { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> AudioStream ElevatorMusic { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> AudioStream DoorSlidingSound { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> AudioStream ArrivalBellSound { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Action&lt;Node3D&gt; CustomDecorator { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModElevatorService</span>
+{
+    <span class="hljs-function">Node3D <span class="hljs-title">CreateElevatorInstance</span>(<span class="hljs-params">ElevatorVisualConfig visualConfig = <span class="hljs-literal">null</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">CustomizeElevator</span>(<span class="hljs-params">Node3D elevatorNode, ElevatorVisualConfig visualConfig</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterElevatorVariation</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> variationId, PackedScene elevatorScene, <span class="hljs-built_in">string</span> modId = <span class="hljs-string">&quot;&quot;</span></span>)</span>;
+    <span class="hljs-function">PackedScene <span class="hljs-title">GetElevatorScene</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> variationId = <span class="hljs-string">&quot;&quot;</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ConnectElevatorTrigger</span>(<span class="hljs-params">Node3D elevatorNode, Action onActivated, Action&lt;CharacterBody3D&gt; onPlayerEntered = <span class="hljs-literal">null</span></span>)</span>;
+    <span class="hljs-function">IReadOnlyList&lt;<span class="hljs-built_in">string</span>&gt; <span class="hljs-title">GetAllVariationIds</span>()</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterAllForMod</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="15-controlled-scene-overrides-amp-customization-imodsceneservice">
+      15. Controlled Scene Overrides &amp; Customization (<code>IModSceneService</code>)
+      <a href="#15-controlled-scene-overrides-amp-customization-imodsceneservice" class="header-anchor" aria-label="Link to 15. Controlled Scene Overrides &amp; Customization (IModSceneService)">#</a>
+    </h2>
+  <p>Permits controlled replacement or post-instantiation customization of authorized game scenes while protecting original internal scripts.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-built_in">enum</span> ModAuthorizedScene
+{
+    Lobby,              <span class="hljs-comment">// &quot;res://Scenes/hotel.tscn&quot;</span>
+    Corridors,          <span class="hljs-comment">// &quot;res://Scenes/hotel_corridors.tscn&quot;</span>
+    BaseRoom,           <span class="hljs-comment">// &quot;res://Scenes/room.tscn&quot;</span>
+    OutsideEnvironment, <span class="hljs-comment">// &quot;res://Scenes/outside_enviroment.tscn&quot;</span>
+    MainMenuBackground, <span class="hljs-comment">// &quot;res://Scenes/main_menu_bg.tscn&quot;</span>
+    MainMenu,           <span class="hljs-comment">// &quot;res://Scenes/main_menu.tscn&quot;</span>
+    PauseMenu,          <span class="hljs-comment">// &quot;res://Scenes/pause_menu.tscn&quot;</span>
+    Elevator            <span class="hljs-comment">// &quot;res://Scenes/elevator.tscn&quot;</span>
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModSceneService</span>
+{
+    <span class="hljs-comment">// Controlled scene overrides</span>
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSceneOverride</span>(<span class="hljs-params">ModAuthorizedScene sceneType, PackedScene customScene, <span class="hljs-built_in">string</span> modId = <span class="hljs-string">&quot;&quot;</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSceneOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> targetScenePath, PackedScene customScene, <span class="hljs-built_in">string</span> modId = <span class="hljs-string">&quot;&quot;</span></span>)</span>;
+    <span class="hljs-function">PackedScene <span class="hljs-title">GetSceneOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> targetScenePath</span>)</span>;
+    <span class="hljs-function">PackedScene <span class="hljs-title">GetSceneOverride</span>(<span class="hljs-params">ModAuthorizedScene sceneType</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">HasSceneOverride</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> targetScenePath</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">HasSceneOverride</span>(<span class="hljs-params">ModAuthorizedScene sceneType</span>)</span>;
+
+    <span class="hljs-comment">// Post-instantiation visual and spatial customizers</span>
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSceneCustomizer</span>(<span class="hljs-params">ModAuthorizedScene sceneType, Action&lt;Node&gt; onSceneInstantiated, <span class="hljs-built_in">string</span> modId = <span class="hljs-string">&quot;&quot;</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSceneCustomizer</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> targetScenePath, Action&lt;Node&gt; onSceneInstantiated, <span class="hljs-built_in">string</span> modId = <span class="hljs-string">&quot;&quot;</span></span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ApplySceneCustomizers</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> scenePath, Node rootNode</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ApplySceneCustomizers</span>(<span class="hljs-params">ModAuthorizedScene sceneType, Node rootNode</span>)</span>;
+
+    <span class="hljs-function"><span class="hljs-built_in">string</span> <span class="hljs-title">GetAuthorizedScenePath</span>(<span class="hljs-params">ModAuthorizedScene sceneType</span>)</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="16-procedural-room-generation-api-imodroomservice">
+      16. Procedural Room Generation API (<code>IModRoomService</code>)
+      <a href="#16-procedural-room-generation-api-imodroomservice" class="header-anchor" aria-label="Link to 16. Procedural Room Generation API (IModRoomService)">#</a>
+    </h2>
+  <p>Allows registering new custom room scenes into the procedural generator with floor ranges, selection weights, and context compatibility.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">CustomProceduralRoom</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> RoomId { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> ModId { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> PackedScene RoomScene { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> RelativeScenePath { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> SelectionWeight { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">1.0f</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> MinFloor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> MaxFloor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">999</span>;
+    <span class="hljs-keyword">public</span> List&lt;<span class="hljs-built_in">string</span>&gt; CompatibleCorridorContexts { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-keyword">new</span>() { <span class="hljs-string">&quot;Standard&quot;</span>, <span class="hljs-string">&quot;Corridor&quot;</span>, <span class="hljs-string">&quot;*&quot;</span> };
+    <span class="hljs-keyword">public</span> Action&lt;Node3D, <span class="hljs-built_in">int</span>&gt; OnRoomSpawned { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModRoomService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterProceduralRoom</span>(<span class="hljs-params">CustomProceduralRoom room</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterProceduralRoom</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> roomId</span>)</span>;
+    <span class="hljs-function">IReadOnlyList&lt;CustomProceduralRoom&gt; <span class="hljs-title">GetAllProceduralRooms</span>()</span>;
+    <span class="hljs-function">CustomProceduralRoom <span class="hljs-title">SelectProceduralRoom</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> floorNumber, <span class="hljs-built_in">string</span> corridorContext = <span class="hljs-string">&quot;Standard&quot;</span>, RandomNumberGenerator rng = <span class="hljs-literal">null</span></span>)</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="17-ui-customizers-menus-amp-safe-player-telemetry-imoduiservice">
+      17. UI Customizers, Menus &amp; Safe Player Telemetry (<code>IModUiService</code>)
+      <a href="#17-ui-customizers-menus-amp-safe-player-telemetry-imoduiservice" class="header-anchor" aria-label="Link to 17. UI Customizers, Menus &amp; Safe Player Telemetry (IModUiService)">#</a>
+    </h2>
+  <p>Exposes safe read-only player telemetry and official extension hooks for menus while preserving anti-tamper protections.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">PlayerHudState</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> CurrentHealth { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">100</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> MaxHealth { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">100</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> CurrentAmmo { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> CurrentReserveAmmo { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> CurrentPockets { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> CurrentMoney { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> CurrentFloor { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> CurrentWeaponName { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> IsAlive { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-literal">true</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">bool</span> IsInElevator { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-literal">false</span>;
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModUiService</span>
+{
+    <span class="hljs-function">PlayerHudState <span class="hljs-title">GetPlayerHudState</span>()</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterMainMenuCustomizer</span>(<span class="hljs-params">Action&lt;Control&gt; customizer</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterPauseMenuCustomizer</span>(<span class="hljs-params">Action&lt;Control&gt; customizer</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterEquipmentMenuCustomizer</span>(<span class="hljs-params">Action&lt;Control&gt; customizer</span>)</span>;
+
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ApplyMainMenuCustomizers</span>(<span class="hljs-params">Control mainMenuNode</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ApplyPauseMenuCustomizers</span>(<span class="hljs-params">Control pauseMenuNode</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ApplyEquipmentMenuCustomizers</span>(<span class="hljs-params">Control equipmentMenuNode</span>)</span>;
+}</code></pre>
+    </div>
   
         </div>
 
@@ -693,7 +886,7 @@ context.Npcs.RegisterNpc(<span class="hljs-keyword">new</span> ModNpcDefinition
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li><li><a href="#7-interaction-system-imodinteractionservice" class="toc-link ">7. Interaction System (IModInteractionService)</a></li><li><a href="#example-interactive-secret-console" class="toc-link subheading">Example: Interactive Secret Console</a></li><li><a href="#8-interactable-scenes-npcs-text-panels-imodnpcservice" class="toc-link ">8. Interactable Scenes, NPCs & Text Panels (IModNpcService)</a></li><li><a href="#example-interactable-scene-dialogue-npc" class="toc-link subheading">Example: Interactable Scene / Dialogue NPC</a></li><li><a href="#9-scenes-transitions-secret-rooms-imodsceneservice" class="toc-link ">9. Scenes, Transitions & Secret Rooms (IModSceneService)</a></li><li><a href="#10-3d-entity-node-factory-imodentityservice" class="toc-link ">10. 3D Entity & Node Factory (IModEntityService)</a></li><li><a href="#11-custom-weapons-combat-mechanics-imodweaponservice" class="toc-link ">11. Custom Weapons & Combat Mechanics (IModWeaponService)</a></li><li><a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="toc-link ">12. Multiplayer Modding Architecture (IModMultiplayerService)</a></li>
+        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li><li><a href="#7-interaction-system-imodinteractionservice" class="toc-link ">7. Interaction System (IModInteractionService)</a></li><li><a href="#example-interactive-secret-console" class="toc-link subheading">Example: Interactive Secret Console</a></li><li><a href="#8-interactable-scenes-npcs-text-panels-imodnpcservice" class="toc-link ">8. Interactable Scenes, NPCs & Text Panels (IModNpcService)</a></li><li><a href="#example-interactable-scene-dialogue-npc" class="toc-link subheading">Example: Interactable Scene / Dialogue NPC</a></li><li><a href="#9-scenes-transitions-secret-rooms-imodsceneservice" class="toc-link ">9. Scenes, Transitions & Secret Rooms (IModSceneService)</a></li><li><a href="#10-3d-entity-node-factory-imodentityservice" class="toc-link ">10. 3D Entity & Node Factory (IModEntityService)</a></li><li><a href="#11-custom-weapons-combat-mechanics-imodweaponservice" class="toc-link ">11. Custom Weapons & Combat Mechanics (IModWeaponService)</a></li><li><a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="toc-link ">12. Multiplayer Modding Architecture (IModMultiplayerService)</a></li><li><a href="#13-official-mod-credits-api-imodcreditsservice" class="toc-link ">13. Official Mod Credits API (IModCreditsService)</a></li><li><a href="#14-elevator-system-themed-variations-imodelevatorservice" class="toc-link ">14. Elevator System & Themed Variations (IModElevatorService)</a></li><li><a href="#15-controlled-scene-overrides-customization-imodsceneservice" class="toc-link ">15. Controlled Scene Overrides & Customization (IModSceneService)</a></li><li><a href="#16-procedural-room-generation-api-imodroomservice" class="toc-link ">16. Procedural Room Generation API (IModRoomService)</a></li><li><a href="#17-ui-customizers-menus-safe-player-telemetry-imoduiservice" class="toc-link ">17. UI Customizers, Menus & Safe Player Telemetry (IModUiService)</a></li>
       </ul>
     </aside>
   </div>
