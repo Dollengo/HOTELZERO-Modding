@@ -309,7 +309,7 @@ function getSdkVersion() {
     const match = content.match(/##\s*\[v?([0-9]+\.[0-9]+\.[0-9]+)\]/);
     if (match) return match[1];
   } catch (e) {}
-  return '1.2.0';
+  return '1.2.2';
 }
 
 function getDownloadPageContent() {

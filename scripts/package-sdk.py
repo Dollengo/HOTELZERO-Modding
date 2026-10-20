@@ -65,7 +65,7 @@ def detect_version(source_dir, repo_dir):
         except Exception:
             pass
 
-    return '1.2.1'
+    return '1.2.2'
 
 def package_from_directory(source_dir, target_zip_path):
     included_count = 0
