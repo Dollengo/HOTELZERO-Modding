@@ -51,6 +51,9 @@ namespace HotelZero.Modding
 - `IModUiService UI { get; }`: **[Priority 6]** Custom HUD overlays, indicators, camera configurations, and crosshairs.
 - `IModAudioService Audio { get; }`: **[Priority 7]** Spatial 3D audio, ambient sound cues, and horror/terror jumpscare triggers.
 - `IModMultiplayerService Multiplayer { get; }`: **[Priority 8]** Synchronized multiplayer packet channels and state replication.
+- `IModCreditsService Credits { get; }`: Official community attribution and credits screen registration.
+- `IModElevatorService Elevators { get; }`: Base elevator instantiation, visual customization, variations, and trigger integration.
+- `IModSceneService Scenes { get; }`: Controlled scene overrides, secret rooms, and post-instantiation scene customizers.
 - `IModOptimizationService Optimization { get; }`: Performance culling, entity LOD, dynamic shadows, and AI tick rate throttling.
 - `IModGraphicsService Graphics { get; }`: Shaders, post-processing profiles, and base game texture/sprite overrides.
 - `IModInteractionService Interactions { get; }`: 3D interactables and first-class native `AttachInteractableIcon` integration.
@@ -429,5 +432,171 @@ public interface IModMultiplayerService
     void SyncMissionProgress(string missionId, int progress, MissionStatus status);
 }
 ```
+
+---
+
+## 13. Official Mod Credits API (`IModCreditsService`)
+
+Allows mod authors to register attribution metadata automatically appended to the game's official Credits roll accessible from the Main Menu.
+
+```csharp
+public class ModCreditEntry
+{
+    public string ModId { get; set; } = string.Empty;
+    public string ModName { get; set; } = string.Empty;
+    public string Author { get; set; } = string.Empty;
+    public string RoleOrDescription { get; set; } = string.Empty;
+    public List<string> Contributors { get; set; } = new();
+}
+
+public interface IModCreditsService
+{
+    void RegisterModCredit(ModCreditEntry credit);
+    void RegisterModCredit(string modName, string author, string roleOrDescription = "", IEnumerable<string> contributors = null);
+    void UnregisterModCredit(string modId);
+    IReadOnlyList<ModCreditEntry> GetAllModCredits();
+}
+```
+
+---
+
+## 14. Elevator System & Themed Variations (`IModElevatorService`)
+
+The official base elevator scene (`res://Scenes/elevator.tscn`, mirrored in `sdk/scenes/elevator.tscn`) is available as a public reusable asset. Mods can instantiate, customize visual styling, and connect triggers without accessing base game internal scripts.
+
+```csharp
+public class ElevatorVisualConfig
+{
+    public Material WallMaterial { get; set; }
+    public Color? WallColor { get; set; }
+    public Material DoorMaterial { get; set; }
+    public Color? DoorColor { get; set; }
+    public Material FloorMaterial { get; set; }
+    public Color? FloorColor { get; set; }
+    public Material RoofMaterial { get; set; }
+    public Color? RoofColor { get; set; }
+    public Color? LightColor { get; set; }
+    public float? LightEnergy { get; set; }
+    public AudioStream ElevatorMusic { get; set; }
+    public AudioStream DoorSlidingSound { get; set; }
+    public AudioStream ArrivalBellSound { get; set; }
+    public Action<Node3D> CustomDecorator { get; set; }
+}
+
+public interface IModElevatorService
+{
+    Node3D CreateElevatorInstance(ElevatorVisualConfig visualConfig = null);
+    void CustomizeElevator(Node3D elevatorNode, ElevatorVisualConfig visualConfig);
+    void RegisterElevatorVariation(string variationId, PackedScene elevatorScene, string modId = "");
+    PackedScene GetElevatorScene(string variationId = "");
+    void ConnectElevatorTrigger(Node3D elevatorNode, Action onActivated, Action<CharacterBody3D> onPlayerEntered = null);
+    IReadOnlyList<string> GetAllVariationIds();
+    void UnregisterAllForMod(string modId);
+}
+```
+
+---
+
+## 15. Controlled Scene Overrides & Customization (`IModSceneService`)
+
+Permits controlled replacement or post-instantiation customization of authorized game scenes while protecting original internal scripts.
+
+```csharp
+public enum ModAuthorizedScene
+{
+    Lobby,              // "res://Scenes/hotel.tscn"
+    Corridors,          // "res://Scenes/hotel_corridors.tscn"
+    BaseRoom,           // "res://Scenes/room.tscn"
+    OutsideEnvironment, // "res://Scenes/outside_enviroment.tscn"
+    MainMenuBackground, // "res://Scenes/main_menu_bg.tscn"
+    MainMenu,           // "res://Scenes/main_menu.tscn"
+    PauseMenu,          // "res://Scenes/pause_menu.tscn"
+    Elevator            // "res://Scenes/elevator.tscn"
+}
+
+public interface IModSceneService
+{
+    // Controlled scene overrides
+    void RegisterSceneOverride(ModAuthorizedScene sceneType, PackedScene customScene, string modId = "");
+    void RegisterSceneOverride(string targetScenePath, PackedScene customScene, string modId = "");
+    PackedScene GetSceneOverride(string targetScenePath);
+    PackedScene GetSceneOverride(ModAuthorizedScene sceneType);
+    bool HasSceneOverride(string targetScenePath);
+    bool HasSceneOverride(ModAuthorizedScene sceneType);
+
+    // Post-instantiation visual and spatial customizers
+    void RegisterSceneCustomizer(ModAuthorizedScene sceneType, Action<Node> onSceneInstantiated, string modId = "");
+    void RegisterSceneCustomizer(string targetScenePath, Action<Node> onSceneInstantiated, string modId = "");
+    void ApplySceneCustomizers(string scenePath, Node rootNode);
+    void ApplySceneCustomizers(ModAuthorizedScene sceneType, Node rootNode);
+
+    string GetAuthorizedScenePath(ModAuthorizedScene sceneType);
+}
+```
+
+---
+
+## 16. Procedural Room Generation API (`IModRoomService`)
+
+Allows registering new custom room scenes into the procedural generator with floor ranges, selection weights, and context compatibility.
+
+```csharp
+public class CustomProceduralRoom
+{
+    public string RoomId { get; set; } = string.Empty;
+    public string ModId { get; set; } = string.Empty;
+    public PackedScene RoomScene { get; set; }
+    public string RelativeScenePath { get; set; }
+    public float SelectionWeight { get; set; } = 1.0f;
+    public int MinFloor { get; set; } = 1;
+    public int MaxFloor { get; set; } = 999;
+    public List<string> CompatibleCorridorContexts { get; set; } = new() { "Standard", "Corridor", "*" };
+    public Action<Node3D, int> OnRoomSpawned { get; set; }
+}
+
+public interface IModRoomService
+{
+    void RegisterProceduralRoom(CustomProceduralRoom room);
+    void UnregisterProceduralRoom(string roomId);
+    IReadOnlyList<CustomProceduralRoom> GetAllProceduralRooms();
+    CustomProceduralRoom SelectProceduralRoom(int floorNumber, string corridorContext = "Standard", RandomNumberGenerator rng = null);
+}
+```
+
+---
+
+## 17. UI Customizers, Menus & Safe Player Telemetry (`IModUiService`)
+
+Exposes safe read-only player telemetry and official extension hooks for menus while preserving anti-tamper protections.
+
+```csharp
+public class PlayerHudState
+{
+    public int CurrentHealth { get; set; } = 100;
+    public int MaxHealth { get; set; } = 100;
+    public int CurrentAmmo { get; set; } = 0;
+    public int CurrentReserveAmmo { get; set; } = 0;
+    public int CurrentPockets { get; set; } = 0;
+    public int CurrentMoney { get; set; } = 0;
+    public int CurrentFloor { get; set; } = 1;
+    public string CurrentWeaponName { get; set; } = string.Empty;
+    public bool IsAlive { get; set; } = true;
+    public bool IsInElevator { get; set; } = false;
+}
+
+public interface IModUiService
+{
+    PlayerHudState GetPlayerHudState();
+
+    void RegisterMainMenuCustomizer(Action<Control> customizer);
+    void RegisterPauseMenuCustomizer(Action<Control> customizer);
+    void RegisterEquipmentMenuCustomizer(Action<Control> customizer);
+
+    void ApplyMainMenuCustomizers(Control mainMenuNode);
+    void ApplyPauseMenuCustomizers(Control pauseMenuNode);
+    void ApplyEquipmentMenuCustomizers(Control equipmentMenuNode);
+}
+```
+
 
 

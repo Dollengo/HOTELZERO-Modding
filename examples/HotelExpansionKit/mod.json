@@ -1,0 +1,13 @@
+{
+  "id": "official.hotel_expansion_kit",
+  "name": "Hotel Expansion Kit (Scenes & World)",
+  "version": "1.2.2",
+  "author": "Dollengo",
+  "description": "Official demonstration mod for HOTELZERO SDK v1.2.2: Lobby & Corridor customization, procedural room registration, outside environment styling, and main menu background override.",
+  "entry_point": "HotelExpansionKit.HotelExpansionEntry",
+  "assembly": "assemblies/HotelExpansionKit.dll",
+  "achievement_category": "Cosmetic",
+  "tags": ["scenes", "rooms", "lobby", "corridors", "environment"],
+  "license_id": "HZML",
+  "license_version": "1.0"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "official.ui_elevator_kit",
+  "name": "UI & Elevator Expansion Kit",
+  "version": "1.2.2",
+  "author": "Dollengo",
+  "description": "Official demonstration mod for HOTELZERO SDK v1.2.2: Main Menu customization preserving DollengoLogo, official Mod Credits registration, HUD & Menu customizers, and Elevator reuse & visual variations.",
+  "entry_point": "UIAndElevatorExpansionKit.UIAndElevatorEntry",
+  "assembly": "assemblies/UIAndElevatorExpansionKit.dll",
+  "achievement_category": "Cosmetic",
+  "tags": ["ui", "hud", "menu", "credits", "elevator"],
+  "license_id": "HZML",
+  "license_version": "1.0"
+}

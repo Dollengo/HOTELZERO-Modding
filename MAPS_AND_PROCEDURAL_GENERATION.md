@@ -106,3 +106,99 @@ context.Interactions.AttachInteractableIcon(
     radius: 2.5f
 );
 ```
+
+---
+
+## 5. Procedural Room Registration (`CustomProceduralRoom`)
+
+In SDK v1.2.2, modders can directly inject custom room scenes into the base procedural generation system (`HotelCorridors.cs`) without modifying procedural source code:
+
+```csharp
+var customRoom = new CustomProceduralRoom
+{
+    RoomId = "mod_secret_laboratory",
+    ModId = context.Manifest.Id,
+    RoomScene = GD.Load<PackedScene>("res://Scenes/room.tscn"),
+    SelectionWeight = 1.5f,
+    MinFloor = 2,
+    MaxFloor = 50,
+    CompatibleCorridorContexts = new List<string> { "Standard", "*" },
+    OnRoomSpawned = (roomInstance, floorNumber) =>
+    {
+        context.Logger.Info($"Lab room generated on floor {floorNumber}!");
+        // Safely add props, clues, or custom hazards
+    }
+};
+
+context.Rooms.RegisterProceduralRoom(customRoom);
+```
+
+### Key Parameters:
+- `RoomId`: Unique resource identifier preventing collisions.
+- `SelectionWeight`: Float weight determining relative spawn probability compared to base game rooms.
+- `MinFloor` / `MaxFloor`: Floor constraints controlling when the room begins and ceases to appear.
+- `CompatibleCorridorContexts`: Context tags for corridor matching (e.g. `"Standard"`, `"Hospital"`, or `"*"`).
+- `OnRoomSpawned`: Lifecycle action invoked immediately after procedural placement and door alignment.
+
+---
+
+## 6. Controlled Scene Customization & Overrides
+
+SDK v1.2.2 establishes a secure architecture where authorized scenes can be visually customized post-instantiation while internal game mechanics remain protected:
+
+| Authorized Scene | Path | Typical Customizations |
+| :--- | :--- | :--- |
+| **`ModAuthorizedScene.Lobby`** | `res://Scenes/hotel.tscn` | Amber lighting, welcome counters, decorative furniture |
+| **`ModAuthorizedScene.Corridors`** | `res://Scenes/hotel_corridors.tscn` | Navigation lighting, atmospheric fog, posters, flickering bulbs |
+| **`ModAuthorizedScene.BaseRoom`** | `res://Scenes/room.tscn` | Interior wall materials, bed/desk variations, clutter |
+| **`ModAuthorizedScene.OutsideEnvironment`** | `res://Scenes/outside_enviroment.tscn` | Weather effects, exterior moonlighting, window vistas |
+| **`ModAuthorizedScene.MainMenuBackground`** | `res://Scenes/main_menu_bg.tscn` | Background neon lighting, vehicle models, street props |
+
+### Example: Customizing the Lobby and Corridors
+```csharp
+context.Scenes.RegisterSceneCustomizer(ModAuthorizedScene.Lobby, lobbyRoot =>
+{
+    var lamps = lobbyRoot.GetNodeOrNull<Node3D>("Enviroment/Lamps");
+    // Restyle lighting without touching base game elevator or round timers
+});
+
+context.Scenes.RegisterSceneCustomizer(ModAuthorizedScene.Corridors, corridorsRoot =>
+{
+    // Restyle corridor decor post-instantiation
+});
+```
+
+---
+
+## 7. Official Elevator Reuse & Visual Variations (`IModElevatorService`)
+
+The official elevator (`res://Scenes/elevator.tscn`, provided in `sdk/scenes/elevator.tscn`) is available as a public reusable asset:
+
+### 7.1. Instantiating the Base Elevator
+```csharp
+var elevator = context.Elevators.CreateElevatorInstance();
+context.Elevators.ConnectElevatorTrigger(elevator, onActivated: () =>
+{
+    context.Logger.Info("Elevator activated in custom level!");
+});
+```
+
+### 7.2. Themed Visual Variations
+Modders can customize wall, floor, door, and roof materials/colors, lights, and soundtracks without touching private scripts:
+
+```csharp
+var neonConfig = new ElevatorVisualConfig
+{
+    WallColor = new Color(0.1f, 0.12f, 0.18f),
+    DoorColor = new Color(0.15f, 0.18f, 0.25f),
+    LightColor = new Color(0.2f, 0.85f, 1.0f),
+    LightEnergy = 1.4f,
+    CustomDecorator = root =>
+    {
+        // Add custom neon sign
+    }
+};
+
+var themedElevator = context.Elevators.CreateElevatorInstance(neonConfig);
+```
+

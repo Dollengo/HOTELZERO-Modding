@@ -104,3 +104,86 @@ if (Engine.GetMainLoop() is SceneTree tree && tree.Root != null)
 
 All registered typography rules and custom HUD elements are automatically cleaned up when the mod is unloaded or disabled.
 
+---
+
+## 6. Menu Customization & Anti-Tamper Protected Elements
+
+SDK v1.2.2 introduces official hooks to customize the Main Menu, Pause Menu, and Equipment Menu layouts.
+
+```csharp
+// Customize Main Menu layout
+context.UI.RegisterMainMenuCustomizer(mainMenuControl =>
+{
+    // Apply styling, rearrange layout, or add community indicators
+});
+
+// Customize Pause Menu
+context.UI.RegisterPauseMenuCustomizer(pauseMenuControl =>
+{
+    // Add custom buttons or telemetry displays
+});
+
+// Customize Equipment Menu
+context.UI.RegisterEquipmentMenuCustomizer(equipmentMenuControl =>
+{
+    // Add custom inventory tabs or tooltips
+});
+```
+
+### 6.1. Protected Node: `Menu/DollengoLogo` (Main Menu)
+> [!IMPORTANT]
+> The node `Menu/DollengoLogo` opens the official Credits screen.
+> The game's engine actively monitors this button: mods **cannot** remove, hide, disable, or unhook it.
+> Even if a mod replaces or restyles the main menu, the engine guarantees `Menu/DollengoLogo` remains present, visible, enabled, and linked to the credits system.
+
+### 6.2. Protected Nodes: `Main/DangerIcon` & `Main/DangerIcon/ModName` (Pause Menu)
+> [!WARNING]
+> The nodes `Main/DangerIcon` (`TextureRect`) and `Main/DangerIcon/ModName` (`Label`) inform players when active mods alter gameplay balance or disable achievements.
+> The engine actively ensures these elements remain visible and untampered with whenever an active mod disables achievements, even if a mod replaces the pause menu scene.
+
+---
+
+## 7. Official Mod Credits Registration (`IModCreditsService`)
+
+Mods can register their creator attribution, which is automatically displayed in the game's official Credits roll:
+
+```csharp
+var credit = new ModCreditEntry
+{
+    ModId = context.Manifest.Id,
+    ModName = "Underground Overhaul",
+    Author = "Alex Mercer",
+    RoleOrDescription = "Level Design & Atmospheric Audio",
+    Contributors = new List<string> { "John Doe (Textures)", "Jane Smith (Soundtrack)" }
+};
+
+context.Credits.RegisterModCredit(credit);
+```
+
+---
+
+## 8. Safe Player Telemetry for Custom HUDs (`PlayerHudState`)
+
+Custom HUD widgets can query real-time player telemetry without needing access to base game internal scripts:
+
+```csharp
+var hudElement = new CustomHudElement("floor_stats_widget", () =>
+{
+    var label = new Label();
+    var timer = new Godot.Timer { WaitTime = 0.5f, Autostart = true };
+    timer.Timeout += () =>
+    {
+        if (GodotObject.IsInstanceValid(label))
+        {
+            PlayerHudState telemetry = context.UI.GetPlayerHudState();
+            label.Text = $"Floor {telemetry.CurrentFloor} | HP: {telemetry.CurrentHealth}/{telemetry.MaxHealth} | Ammo: {telemetry.CurrentAmmo}";
+        }
+    };
+    label.AddChild(timer);
+    return label;
+});
+
+context.UI.RegisterHudElement(hudElement);
+```
+
+

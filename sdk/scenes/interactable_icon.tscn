@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b4n4a77vgmqiv"]
+
+[ext_resource type="Texture2D" uid="uid://diivkjsvox1hk" path="res://Textures/Progress ReloadTime.png" id="1_8f6x5"]
+[ext_resource type="Texture2D" uid="uid://c4ilmva0m53xo" path="res://Images/FloorUP.png" id="2_8f6x5"]
+
+[node name="InteractableIcon" type="Node3D" unique_id=688714347 groups=["InteractableIcon"]]
+
+[node name="InteractIcon" type="Sprite3D" parent="." unique_id=1230200238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+transparency = 0.1
+cast_shadow = 0
+pixel_size = 0.0004
+billboard = 1
+no_depth_test = true
+render_priority = 1
+texture = ExtResource("1_8f6x5")
+
+[node name="DownArrow" type="Sprite3D" parent="." unique_id=1055461126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transparency = 0.5
+cast_shadow = 0
+flip_v = true
+pixel_size = 0.0002
+billboard = 2
+no_depth_test = true
+render_priority = 1
+texture = ExtResource("2_8f6x5")

@@ -14,6 +14,8 @@ HOTELZERO features a modular, secure, and extensible modding architecture design
 4. **Achievement Integrity Protection**: Protects game accomplishments using an automated 5-tier classification algorithm (`Cosmetic`, `CompatibleContent`, `GameplayImpact`, `CheatOrTamper`, `Unverifiable`). Cosmetic mods keep achievements enabled, while gameplay-altering mods trigger a visual indicator (`DangerIcon`) with clear explanatory tooltips.
 5. **Session-Level Integrity**: Prevents mid-game exploits and saves state per-run, ensuring clean sessions remain fully eligible for achievements.
 6. **Native Menu Integration**: Full controller, keyboard, and mouse support in both Main Menu and Pause Menu, with gamepad focus protection on checkboxes, live settings dropdowns, and 1-second hover tooltips.
+7. **Scene Customization & Procedural World Generator (v1.2.2)**: Controlled scene overrides (Lobby, Corridors, Base Room, Outside Environment, Main Menu Background), procedural room registration with selection weights and floor constraints, and elevator reuse/variations.
+8. **Official Mod Credits & Anti-Tamper Enforcement (v1.2.2)**: Seamless mod attribution registration displayed in the official Credits screen, accompanied by strict engine protections ensuring credits (`Menu/DollengoLogo`) and achievement indicators (`DangerIcon`) remain tamper-proof.
 
 ---
 

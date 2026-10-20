@@ -340,4 +340,29 @@ Now that you have built and verified your first mod, explore the full capabiliti
 - [Input Actions & Rebinding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/INPUT_ACTIONS_AND_REBINDING.md): Register custom keyboard and gamepad actions in Godot's InputMap.
 - [Custom Mod Settings UI](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MOD_SETTINGS.md): Add interactive checkboxes, sliders, and color choices to the in-game mod options menu.
 - [Gameplay Modding](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/GAMEPLAY_MODDING.md): Hook into double-jump physics, combat damage absorption, stamina depletion, and custom inventory items.
+- [Maps & Procedural Generation](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/MAPS_AND_PROCEDURAL_GENERATION.md): Register custom rooms into procedural generation, style corridors, and theme elevators.
+- [UI & Menu Customization](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/UI_AND_INPUT.md): Learn about menu customizers, anti-tamper protected nodes, and mod credits registration.
 - [Steam Workshop Guide](file:///d:/Projetos/Godot/HOTELZERO/HOTELZERO_Modding/STEAM_WORKSHOP.md): Learn how to upload and maintain your creations on the Steam Workshop.
+
+---
+
+## 6. Official Reference Example Mods
+
+The SDK includes 5 fully-functional reference mods located in the `examples/` directory:
+
+1. **`examples/HotelExpansionKit/`** — Complete demonstration of:
+   - Example 1: Lobby Customization (`res://Scenes/hotel.tscn`).
+   - Example 2: Corridors Customization (`res://Scenes/hotel_corridors.tscn`).
+   - Example 3: Procedural Room Creation & Registration (`res://Scenes/room.tscn`).
+   - Example 4: Outside Environment Customization (`res://Scenes/outside_enviroment.tscn`).
+   - Example 5: Main Menu 3D Background Override (`res://Scenes/main_menu_bg.tscn`).
+2. **`examples/UIAndElevatorExpansionKit/`** — Complete demonstration of:
+   - Example 6: Main Menu Customization respecting the protected `Menu/DollengoLogo` button.
+   - Example 7: Official Mod Credits Registration appended to the game's credits roll.
+   - Example 8: HUD & Equipment / Pause Menu customizers with safe player telemetry (`PlayerHudState`).
+   - Example 9: Official base elevator scene reuse and interaction triggers.
+   - Example 10: Elevator visual variation and theming without distributing internal scripts.
+3. **`examples/ModdingShowcase/`** — Gameplay hooks, double jump, shield absorption, custom consumable items, and narrative questlines.
+4. **`examples/RetroHotel_Cosmetic/`** — CRT curvature, scanlines, live grain, and post-processing shaders.
+5. **`examples/ModdingDeveloperToolsDemo/`** — Floating metrics HUD overlay (FPS, memory, frametime).
+

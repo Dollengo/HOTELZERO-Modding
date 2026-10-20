@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.2.2] - 2026-10-19
+
+### Added
+- **Official Mod Credits API (`IModCreditsService`)**:
+  - `ModCreditEntry` data model capturing `ModId`, `ModName`, `Author`, `RoleOrDescription`, and `Contributors`.
+  - Registration methods `RegisterModCredit(ModCreditEntry)`, convenience overload, and `UnregisterModCredit`.
+  - Seamless automatic integration into the official HOTELZERO credits screen, appending a dedicated community contributors section.
+- **Elevator Customization & Instance System (`IModElevatorService`)**:
+  - Reusable official base elevator scene (`res://Scenes/elevator.tscn`) made available in the SDK (`sdk/scenes/elevator.tscn`) as a public reusable asset (matching the `InteractableIcon` model).
+  - Instantiation via `CreateElevatorInstance(ElevatorVisualConfig)` and real-time styling with `CustomizeElevator`.
+  - `ElevatorVisualConfig` allows fine-grained customization of wall, floor, door, and roof materials/colors, lighting colors and energy, music, and door sliding/arrival sound effects.
+  - `RegisterElevatorVariation` for registering complete custom elevator variations.
+  - `ConnectElevatorTrigger` allows binding custom map completion and transition callbacks without exposing private game loop scripts.
+- **Controlled Scene Overrides & Customization Architecture (`IModSceneService`)**:
+  - `ModAuthorizedScene` enum defining authorized base game scenes: `Lobby`, `Corridors`, `BaseRoom`, `OutsideEnvironment`, `MainMenuBackground`, `MainMenu`, `PauseMenu`, and `Elevator`.
+  - Controlled scene overrides via `RegisterSceneOverride` and `GetSceneOverride`.
+  - Post-instantiation scene customizer pipeline via `RegisterSceneCustomizer` and `ApplySceneCustomizers`, enabling mods to modify visual and spatial decoration while base game logic remains protected.
+- **Procedural Room Generation API (`IModRoomService`)**:
+  - `CustomProceduralRoom` model supporting unique `RoomId`, `RoomScene`, `SelectionWeight`, `MinFloor`, `MaxFloor`, `CompatibleCorridorContexts`, and `OnRoomSpawned` lifecycle hooks.
+  - Full procedural integration in `HotelCorridors.cs` procedural room spawner (`SpawnRoomCustom`), allowing community rooms to generate seamlessly across singleplayer and multiplayer.
+- **Menu Customizers & Safe Player Telemetry (`IModUiService`)**:
+  - Read-only player telemetry snapshot `PlayerHudState` providing `CurrentHealth`, `MaxHealth`, `CurrentMoney`, `CurrentFloor`, `IsAlive`, `CurrentAmmo`, `CurrentReserveAmmo`, etc., enabling rich custom HUD widgets without requiring base game internal player scripts.
+  - Dedicated menu customizer hooks: `RegisterMainMenuCustomizer`, `RegisterPauseMenuCustomizer`, and `RegisterEquipmentMenuCustomizer`.
+- **Anti-Tamper Protections**:
+  - Main Menu: The credits button `Menu/DollengoLogo` is actively monitored and protected; mods cannot remove, hide, disable, or unhook it even when replacing the main menu layout.
+  - Pause Menu: `Main/DangerIcon` (`TextureRect`) and `Main/DangerIcon/ModName` (`Label`) are actively protected and enforced whenever active mods disable achievements or alter game balance.
+- **New Official Example Suites (`examples/`)**:
+  - `HotelExpansionKit`: Functional reference mod demonstrating Lobby customization, Corridor customization, Procedural room registration, Outside environment replacement, and Main menu background override.
+  - `UIAndElevatorExpansionKit`: Functional reference mod demonstrating Main menu customization (preserving DollengoLogo), Mod credits registration, HUD widgets with telemetry, Equipment/Pause menu styling, and Elevator reuse/variations.
+
+### Changed & Protected
+- Separated public modding interfaces from base game internal scripts: SDK now distributes clean public interfaces, reusable scene templates (`interactable_icon.tscn`, `elevator.tscn`), and pre-compiled `HotelZero.ModAPI.dll`.
+- Outside environment in `Room.cs` now natively resolves mod overrides and applies registered customizers.
+- Re-architected elevator handling in corridors and lobby to support custom visual variations while preserving core interaction safety.
+
+---
+
 ## [v1.2.1] - 2026-10-18
 
 ### Added
