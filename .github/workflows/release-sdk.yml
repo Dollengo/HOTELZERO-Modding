@@ -59,21 +59,27 @@ jobs:
           zip_name = f'HOTELZERO_Modding_SDK_v{version}.zip'
           print(f'Packaging {zip_name}...')
 
-          tar_bytes = subprocess.check_output(['git', 'archive', '--format=tar', 'HEAD'])
-          tar = tarfile.open(fileobj=io.BytesIO(tar_bytes))
+          prebuilt = os.path.join('downloads', zip_name)
+          if os.path.isfile(prebuilt) and os.path.getsize(prebuilt) > 1024 * 50:
+              print(f'Using pre-built clean archive from {prebuilt}...')
+              import shutil
+              shutil.copy2(prebuilt, zip_name)
+          else:
+              tar_bytes = subprocess.check_output(['git', 'archive', '--format=tar', 'HEAD'])
+              tar = tarfile.open(fileobj=io.BytesIO(tar_bytes))
 
-          def exclude(name):
-              parts = name.replace('\\\\', '/').split('/')
-              return any(p.startswith('.github') or p == '.gitignore' or p == '.git' for p in parts)
+              def exclude(name):
+                  parts = name.replace('\\\\', '/').split('/')
+                  return any(p.startswith('.github') or p == '.gitignore' or p == '.git' or p == 'downloads' or p == 'dist' or p.endswith('.zip') for p in parts)
 
-          with zipfile.ZipFile(zip_name, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-              for m in tar.getmembers():
-                  if exclude(m.name) or m.isdir():
-                      continue
-                  f = tar.extractfile(m)
-                  if f is not None:
-                      zf.writestr(m.name, f.read())
-          tar.close()
+              with zipfile.ZipFile(zip_name, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+                  for m in tar.getmembers():
+                      if exclude(m.name) or m.isdir():
+                          continue
+                      f = tar.extractfile(m)
+                      if f is not None:
+                          zf.writestr(m.name, f.read())
+              tar.close()
 
           size_mb = os.path.getsize(zip_name) / (1024 * 1024)
           print(f'Created {zip_name} ({size_mb:.2f} MB)')
