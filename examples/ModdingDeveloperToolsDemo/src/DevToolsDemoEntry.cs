@@ -161,7 +161,7 @@ namespace ModdingDeveloperToolsDemo
 
                 var hintLabel = new Label
                 {
-                    Text = "[F8] Toggle Overlay",
+                    Text = "[F9] Toggle Overlay",
                     MouseFilter = Control.MouseFilterEnum.Ignore
                 };
                 hintLabel.AddThemeColorOverride("font_color", new Color(0.55f, 0.60f, 0.68f));
@@ -325,7 +325,7 @@ namespace ModdingDeveloperToolsDemo
                 DisplayName = "Quick Diagnostic Inspect / Toggle Overlay",
                 Category = "Diagnostics",
                 Description = "Toggles the on-screen developer performance overlay.",
-                DefaultKey = Key.F8,
+                DefaultKey = Key.F9,
                 DefaultJoyButton = JoyButton.Back,
                 AllowRebinding = true,
                 ModId = context.Manifest.Id,
@@ -338,7 +338,7 @@ namespace ModdingDeveloperToolsDemo
             };
 
             context.Input.RegisterAction(_inspectAction);
-            context.Logger.Info("Input action 'dev_inspect_trigger' (Key.F8 / JoyButton.Back) successfully registered.");
+            context.Logger.Info("Input action 'dev_inspect_trigger' (Key.F9 / JoyButton.Back) successfully registered.");
         }
     }
 
