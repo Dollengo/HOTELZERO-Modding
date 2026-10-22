@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.3.0] - 2026-10-22
+
+### Added
+- **Multiplayer Synchronized Skills & Perks Replication**:
+  - Full network replication of unlocked perks and attributes across all players in multiplayer sessions.
+  - Movement speed multipliers, maximum health upgrades, and combat perks are now accurately calculated for remote players, ensuring consistent visual animations, sprint speeds, and gameplay states across all connected peers.
+  - Server chat notification: In multiplayer matches, when any player levels up, a server broadcast announcement is dispatched notifying all players (`[SERVER] <Player> reached Level <Y>!`).
+- **Network Weapon & Tactic Pickup Replication**:
+  - Added multi-peer pickup spawning RPCs (`RpcSpawnPickupEverywhere`) for dropped weapons and tactical equipment.
+  - Dropping weapons or tactic items now guarantees physical instantiation and synchronization on all connected clients with preserved ammo counts and launch velocities.
+  - Replicated weapon slot swapping (`RpcSwapWeaponSlots`) ensuring remote players always see the correct weapon in hands after inventory reordering.
+  - Replicated tactical item equipping (`RpcEquipTacticItem`) so peers immediately see active tactical gear in hand.
+- **Skills Management Chat Commands**:
+  - `/skills` and `/skill` commands with subcommands:
+    - `/skills reset` (and `/skills [player] reset`): refunds all spent points based on current player level.
+    - `/skills new_tree` (and `/skills [player] new_tree`): generates a new randomized progression tree.
+- **Spectator Camera Smoothing**:
+  - Replaced snappy physics camera snapping with frame-rate visual interpolation (Lerp / Slerp) in `_Process`, absorbing network packet bursts and jitter on connections with ping > 20 ms.
+- **VOIP Audio Quality & Jitter Buffer Fix**:
+  - Unified VOIP mix rate with engine WASAPI default (`AudioServer.GetMixRate()` - 48kHz), eliminating sample rate conversion clicks, pops, and distortion.
+  - Added buffer consumption management (`ConsumeBuffer()`) in `VoipManager` to prevent duplicate packet transmissions per frame.
+
+### Fixed
+- **Chromatic Aberration & Limb Shader Conflict**:
+  - Eliminated the pink/magenta tinting on first-person limbs caused by restrictive green channel color clamping in the screen post-process shader.
+  - Anchored the green channel directly to screen center UV, preserved native luminance ratios, and balanced peripheral color fringe dispersion.
+- **Equipment & Skills Menu Navigation**:
+  - Fixed click and focus detection on TopBar tab buttons (`EquipmentButton` and `SkillsButton`).
+  - Added keyboard/mouse icon mapping (`T_Mouse_Left_Key_White.png`) for skill confirmation prompts.
+
+---
+
 ## [v1.2.2] - 2026-10-19
 
 ### Added
