@@ -10,6 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v1.2.2] - 2026-10-19
 
 ### Added
+- **Official Skills & Progression API (`IModSkillsService`)**:
+  - `ModSkillDefinition` and `ModSkillCategoryDefinition` models to register new skills, custom skill categories, and custom icons.
+  - Runtime override capabilities: `OverrideSkillIcon`, `OverrideSkillText`, `OverrideSkill`, `RegisterSkillUnlockHook`, and `RegisterSkillCondition`.
+  - Skill point and tree control methods: `GetSkillPoints`, `AddSkillPoints`, `SetSkillPoints`, `UnlockSkill`, and `ResetSkills`.
+  - Full two-way integration with base game trees, PerkDatabase, and progression without distributing proprietary game code.
+- **Direct Godot Scene Importing (`IModAssetLoader` & `IModSceneService`)**:
+  - Direct runtime importation of Godot-designed UI (`.tscn`) and 3D scenes (`.tscn`) with all nodes, scripts, animations, and styles active.
+  - Safe asset loader methods: `LoadScene`, `LoadUiScene`, `Load3DScene`, and `LoadScene<T>`.
+  - Scene service helpers: `InstantiateUiScene`, `Instantiate3DScene`, and `InstantiateScene<T>`.
 - **Official Mod Credits API (`IModCreditsService`)**:
   - `ModCreditEntry` data model capturing `ModId`, `ModName`, `Author`, `RoleOrDescription`, and `Contributors`.
   - Registration methods `RegisterModCredit(ModCreditEntry)`, convenience overload, and `UnregisterModCredit`.
