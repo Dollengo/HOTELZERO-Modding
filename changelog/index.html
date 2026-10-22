@@ -129,10 +129,29 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
       <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
     </h3>
   <ul>
+<li><strong>Equipment Menu &amp; Skills Tab Architecture (<code>EquipmentMenu</code> &amp; <code>SkillsTabUI</code>)</strong>:<ul>
+<li><strong>Unified Dual-Tab Interface</strong>: The equipment overlay features a clean two-tab structure separating Weapon &amp; Item Management (<code>EquipmentTab</code>) from the Roguelike Perk Progression Tree (<code>SkillsTab</code>).</li>
+<li><strong>Interactive TopBar Navigation</strong>: Added full mouse-click and gamepad controller support to <code>EquipmentButton</code> and <code>SkillsButton</code> with hover feedback, active tab highlight indicators, smooth slide transition animations, and non-blocking input layers (<code>ZIndex = 30</code>).</li>
+<li><strong>Comprehensive Multi-Input Support &amp; Dynamic Glyphs</strong>:<ul>
+<li>Tab switching via gamepad bumpers (<code>previous_tab</code> and <code>next_tab</code>) and direct mouse clicks.</li>
+<li>Hold-to-confirm skill unlocking mapped to Mouse Left Click and Space bar (with real-time circular hold fill and sound feedback), cleanly canceling on button release, window focus loss, or tab switching.</li>
+<li>Dynamic prompt icons automatically updating glyphs between keyboard/mouse (<code>T_Mouse_Left_Key_White.png</code>) and gamepad (<code>ui_accept</code>).</li>
+</ul>
+</li>
+<li><strong>Dynamic 28-Language Category Localization</strong>: All category headers and category mottos are dynamically translated across all 28 supported game languages:<ul>
+<li><em>Mobility</em>: &quot;MOBILITY&quot; / &quot;SPEED. CONTROL. FLOW.&quot;</li>
+<li><em>Combat</em>: &quot;COMBAT&quot; / &quot;DAMAGE. AIM. TACTICS.&quot;</li>
+<li><em>Survival</em>: &quot;SURVIVAL&quot; / &quot;HEALTH. STAMINA. UTILITY.&quot;</li>
+</ul>
+</li>
+<li><strong>Run-Based Progression Persistence Rules</strong>: Skills, player levels, and allocated perks automatically reset when launching fresh runs from the Lobby (<code>hotel.tscn</code>) or test maps (<code>TestScene.tscn</code>), while cleanly persisting across floor-to-floor elevator transitions throughout an active run in <code>hotel_corridors.tscn</code>.</li>
+<li><strong>Full Point Refund Guarantee</strong>: Skill tree resets and new tree rolls dynamically calculate refunded points using <code>Mathf.Max(SkillPointsSpent, (CurrentLevel - 1) - SkillPoints)</code>, guaranteeing that players always receive their full entitled points for their current level.</li>
+</ul>
+</li>
 <li><strong>Multiplayer Synchronized Skills &amp; Perks Replication</strong>:<ul>
-<li>Full network replication of unlocked perks and attributes across all players in multiplayer sessions.</li>
-<li>Movement speed multipliers, maximum health upgrades, and combat perks are now accurately calculated for remote players, ensuring consistent visual animations, sprint speeds, and gameplay states across all connected peers.</li>
-<li>Server chat notification: In multiplayer matches, when any player levels up, a server broadcast announcement is dispatched notifying all players (<code>[SERVER] &lt;Player&gt; reached Level &lt;Y&gt;!</code>).</li>
+<li>Full network replication of unlocked perks and player attributes across all peers in multiplayer sessions.</li>
+<li>Remote player perk tracking (<code>RemoteUnlockedPerks</code>, <code>HasPlayerPerk</code>), allowing correct speed multipliers, maximum health pools, and animation blend states to be evaluated accurately on every client without desync.</li>
+<li>Multiplayer level-up announcement: In multiplayer matches, when any player levels up, a server broadcast chat message is sent to all peers notifying everyone of their milestone (<code>[SERVER] &lt;Player&gt; reached Level &lt;Y&gt;!</code>).</li>
 </ul>
 </li>
 <li><strong>Network Weapon &amp; Tactic Pickup Replication</strong>:<ul>
