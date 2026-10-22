@@ -119,6 +119,66 @@
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <hr>
 
+    <h2 id="v1-3-0-2026-10-22">
+      [v1.3.0] - 2026-10-22
+      <a href="#v1-3-0-2026-10-22" class="header-anchor" aria-label="Link to [v1.3.0] - 2026-10-22">#</a>
+    </h2>
+  
+    <h3 id="added">
+      Added
+      <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
+    </h3>
+  <ul>
+<li><strong>Multiplayer Synchronized Skills &amp; Perks Replication</strong>:<ul>
+<li>Full network replication of unlocked perks and attributes across all players in multiplayer sessions.</li>
+<li>Movement speed multipliers, maximum health upgrades, and combat perks are now accurately calculated for remote players, ensuring consistent visual animations, sprint speeds, and gameplay states across all connected peers.</li>
+<li>Server chat notification: In multiplayer matches, when any player levels up, a server broadcast announcement is dispatched notifying all players (<code>[SERVER] &lt;Player&gt; reached Level &lt;Y&gt;!</code>).</li>
+</ul>
+</li>
+<li><strong>Network Weapon &amp; Tactic Pickup Replication</strong>:<ul>
+<li>Added multi-peer pickup spawning RPCs (<code>RpcSpawnPickupEverywhere</code>) for dropped weapons and tactical equipment.</li>
+<li>Dropping weapons or tactic items now guarantees physical instantiation and synchronization on all connected clients with preserved ammo counts and launch velocities.</li>
+<li>Replicated weapon slot swapping (<code>RpcSwapWeaponSlots</code>) ensuring remote players always see the correct weapon in hands after inventory reordering.</li>
+<li>Replicated tactical item equipping (<code>RpcEquipTacticItem</code>) so peers immediately see active tactical gear in hand.</li>
+</ul>
+</li>
+<li><strong>Skills Management Chat Commands</strong>:<ul>
+<li><code>/skills</code> and <code>/skill</code> commands with subcommands:<ul>
+<li><code>/skills reset</code> (and <code>/skills [player] reset</code>): refunds all spent points based on current player level.</li>
+<li><code>/skills new_tree</code> (and <code>/skills [player] new_tree</code>): generates a new randomized progression tree.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Spectator Camera Smoothing</strong>:<ul>
+<li>Replaced snappy physics camera snapping with frame-rate visual interpolation (Lerp / Slerp) in <code>_Process</code>, absorbing network packet bursts and jitter on connections with ping &gt; 20 ms.</li>
+</ul>
+</li>
+<li><strong>VOIP Audio Quality &amp; Jitter Buffer Fix</strong>:<ul>
+<li>Unified VOIP mix rate with engine WASAPI default (<code>AudioServer.GetMixRate()</code> - 48kHz), eliminating sample rate conversion clicks, pops, and distortion.</li>
+<li>Added buffer consumption management (<code>ConsumeBuffer()</code>) in <code>VoipManager</code> to prevent duplicate packet transmissions per frame.</li>
+</ul>
+</li>
+</ul>
+
+    <h3 id="fixed">
+      Fixed
+      <a href="#fixed" class="header-anchor" aria-label="Link to Fixed">#</a>
+    </h3>
+  <ul>
+<li><strong>Chromatic Aberration &amp; Limb Shader Conflict</strong>:<ul>
+<li>Eliminated the pink/magenta tinting on first-person limbs caused by restrictive green channel color clamping in the screen post-process shader.</li>
+<li>Anchored the green channel directly to screen center UV, preserved native luminance ratios, and balanced peripheral color fringe dispersion.</li>
+</ul>
+</li>
+<li><strong>Equipment &amp; Skills Menu Navigation</strong>:<ul>
+<li>Fixed click and focus detection on TopBar tab buttons (<code>EquipmentButton</code> and <code>SkillsButton</code>).</li>
+<li>Added keyboard/mouse icon mapping (<code>T_Mouse_Left_Key_White.png</code>) for skill confirmation prompts.</li>
+</ul>
+</li>
+</ul>
+<hr>
+
     <h2 id="v1-2-2-2026-10-19">
       [v1.2.2] - 2026-10-19
       <a href="#v1-2-2-2026-10-19" class="header-anchor" aria-label="Link to [v1.2.2] - 2026-10-19">#</a>
@@ -129,6 +189,19 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
       <a href="#added" class="header-anchor" aria-label="Link to Added">#</a>
     </h3>
   <ul>
+<li><strong>Official Skills &amp; Progression API (<code>IModSkillsService</code>)</strong>:<ul>
+<li><code>ModSkillDefinition</code> and <code>ModSkillCategoryDefinition</code> models to register new skills, custom skill categories, and custom icons.</li>
+<li>Runtime override capabilities: <code>OverrideSkillIcon</code>, <code>OverrideSkillText</code>, <code>OverrideSkill</code>, <code>RegisterSkillUnlockHook</code>, and <code>RegisterSkillCondition</code>.</li>
+<li>Skill point and tree control methods: <code>GetSkillPoints</code>, <code>AddSkillPoints</code>, <code>SetSkillPoints</code>, <code>UnlockSkill</code>, and <code>ResetSkills</code>.</li>
+<li>Full two-way integration with base game trees, PerkDatabase, and progression without distributing proprietary game code.</li>
+</ul>
+</li>
+<li><strong>Direct Godot Scene Importing (<code>IModAssetLoader</code> &amp; <code>IModSceneService</code>)</strong>:<ul>
+<li>Direct runtime importation of Godot-designed UI (<code>.tscn</code>) and 3D scenes (<code>.tscn</code>) with all nodes, scripts, animations, and styles active.</li>
+<li>Safe asset loader methods: <code>LoadScene</code>, <code>LoadUiScene</code>, <code>Load3DScene</code>, and <code>LoadScene&lt;T&gt;</code>.</li>
+<li>Scene service helpers: <code>InstantiateUiScene</code>, <code>Instantiate3DScene</code>, and <code>InstantiateScene&lt;T&gt;</code>.</li>
+</ul>
+</li>
 <li><strong>Official Mod Credits API (<code>IModCreditsService</code>)</strong>:<ul>
 <li><code>ModCreditEntry</code> data model capturing <code>ModId</code>, <code>ModName</code>, <code>Author</code>, <code>RoleOrDescription</code>, and <code>Contributors</code>.</li>
 <li>Registration methods <code>RegisterModCredit(ModCreditEntry)</code>, convenience overload, and <code>UnregisterModCredit</code>.</li>
@@ -473,7 +546,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#v1-2-2-2026-10-19" class="toc-link ">[v1.2.2] - 2026-10-19</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-protected" class="toc-link subheading">Changed & Protected</a></li><li><a href="#v1-2-1-2026-10-18" class="toc-link ">[v1.2.1] - 2026-10-18</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-fixed" class="toc-link subheading">Changed & Fixed</a></li><li><a href="#v1-2-0-2026-10-17" class="toc-link ">[v1.2.0] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
+        <li><a href="#v1-3-0-2026-10-22" class="toc-link ">[v1.3.0] - 2026-10-22</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#fixed" class="toc-link subheading">Fixed</a></li><li><a href="#v1-2-2-2026-10-19" class="toc-link ">[v1.2.2] - 2026-10-19</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-protected" class="toc-link subheading">Changed & Protected</a></li><li><a href="#v1-2-1-2026-10-18" class="toc-link ">[v1.2.1] - 2026-10-18</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#changed-fixed" class="toc-link subheading">Changed & Fixed</a></li><li><a href="#v1-2-0-2026-10-17" class="toc-link ">[v1.2.0] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-1-2026-10-17" class="toc-link ">[v1.1.1] - 2026-10-17</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-1-0-2026-10-16" class="toc-link ">[v1.1.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li><li><a href="#v1-0-0-2026-10-16" class="toc-link ">[v1.0.0] - 2026-10-16</a></li><li><a href="#added" class="toc-link subheading">Added</a></li>
       </ul>
     </aside>
   </div>

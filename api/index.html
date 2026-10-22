@@ -862,6 +862,97 @@ context.Npcs.RegisterNpc(<span class="hljs-keyword">new</span> ModNpcDefinition
     <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ApplyEquipmentMenuCustomizers</span>(<span class="hljs-params">Control equipmentMenuNode</span>)</span>;
 }</code></pre>
     </div>
+  <hr>
+
+    <h2 id="18-skills-amp-progression-system-imodskillsservice">
+      18. Skills &amp; Progression System (<code>IModSkillsService</code>)
+      <a href="#18-skills-amp-progression-system-imodskillsservice" class="header-anchor" aria-label="Link to 18. Skills &amp; Progression System (IModSkillsService)">#</a>
+    </h2>
+  <p>Provides tools to register custom skills, custom skill categories, override icons and texts, attach unlock callbacks, and manage skill points without exposing internal source code.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ModSkillCategoryDefinition</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Id { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> DisplayName { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> Texture2D Icon { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> IconPath { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> DisplayOrder { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">ModSkillDefinition</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Id { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> CategoryId { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-string">&quot;mobility&quot;</span>; <span class="hljs-comment">// &quot;mobility&quot;, &quot;combat&quot;, &quot;survival&quot;, or custom</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Level { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">1</span>;                   <span class="hljs-comment">// 1 to 10</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">int</span> Cost { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">1</span>;                    <span class="hljs-comment">// Skill points required</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> DisplayName { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> Description { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> Texture2D Icon { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">string</span> IconPath { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-built_in">string</span>.Empty;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> Value { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0f</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> Duration { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0f</span>;
+    <span class="hljs-keyword">public</span> <span class="hljs-built_in">float</span> Cooldown { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; } = <span class="hljs-number">0f</span>;
+    <span class="hljs-keyword">public</span> Action&lt;CharacterBody3D&gt; OnUnlocked { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Action&lt;CharacterBody3D, <span class="hljs-built_in">float</span>&gt; OnTick { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+    <span class="hljs-keyword">public</span> Func&lt;CharacterBody3D, <span class="hljs-built_in">bool</span>&gt; UnlockCondition { <span class="hljs-keyword">get</span>; <span class="hljs-keyword">set</span>; }
+}
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">IModSkillsService</span>
+{
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSkill</span>(<span class="hljs-params">ModSkillDefinition definition</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterCategory</span>(<span class="hljs-params">ModSkillCategoryDefinition category</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OverrideSkillIcon</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId, Texture2D icon</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OverrideSkillIcon</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId, <span class="hljs-built_in">string</span> iconPath</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OverrideSkillText</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId, <span class="hljs-built_in">string</span> displayName, <span class="hljs-built_in">string</span> description</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">OverrideSkill</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId, Action&lt;ModSkillDefinition&gt; mutator</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSkillUnlockHook</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId, Action&lt;CharacterBody3D&gt; onUnlocked</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">RegisterSkillCondition</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId, Func&lt;CharacterBody3D, <span class="hljs-built_in">bool</span>&gt; condition</span>)</span>;
+    <span class="hljs-function">IReadOnlyList&lt;ModSkillDefinition&gt; <span class="hljs-title">GetAllSkills</span>()</span>;
+    <span class="hljs-function">ModSkillDefinition <span class="hljs-title">GetSkill</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId</span>)</span>;
+    <span class="hljs-function">IReadOnlyList&lt;ModSkillCategoryDefinition&gt; <span class="hljs-title">GetCategories</span>()</span>;
+    <span class="hljs-function">ModSkillCategoryDefinition <span class="hljs-title">GetCategory</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> categoryId</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">IsSkillUnlocked</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">bool</span> <span class="hljs-title">UnlockSkill</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> skillId</span>)</span>;
+    <span class="hljs-function"><span class="hljs-built_in">int</span> <span class="hljs-title">GetSkillPoints</span>()</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">AddSkillPoints</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> points</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">SetSkillPoints</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> points</span>)</span>;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">ResetSkills</span>(<span class="hljs-params"><span class="hljs-built_in">bool</span> refundPoints = <span class="hljs-literal">true</span></span>)</span>;
+    <span class="hljs-keyword">event</span> Action&lt;<span class="hljs-built_in">string</span>, CharacterBody3D&gt; OnSkillUnlocked;
+    <span class="hljs-function"><span class="hljs-keyword">void</span> <span class="hljs-title">UnregisterAllForMod</span>(<span class="hljs-params"><span class="hljs-built_in">string</span> modId</span>)</span>;
+}</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="19-scene-importing-godot-editor-ui-amp-3d-scenes-imodassetloader-amp-imodsceneservice">
+      19. Scene Importing: Godot Editor UI &amp; 3D Scenes (<code>IModAssetLoader</code> &amp; <code>IModSceneService</code>)
+      <a href="#19-scene-importing-godot-editor-ui-amp-3d-scenes-imodassetloader-amp-imodsceneservice" class="header-anchor" aria-label="Link to 19. Scene Importing: Godot Editor UI &amp; 3D Scenes (IModAssetLoader &amp; IModSceneService)">#</a>
+    </h2>
+  <p>In addition to procedural C# layout (e.g. creating <code>StyleBoxFlat</code>, <code>Control</code>, and containers in code), mods can design full <code>.tscn</code> scenes in the Godot Editor (with all nodes, themes, animations, signals, and C# scripts) and import them directly into HOTELZERO at runtime:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// 1. Loading UI Scenes (.tscn) designed in Godot:</span>
+Control myCustomUi = context.AssetLoader.LoadUiScene(<span class="hljs-string">&quot;scenes/my_custom_menu.tscn&quot;</span>);
+GetTree().Root.AddChild(myCustomUi);
+
+<span class="hljs-comment">// 2. Loading 3D Scenes (.tscn) designed in Godot:</span>
+Node3D my3DProp = context.AssetLoader.Load3DScene(<span class="hljs-string">&quot;scenes/my_3d_prop.tscn&quot;</span>);
+currentRoom.AddChild(my3DProp);
+
+<span class="hljs-comment">// 3. Strongly typed node instantiation:</span>
+CanvasLayer hudLayer = context.AssetLoader.LoadScene&lt;CanvasLayer&gt;(<span class="hljs-string">&quot;scenes/custom_hud.tscn&quot;</span>);
+
+<span class="hljs-comment">// 4. Loading packed PCK archives:</span>
+PackedScene scene = context.AssetLoader.LoadScene(<span class="hljs-string">&quot;scenes/exported_package.pck&quot;</span>);</code></pre>
+    </div>
   
         </div>
 
@@ -886,7 +977,7 @@ context.Npcs.RegisterNpc(<span class="hljs-keyword">new</span> ModNpcDefinition
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li><li><a href="#7-interaction-system-imodinteractionservice" class="toc-link ">7. Interaction System (IModInteractionService)</a></li><li><a href="#example-interactive-secret-console" class="toc-link subheading">Example: Interactive Secret Console</a></li><li><a href="#8-interactable-scenes-npcs-text-panels-imodnpcservice" class="toc-link ">8. Interactable Scenes, NPCs & Text Panels (IModNpcService)</a></li><li><a href="#example-interactable-scene-dialogue-npc" class="toc-link subheading">Example: Interactable Scene / Dialogue NPC</a></li><li><a href="#9-scenes-transitions-secret-rooms-imodsceneservice" class="toc-link ">9. Scenes, Transitions & Secret Rooms (IModSceneService)</a></li><li><a href="#10-3d-entity-node-factory-imodentityservice" class="toc-link ">10. 3D Entity & Node Factory (IModEntityService)</a></li><li><a href="#11-custom-weapons-combat-mechanics-imodweaponservice" class="toc-link ">11. Custom Weapons & Combat Mechanics (IModWeaponService)</a></li><li><a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="toc-link ">12. Multiplayer Modding Architecture (IModMultiplayerService)</a></li><li><a href="#13-official-mod-credits-api-imodcreditsservice" class="toc-link ">13. Official Mod Credits API (IModCreditsService)</a></li><li><a href="#14-elevator-system-themed-variations-imodelevatorservice" class="toc-link ">14. Elevator System & Themed Variations (IModElevatorService)</a></li><li><a href="#15-controlled-scene-overrides-customization-imodsceneservice" class="toc-link ">15. Controlled Scene Overrides & Customization (IModSceneService)</a></li><li><a href="#16-procedural-room-generation-api-imodroomservice" class="toc-link ">16. Procedural Room Generation API (IModRoomService)</a></li><li><a href="#17-ui-customizers-menus-safe-player-telemetry-imoduiservice" class="toc-link ">17. UI Customizers, Menus & Safe Player Telemetry (IModUiService)</a></li>
+        <li><a href="#namespaces-overview" class="toc-link ">Namespaces Overview</a></li><li><a href="#1-lifecycle-interface-imod" class="toc-link ">1. Lifecycle Interface: IMod</a></li><li><a href="#imodcontext-services-properties" class="toc-link subheading">IModContext Services & Properties</a></li><li><a href="#2-gameplay-hook-interfaces" class="toc-link ">2. Gameplay Hook Interfaces</a></li><li><a href="#2-1-istaminahook" class="toc-link subheading">2.1. IStaminaHook</a></li><li><a href="#2-2-ijumphook" class="toc-link subheading">2.2. IJumpHook</a></li><li><a href="#2-3-imovementhook" class="toc-link subheading">2.3. IMovementHook</a></li><li><a href="#2-4-icombathook" class="toc-link subheading">2.4. ICombatHook</a></li><li><a href="#2-5-ienemyhook" class="toc-link subheading">2.5. IEnemyHook</a></li><li><a href="#2-6-ilevelgenhook" class="toc-link subheading">2.6. ILevelGenHook</a></li><li><a href="#2-7-igameeventhook" class="toc-link subheading">2.7. IGameEventHook</a></li><li><a href="#3-safe-runtime-asset-loading-modassetloader" class="toc-link ">3. Safe Runtime Asset Loading (ModAssetLoader)</a></li><li><a href="#4-modregistry-api" class="toc-link ">4. ModRegistry API</a></li><li><a href="#5-mod-settings-api-imodsettingsservice" class="toc-link ">5. Mod Settings API (IModSettingsService)</a></li><li><a href="#6-graphics-modding-api-imodgraphicsservice" class="toc-link ">6. Graphics Modding API (IModGraphicsService)</a></li><li><a href="#7-interaction-system-imodinteractionservice" class="toc-link ">7. Interaction System (IModInteractionService)</a></li><li><a href="#example-interactive-secret-console" class="toc-link subheading">Example: Interactive Secret Console</a></li><li><a href="#8-interactable-scenes-npcs-text-panels-imodnpcservice" class="toc-link ">8. Interactable Scenes, NPCs & Text Panels (IModNpcService)</a></li><li><a href="#example-interactable-scene-dialogue-npc" class="toc-link subheading">Example: Interactable Scene / Dialogue NPC</a></li><li><a href="#9-scenes-transitions-secret-rooms-imodsceneservice" class="toc-link ">9. Scenes, Transitions & Secret Rooms (IModSceneService)</a></li><li><a href="#10-3d-entity-node-factory-imodentityservice" class="toc-link ">10. 3D Entity & Node Factory (IModEntityService)</a></li><li><a href="#11-custom-weapons-combat-mechanics-imodweaponservice" class="toc-link ">11. Custom Weapons & Combat Mechanics (IModWeaponService)</a></li><li><a href="#12-multiplayer-modding-architecture-imodmultiplayerservice" class="toc-link ">12. Multiplayer Modding Architecture (IModMultiplayerService)</a></li><li><a href="#13-official-mod-credits-api-imodcreditsservice" class="toc-link ">13. Official Mod Credits API (IModCreditsService)</a></li><li><a href="#14-elevator-system-themed-variations-imodelevatorservice" class="toc-link ">14. Elevator System & Themed Variations (IModElevatorService)</a></li><li><a href="#15-controlled-scene-overrides-customization-imodsceneservice" class="toc-link ">15. Controlled Scene Overrides & Customization (IModSceneService)</a></li><li><a href="#16-procedural-room-generation-api-imodroomservice" class="toc-link ">16. Procedural Room Generation API (IModRoomService)</a></li><li><a href="#17-ui-customizers-menus-safe-player-telemetry-imoduiservice" class="toc-link ">17. UI Customizers, Menus & Safe Player Telemetry (IModUiService)</a></li><li><a href="#18-skills-progression-system-imodskillsservice" class="toc-link ">18. Skills & Progression System (IModSkillsService)</a></li><li><a href="#19-scene-importing-godot-editor-ui-3d-scenes-imodassetloader-imodsceneservice" class="toc-link ">19. Scene Importing: Godot Editor UI & 3D Scenes (IModAssetLoader & IModSceneService)</a></li>
       </ul>
     </aside>
   </div>
