@@ -52,6 +52,7 @@ const NAVIGATION = [
       { id: "scenarios", title: "Rooms & Procedural Gen", source: "MAPS_AND_PROCEDURAL_GENERATION.md", path: "scenarios" },
       { id: "narrative", title: "Story & Quests", source: "STORY_AND_EVENTS.md", path: "narrative" },
       { id: "enemies", title: "Enemies & AI", source: "ENEMIES_AND_AI.md", path: "enemies" },
+      { id: "ui", title: "UI, HUD & Skill Indicators", source: "UI_AND_INPUT.md", path: "ui" },
       { id: "input", title: "Custom Input Actions", source: "INPUT_ACTIONS_AND_REBINDING.md", path: "input" }
     ]
   },
@@ -470,6 +471,7 @@ Demonstrates scene overrides and procedural generation extensions introduced in 
 Demonstrates anti-tamper UI extensions, credits roll integration, and elevator reuse introduced in SDK v1.2.2:
 
 - **Directory:** \`examples/UIAndElevatorExpansionKit/\`
+- Includes a \`ProgressStep\` tint customizer for all 30 skill rank indicators; texture and material replacements use the same hook.
 - **Achievement Classification:** \`CompatibleContent\` (UI enhancement & asset variations).
 - **5 Core Demonstrations:**
   6. **Main Menu Layout Customization:** Customizing main menu composition while strictly honoring the protected \`Menu/DollengoLogo\` credits button.

@@ -598,5 +598,86 @@ public interface IModUiService
 }
 ```
 
+---
 
+## 18. Skills & Progression System (`IModSkillsService`)
 
+Provides tools to register custom skills, custom skill categories, override icons and texts, attach unlock callbacks, and manage skill points without exposing internal source code.
+
+```csharp
+public class ModSkillCategoryDefinition
+{
+    public string Id { get; set; } = string.Empty;
+    public string DisplayName { get; set; } = string.Empty;
+    public Texture2D Icon { get; set; }
+    public string IconPath { get; set; } = string.Empty;
+    public int DisplayOrder { get; set; } = 0;
+}
+
+public class ModSkillDefinition
+{
+    public string Id { get; set; } = string.Empty;
+    public string CategoryId { get; set; } = "mobility"; // "mobility", "combat", "survival", or custom
+    public int Level { get; set; } = 1;                   // 1 to 10
+    public int Cost { get; set; } = 1;                    // Skill points required
+    public string DisplayName { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public Texture2D Icon { get; set; }
+    public string IconPath { get; set; } = string.Empty;
+    public float Value { get; set; } = 0f;
+    public float Duration { get; set; } = 0f;
+    public float Cooldown { get; set; } = 0f;
+    public Action<CharacterBody3D> OnUnlocked { get; set; }
+    public Action<CharacterBody3D, float> OnTick { get; set; }
+    public Func<CharacterBody3D, bool> UnlockCondition { get; set; }
+}
+
+public interface IModSkillsService
+{
+    void RegisterSkill(ModSkillDefinition definition);
+    void RegisterCategory(ModSkillCategoryDefinition category);
+    void OverrideSkillIcon(string skillId, Texture2D icon);
+    void OverrideSkillIcon(string skillId, string iconPath);
+    void OverrideSkillText(string skillId, string displayName, string description);
+    void OverrideSkill(string skillId, Action<ModSkillDefinition> mutator);
+    void RegisterSkillUnlockHook(string skillId, Action<CharacterBody3D> onUnlocked);
+    void RegisterSkillCondition(string skillId, Func<CharacterBody3D, bool> condition);
+    IReadOnlyList<ModSkillDefinition> GetAllSkills();
+    ModSkillDefinition GetSkill(string skillId);
+    IReadOnlyList<ModSkillCategoryDefinition> GetCategories();
+    ModSkillCategoryDefinition GetCategory(string categoryId);
+    bool IsSkillUnlocked(string skillId);
+    int GetSkillRank(string skillId); // 0, 1 or 2; retained across purchase phases
+    int GetSkillPhase(); // 1 or 2
+    float GetSkillValue(string skillId); // base value * owned rank
+    bool UnlockSkill(string skillId);
+    int GetSkillPoints();
+    void AddSkillPoints(int points);
+    void SetSkillPoints(int points);
+    void ResetSkills(bool refundPoints = true);
+    event Action<string, CharacterBody3D> OnSkillUnlocked;
+    void UnregisterAllForMod(string modId);
+}
+```
+
+---
+
+## 19. Scene Importing: Godot Editor UI & 3D Scenes (`IModAssetLoader` & `IModSceneService`)
+
+In addition to procedural C# layout (e.g. creating `StyleBoxFlat`, `Control`, and containers in code), mods can design full `.tscn` scenes in the Godot Editor (with all nodes, themes, animations, signals, and C# scripts) and import them directly into HOTELZERO at runtime:
+
+```csharp
+// 1. Loading UI Scenes (.tscn) designed in Godot:
+Control myCustomUi = context.AssetLoader.LoadUiScene("scenes/my_custom_menu.tscn");
+GetTree().Root.AddChild(myCustomUi);
+
+// 2. Loading 3D Scenes (.tscn) designed in Godot:
+Node3D my3DProp = context.AssetLoader.Load3DScene("scenes/my_3d_prop.tscn");
+currentRoom.AddChild(my3DProp);
+
+// 3. Strongly typed node instantiation:
+CanvasLayer hudLayer = context.AssetLoader.LoadScene<CanvasLayer>("scenes/custom_hud.tscn");
+
+// 4. Loading packed PCK archives:
+PackedScene scene = context.AssetLoader.LoadScene("scenes/exported_package.pck");
+```

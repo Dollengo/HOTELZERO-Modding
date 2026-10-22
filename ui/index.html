@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI and Input Integration — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="HOTELZERO features unified controller, keyboard, and mouse support across all menus and gameplay HUDs.">
+  <meta name="author" content="Dollengo">
+  <meta property="og:title" content="UI and Input Integration — HOTELZERO Modding">
+  <meta property="og:description" content="HOTELZERO features unified controller, keyboard, and mouse support across all menus and gameplay HUDs.">
+  <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
+  <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
+  <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
+  <link rel="stylesheet" href="/HOTELZERO-Modding/styles/main.css">
+</head>
+<body data-base-path="/HOTELZERO-Modding">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-left">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu">☰</button>
+      <a href="/HOTELZERO-Modding/" class="brand-link">
+        <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG_NOBORDER_HQ.png" alt="HOTELZERO Official Logo" class="brand-logo">
+        <span class="brand-badge">Modding SDK</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <button class="search-trigger-btn" id="searchTriggerBtn">
+        <span class="search-icon-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Search documentation, APIs, commands...
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <a href="/HOTELZERO-Modding/download/" class="nav-action-btn primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Download SDK
+      </a>
+      <a href="https://github.com/Dollengo/HOTELZERO-Modding" target="_blank" rel="noopener" class="nav-action-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Body -->
+  <div class="page-container">
+    <!-- Left Sidebar -->
+    <aside class="docs-sidebar">
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Architecture & Packaging</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">C# Modding API</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/ui/" class="sidebar-link active">UI, HUD & Skill Indicators</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Systems & Configuration</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Integrity, Saves & Legal</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link ">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Examples & Maintenance</div>
+        <ul class="sidebar-links">
+          <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-main">
+      <article>
+        <header class="article-header">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/HOTELZERO-Modding/">Home</a>
+            <span class="separator">/</span>
+            <span>C# Modding API</span>
+            <span class="separator">/</span>
+            <span class="current">UI and Input Integration</span>
+          </nav>
+          <h1 class="article-title">UI and Input Integration</h1>
+
+          <p class="article-lead">HOTELZERO features unified controller, keyboard, and mouse support across all menus and gameplay HUDs.</p>
+
+        </header>
+
+        <div class="content-body">
+          <p>HOTELZERO features unified controller, keyboard, and mouse support across all menus and gameplay HUDs.</p>
+<hr>
+
+    <h2 id="1-mods-menu-integration">
+      1. Mods Menu Integration
+      <a href="#1-mods-menu-integration" class="header-anchor" aria-label="Link to 1. Mods Menu Integration">#</a>
+    </h2>
+  <p>The Mods panel is embedded into both the Main Menu and the Pause Menu:</p>
+<ul>
+<li><strong>Main Menu Path</strong>: <code>Menu/VBoxContainer/ModsButton</code> -&gt; opens <code>Mods</code> Control.</li>
+<li><strong>Pause Menu Path</strong>: <code>Main/VBoxContainer/Mods</code> -&gt; opens <code>Mods</code> Control.</li>
+<li><strong>Item Container</strong>: <code>Mods/ScrollContainer/VBoxContainer</code> populated with instances of <code>res://Scenes/sample_mod.tscn</code>.</li>
+</ul>
+<hr>
+
+    <h2 id="2-controller-navigation-amp-checkbox-rules">
+      2. Controller Navigation &amp; Checkbox Rules
+      <a href="#2-controller-navigation-amp-checkbox-rules" class="header-anchor" aria-label="Link to 2. Controller Navigation &amp; Checkbox Rules">#</a>
+    </h2>
+  <p>To ensure seamless gamepad operation:</p>
+<ul>
+<li>The <code>ToggleMod</code> CheckBox has <code>FocusMode = FocusModeEnum.None</code> when navigating with a gamepad.</li>
+<li>Gamepad D-Pad and analog stick navigation moves focus across the entire mod item, rather than getting stuck inside individual checkboxes.</li>
+<li>The gamepad confirm button selects the item; it does <strong>not</strong> inadvertently toggle the mod state.</li>
+<li>Mouse input can click the checkbox to toggle mods on the Main Menu.</li>
+<li>In the Pause Menu, all checkboxes are locked to prevent mid-run tampering.</li>
+</ul>
+<hr>
+
+    <h2 id="3-dynamic-device-icons-esckey-back-button">
+      3. Dynamic Device Icons (EscKey / Back Button)
+      <a href="#3-dynamic-device-icons-esckey-back-button" class="header-anchor" aria-label="Link to 3. Dynamic Device Icons (EscKey / Back Button)">#</a>
+    </h2>
+  <p>The <code>EscKey</code> TextureRect at <code>Mods/EscKey</code> automatically adapts its glyph based on the active input device:</p>
+<ul>
+<li><strong>Keyboard/Mouse</strong>: Standard <code>Esc</code> key glyph (<code>Images/InputIcons/Keyboard &amp; Mouse/Default/keyboard_escape.png</code>).</li>
+<li><strong>Xbox Controller</strong>: <code>B</code> button glyph (<code>Images/InputIcons/Xbox Series/Default/xbox_button_b.png</code>).</li>
+<li><strong>PlayStation Controller</strong>: Circle (<code>○</code>) button glyph (<code>Images/InputIcons/PlayStation 5/Default/playstation_button_circle.png</code>).</li>
+<li><strong>Nintendo Switch</strong>: <code>B</code> button glyph (<code>Images/InputIcons/Nintendo Switch/Default/switch_button_b.png</code>).</li>
+</ul>
+<p>Device switches are detected dynamically as input occurs.</p>
+<hr>
+
+    <h2 id="4-hover-tooltip-delay-and-fade-transitions">
+      4. Hover Tooltip Delay and Fade Transitions
+      <a href="#4-hover-tooltip-delay-and-fade-transitions" class="header-anchor" aria-label="Link to 4. Hover Tooltip Delay and Fade Transitions">#</a>
+    </h2>
+  <p>All tooltips in the Mods menu employ an intuitive hover delay:</p>
+<ul>
+<li>Hovering over a mod item triggers a smooth fade-in of the mod&#39;s description panel using <code>res://Fonts/Elms_Sans/static/ElmsSans-Bold.ttf</code>.</li>
+<li>Moving the cursor away immediately cancels the timer and fades the description out.</li>
+<li>Hovering over the <code>DangerIcon</code> displays a contextual reason for achievement disqualification. When playing on gamepad/controller, the disqualification description is displayed underneath the mod description for streamlined gamepad navigation.</li>
+</ul>
+<hr>
+
+    <h2 id="5-dynamic-fonts-typography-amp-text-overrides">
+      5. Dynamic Fonts, Typography &amp; Text Overrides
+      <a href="#5-dynamic-fonts-typography-amp-text-overrides" class="header-anchor" aria-label="Link to 5. Dynamic Fonts, Typography &amp; Text Overrides">#</a>
+    </h2>
+  <p>Mods can alter fonts, text, font sizes, colors, and horizontal/vertical alignments across the entire UI hierarchy.</p>
+
+    <h3 id="5-1-dynamic-font-loading">
+      5.1 Dynamic Font Loading
+      <a href="#5-1-dynamic-font-loading" class="header-anchor" aria-label="Link to 5.1 Dynamic Font Loading">#</a>
+    </h3>
+  <p>Load TTF, OTF, WOFF, or WOFF2 fonts bundled directly within your mod folder:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp">Font customFont = context.AssetLoader.LoadFont(<span class="hljs-string">&quot;fonts/gothic_creepy.ttf&quot;</span>);</code></pre>
+    </div>
+
+    <h3 id="5-2-direct-control-customization">
+      5.2 Direct Control Customization
+      <a href="#5-2-direct-control-customization" class="header-anchor" aria-label="Link to 5.2 Direct Control Customization">#</a>
+    </h3>
+  <p>Modify individual controls directly in code:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// Set font and font size</span>
+context.Ui.SetControlFont(myLabel, customFont);
+context.Ui.SetControlFontSize(myLabel, <span class="hljs-number">28</span>);
+
+<span class="hljs-comment">// Adjust alignment</span>
+context.Ui.SetControlAlignment(myLabel, HorizontalAlignment.Center, VerticalAlignment.Center);
+
+<span class="hljs-comment">// Set text directly</span>
+context.Ui.SetControlText(myLabel, <span class="hljs-string">&quot;Hotel Zero - Modded Edition&quot;</span>);</code></pre>
+    </div>
+
+    <h3 id="5-3-typography-rules-amp-global-overrides">
+      5.3 Typography Rules &amp; Global Overrides
+      <a href="#5-3-typography-rules-amp-global-overrides" class="header-anchor" aria-label="Link to 5.3 Typography Rules &amp; Global Overrides">#</a>
+    </h3>
+  <p>Register declarative rules to automatically style matching UI nodes across menus:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// 1. Set global default font for all UI controls</span>
+context.Ui.SetGlobalFont(customFont);
+
+<span class="hljs-comment">// 2. Override specific node types or names</span>
+context.Ui.RegisterTypographyOverride(context.Manifest.Id, <span class="hljs-keyword">new</span> TypographyOverrideRule
+{
+    TargetNodeNameOrType = <span class="hljs-string">&quot;Button&quot;</span>, <span class="hljs-comment">// Or &quot;Label&quot;, &quot;RichTextLabel&quot;, &quot;*&quot;, or specific Node Name</span>
+    Font = customFont,
+    FontSize = <span class="hljs-number">20</span>,
+    HorizontalAlign = HorizontalAlignment.Center,
+    VerticalAlign = VerticalAlignment.Center,
+    FontColor = <span class="hljs-keyword">new</span> Color(<span class="hljs-number">0.9f</span>, <span class="hljs-number">0.85f</span>, <span class="hljs-number">0.7f</span>)
+});
+
+<span class="hljs-comment">// 3. String &amp; localization overrides</span>
+context.Ui.RegisterTextOverride(<span class="hljs-string">&quot;PLAY&quot;</span>, <span class="hljs-string">&quot;ENTER THE NIGHTMARE&quot;</span>);
+context.Ui.RegisterTextOverride(<span class="hljs-string">&quot;MODS&quot;</span>, <span class="hljs-string">&quot;CUSTOM EXPANSIONS&quot;</span>);
+
+<span class="hljs-comment">// 4. Apply overrides recursively across the active scene tree</span>
+<span class="hljs-keyword">if</span> (Engine.GetMainLoop() <span class="hljs-keyword">is</span> SceneTree tree &amp;&amp; tree.Root != <span class="hljs-literal">null</span>)
+{
+    context.Ui.ApplyTypographyOverrides(tree.Root);
+}</code></pre>
+    </div>
+  <p>All registered typography rules and custom HUD elements are automatically cleaned up when the mod is unloaded or disabled.</p>
+<hr>
+
+    <h2 id="6-menu-customization-amp-anti-tamper-protected-elements">
+      6. Menu Customization &amp; Anti-Tamper Protected Elements
+      <a href="#6-menu-customization-amp-anti-tamper-protected-elements" class="header-anchor" aria-label="Link to 6. Menu Customization &amp; Anti-Tamper Protected Elements">#</a>
+    </h2>
+  <p>SDK v1.2.2 introduces official hooks to customize the Main Menu, Pause Menu, and Equipment Menu layouts.</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-comment">// Customize Main Menu layout</span>
+context.UI.RegisterMainMenuCustomizer(mainMenuControl =&gt;
+{
+    <span class="hljs-comment">// Apply styling, rearrange layout, or add community indicators</span>
+});
+
+<span class="hljs-comment">// Customize Pause Menu</span>
+context.UI.RegisterPauseMenuCustomizer(pauseMenuControl =&gt;
+{
+    <span class="hljs-comment">// Add custom buttons or telemetry displays</span>
+});
+
+<span class="hljs-comment">// Customize Equipment Menu</span>
+context.UI.RegisterEquipmentMenuCustomizer(equipmentMenuControl =&gt;
+{
+    <span class="hljs-comment">// Add custom inventory tabs or tooltips</span>
+});</code></pre>
+    </div>
+
+    <h3 id="skill-rank-indicators-progressstep">
+      Skill rank indicators: <code>ProgressStep</code>
+      <a href="#skill-rank-indicators-progressstep" class="header-anchor" aria-label="Link to Skill rank indicators: ProgressStep">#</a>
+    </h3>
+  <p>Every base-game skill frame contains a <code>TextureProgressBar</code> named <code>ProgressStep</code>, for example:
+<code>EquipmentMenu/SkillsTab/LevelFrame_Mobility/Control/SkillFrame3/ProgressStep</code>.
+The same structure exists under <code>LevelFrame_Combat</code> and <code>LevelFrame_Survival</code>.</p>
+<p>These bars are customizable through the existing equipment menu hook, without private game scripts:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp">context.UI.RegisterEquipmentMenuCustomizer(anchor =&gt;
+{
+    <span class="hljs-comment">// The callback receives a Control inside the CanvasLayer, or a custom menu root.</span>
+    <span class="hljs-keyword">var</span> skills = anchor.GetNodeOrNull&lt;Control&gt;(<span class="hljs-string">&quot;SkillsTab&quot;</span>)
+        ?? anchor.GetParent()?.GetNodeOrNull&lt;Control&gt;(<span class="hljs-string">&quot;SkillsTab&quot;</span>);
+    <span class="hljs-keyword">if</span> (skills == <span class="hljs-literal">null</span>) <span class="hljs-keyword">return</span>;
+    <span class="hljs-keyword">foreach</span> (Node node <span class="hljs-keyword">in</span> skills.FindChildren(<span class="hljs-string">&quot;ProgressStep&quot;</span>, <span class="hljs-string">&quot;TextureProgressBar&quot;</span>, <span class="hljs-literal">true</span>, <span class="hljs-literal">false</span>))
+    {
+        <span class="hljs-keyword">var</span> bar = (TextureProgressBar)node;
+        bar.TintProgress = <span class="hljs-keyword">new</span> Color(<span class="hljs-number">0.25f</span>, <span class="hljs-number">0.85f</span>, <span class="hljs-number">1f</span>);
+        <span class="hljs-comment">// Optional replacement textures loaded from your mod folder:</span>
+        <span class="hljs-comment">// bar.TextureUnder = context.AssetLoader.LoadTexture(&quot;textures/steps_empty.png&quot;);</span>
+        <span class="hljs-comment">// bar.TextureProgress = context.AssetLoader.LoadTexture(&quot;textures/steps_full.png&quot;);</span>
+        <span class="hljs-comment">// Material, FillMode, tints, anchors and offsets can also be customized.</span>
+    }
+});</code></pre>
+    </div>
+  <p>The game updates <code>Value</code> to the owned rank, sets the range to <code>0..2</code>, and makes the bar visible only when its value is greater than zero. Styling survives UI refreshes. Keep <code>SkillProgress</code> (hold-to-unlock feedback) separate from <code>ProgressStep</code> (owned rank).</p>
+<p>All three reachable paths must be completed before phase 2 opens. Mutually exclusive alternatives count as resolved for the current phase. The tree then reopens from its roots, preserving the chosen skill IDs, owned bonuses and <code>1/2</code> indicators. Repurchasing a skill upgrades its magnitude to twice its base value and displays <code>2/2</code>; ranks stop at 2. A different fork choice in phase 2 starts that alternative at rank 1. Explicit respecs and new runs clear both ranks.</p>
+<p>Mods can read <code>context.Skills.GetSkillRank(id)</code>, <code>GetSkillPhase()</code> and <code>GetSkillValue(id)</code>. <code>IsSkillUnlocked(id)</code> remains true for owned skills after phase rollover. Unlock hooks run on each purchase; use the rank query to apply the intended total or incremental effect. <code>UnlockSkill(id)</code> grants a rank without consuming points, limited to one grant per phase and a maximum rank of 2.</p>
+<p>The compiled example in <code>examples/UIAndElevatorExpansionKit</code> demonstrates bar tint customization.</p>
+
+    <h3 id="6-1-protected-node-menu-dollengologo-main-menu">
+      6.1. Protected Node: <code>Menu/DollengoLogo</code> (Main Menu)
+      <a href="#6-1-protected-node-menu-dollengologo-main-menu" class="header-anchor" aria-label="Link to 6.1. Protected Node: Menu/DollengoLogo (Main Menu)">#</a>
+    </h3>
+  <div class="callout important">
+  <div class="callout-title">Important</div>
+  <p>The node <code>Menu/DollengoLogo</code> opens the official Credits screen.</p>
+
+</div>
+
+<blockquote>
+<p>The game&#39;s engine actively monitors this button: mods <strong>cannot</strong> remove, hide, disable, or unhook it.
+Even if a mod replaces or restyles the main menu, the engine guarantees <code>Menu/DollengoLogo</code> remains present, visible, enabled, and linked to the credits system.</p>
+</blockquote>
+
+    <h3 id="6-2-protected-nodes-main-dangericon-amp-main-dangericon-modname-pause-menu">
+      6.2. Protected Nodes: <code>Main/DangerIcon</code> &amp; <code>Main/DangerIcon/ModName</code> (Pause Menu)
+      <a href="#6-2-protected-nodes-main-dangericon-amp-main-dangericon-modname-pause-menu" class="header-anchor" aria-label="Link to 6.2. Protected Nodes: Main/DangerIcon &amp; Main/DangerIcon/ModName (Pause Menu)">#</a>
+    </h3>
+  <div class="callout warning">
+  <div class="callout-title">Warning</div>
+  <p>The nodes <code>Main/DangerIcon</code> (<code>TextureRect</code>) and <code>Main/DangerIcon/ModName</code> (<code>Label</code>) inform players when active mods alter gameplay balance or disable achievements.</p>
+
+</div>
+
+<blockquote>
+<p>The engine actively ensures these elements remain visible and untampered with whenever an active mod disables achievements, even if a mod replaces the pause menu scene.</p>
+</blockquote>
+<hr>
+
+    <h2 id="7-official-mod-credits-registration-imodcreditsservice">
+      7. Official Mod Credits Registration (<code>IModCreditsService</code>)
+      <a href="#7-official-mod-credits-registration-imodcreditsservice" class="header-anchor" aria-label="Link to 7. Official Mod Credits Registration (IModCreditsService)">#</a>
+    </h2>
+  <p>Mods can register their creator attribution, which is automatically displayed in the game&#39;s official Credits roll:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> credit = <span class="hljs-keyword">new</span> ModCreditEntry
+{
+    ModId = context.Manifest.Id,
+    ModName = <span class="hljs-string">&quot;Underground Overhaul&quot;</span>,
+    Author = <span class="hljs-string">&quot;Alex Mercer&quot;</span>,
+    RoleOrDescription = <span class="hljs-string">&quot;Level Design &amp; Atmospheric Audio&quot;</span>,
+    Contributors = <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">string</span>&gt; { <span class="hljs-string">&quot;John Doe (Textures)&quot;</span>, <span class="hljs-string">&quot;Jane Smith (Soundtrack)&quot;</span> }
+};
+
+context.Credits.RegisterModCredit(credit);</code></pre>
+    </div>
+  <hr>
+
+    <h2 id="8-safe-player-telemetry-for-custom-huds-playerhudstate">
+      8. Safe Player Telemetry for Custom HUDs (<code>PlayerHudState</code>)
+      <a href="#8-safe-player-telemetry-for-custom-huds-playerhudstate" class="header-anchor" aria-label="Link to 8. Safe Player Telemetry for Custom HUDs (PlayerHudState)">#</a>
+    </h2>
+  <p>Custom HUD widgets can query real-time player telemetry without needing access to base game internal scripts:</p>
+
+    <div class="code-block-wrapper">
+      <div class="code-header">
+        <span class="code-lang">csharp</span>
+        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+      </div>
+      <pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> hudElement = <span class="hljs-keyword">new</span> CustomHudElement(<span class="hljs-string">&quot;floor_stats_widget&quot;</span>, () =&gt;
+{
+    <span class="hljs-keyword">var</span> label = <span class="hljs-keyword">new</span> Label();
+    <span class="hljs-keyword">var</span> timer = <span class="hljs-keyword">new</span> Godot.Timer { WaitTime = <span class="hljs-number">0.5f</span>, Autostart = <span class="hljs-literal">true</span> };
+    timer.Timeout += () =&gt;
+    {
+        <span class="hljs-keyword">if</span> (GodotObject.IsInstanceValid(label))
+        {
+            PlayerHudState telemetry = context.UI.GetPlayerHudState();
+            label.Text = <span class="hljs-string">{{ARTICLE_CONTENT}}quot;Floor <span class="hljs-subst">{telemetry.CurrentFloor}</span> | HP: <span class="hljs-subst">{telemetry.CurrentHealth}</span>/<span class="hljs-subst">{telemetry.MaxHealth}</span> | Ammo: <span class="hljs-subst">{telemetry.CurrentAmmo}</span>&quot;</span>;
+        }
+    };
+    label.AddChild(timer);
+    <span class="hljs-keyword">return</span> label;
+});
+
+context.UI.RegisterHudElement(hudElement);</code></pre>
+    </div>
+
+        </div>
+
+        <!-- Next / Previous Page Navigation -->
+        <nav class="page-pagination" aria-label="Article Pagination">
+
+      <a href="/HOTELZERO-Modding/enemies/" class="prev">
+        <span class="pagination-label">← Previous</span>
+        <span class="pagination-title">Enemies & AI</span>
+      </a>
+
+      <a href="/HOTELZERO-Modding/input/" class="next">
+        <span class="pagination-label">Next →</span>
+        <span class="pagination-title">Custom Input Actions</span>
+      </a>
+
+        </nav>
+      </article>
+    </main>
+
+    <!-- Right Table of Contents -->
+    <aside class="docs-toc">
+      <div class="toc-title">On This Page</div>
+      <ul class="toc-links">
+        <li><span class="toc-link" style="opacity: 0.5;">No sections</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="https://steamcommunity.com/id/dollengo/" target="_blank" rel="noopener" class="footer-brand-link" aria-label="HOTELZERO on Steam Community">
+            <img src="/HOTELZERO-Modding/assets/HOTELZERO_NOBG.png" alt="HOTELZERO Logo" class="footer-hz-logo">
+          </a>
+          <a href="https://dollengo.com" target="_blank" rel="noopener" class="footer-brand-link" aria-label="Dollengo Official Site">
+            <img src="/HOTELZERO-Modding/assets/DollengoNoBG_Upscaled.png" alt="Dollengo Official Logo" class="footer-dollengo-logo">
+          </a>
+        </div>
+        <div class="footer-links">
+          <a href="/HOTELZERO-Modding/download/" class="nav-action-btn">Developer Download Kit</a>
+          <a href="/HOTELZERO-Modding/license/" class="nav-action-btn">HZML License</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright-text">&copy; Dollengo. All rights reserved.</p>
+        <p>HOTELZERO Modding Documentation & SDK. Official Platform for Mod Developers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal" role="dialog" aria-modal="true">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 10px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search documentation, classes, methods, manifest tags..." autocomplete="off">
+        <span class="kbd-shortcut">ESC</span>
+      </div>
+      <div class="search-results-list" id="searchResults">
+        <!-- Rendered by search.js -->
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to select</span>
+        <span><kbd>ESC</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/HOTELZERO-Modding/scripts/main.js"></script>
+  <script src="/HOTELZERO-Modding/scripts/search.js"></script>
+</body>
+</html>

@@ -110,25 +110,9 @@ def build_package():
     if os.path.exists(temp_zip_path):
         os.remove(temp_zip_path)
 
-    # Check if a pre-built versioned zip exists in source_dir/downloads or repo_dir/downloads
-    existing_candidates = [
-        os.path.join(source_dir, 'downloads', versioned_filename),
-        os.path.join(repo_dir, 'downloads', versioned_filename),
-        os.path.join(source_dir, 'downloads', generic_filename),
-        os.path.join(repo_dir, 'downloads', generic_filename)
-    ]
-
-    found_existing = False
-    for candidate in existing_candidates:
-        if os.path.isfile(candidate) and os.path.getsize(candidate) > 1024 * 50:
-            print(f"Using pre-built archive from: {candidate}")
-            shutil.copy2(candidate, temp_zip_path)
-            found_existing = True
-            break
-
-    if not found_existing:
-        print(f"Packaging SDK archive from {source_dir}...")
-        package_from_directory(source_dir, temp_zip_path)
+    # Rebuild from the source tree so same-version updates never reuse stale binaries or docs.
+    print(f"Packaging SDK archive from {source_dir}...")
+    package_from_directory(source_dir, temp_zip_path)
 
     size_bytes = os.path.getsize(temp_zip_path)
     size_mb = size_bytes / (1024 * 1024)
