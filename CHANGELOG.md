@@ -10,10 +10,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [v1.3.0] - 2026-10-22
 
 ### Added
+- **Equipment Menu & Skills Tab Architecture (`EquipmentMenu` & `SkillsTabUI`)**:
+  - **Unified Dual-Tab Interface**: The equipment overlay features a clean two-tab structure separating Weapon & Item Management (`EquipmentTab`) from the Roguelike Perk Progression Tree (`SkillsTab`).
+  - **Interactive TopBar Navigation**: Added full mouse-click and gamepad controller support to `EquipmentButton` and `SkillsButton` with hover feedback, active tab highlight indicators, smooth slide transition animations, and non-blocking input layers (`ZIndex = 30`).
+  - **Comprehensive Multi-Input Support & Dynamic Glyphs**:
+    - Tab switching via gamepad bumpers (`previous_tab` and `next_tab`) and direct mouse clicks.
+    - Hold-to-confirm skill unlocking mapped to Mouse Left Click and Space bar (with real-time circular hold fill and sound feedback), cleanly canceling on button release, window focus loss, or tab switching.
+    - Dynamic prompt icons automatically updating glyphs between keyboard/mouse (`T_Mouse_Left_Key_White.png`) and gamepad (`ui_accept`).
+  - **Dynamic 28-Language Category Localization**: All category headers and category mottos are dynamically translated across all 28 supported game languages:
+    - *Mobility*: "MOBILITY" / "SPEED. CONTROL. FLOW."
+    - *Combat*: "COMBAT" / "DAMAGE. AIM. TACTICS."
+    - *Survival*: "SURVIVAL" / "HEALTH. STAMINA. UTILITY."
+  - **Run-Based Progression Persistence Rules**: Skills, player levels, and allocated perks automatically reset when launching fresh runs from the Lobby (`hotel.tscn`) or test maps (`TestScene.tscn`), while cleanly persisting across floor-to-floor elevator transitions throughout an active run in `hotel_corridors.tscn`.
+  - **Full Point Refund Guarantee**: Skill tree resets and new tree rolls dynamically calculate refunded points using `Mathf.Max(SkillPointsSpent, (CurrentLevel - 1) - SkillPoints)`, guaranteeing that players always receive their full entitled points for their current level.
 - **Multiplayer Synchronized Skills & Perks Replication**:
-  - Full network replication of unlocked perks and attributes across all players in multiplayer sessions.
-  - Movement speed multipliers, maximum health upgrades, and combat perks are now accurately calculated for remote players, ensuring consistent visual animations, sprint speeds, and gameplay states across all connected peers.
-  - Server chat notification: In multiplayer matches, when any player levels up, a server broadcast announcement is dispatched notifying all players (`[SERVER] <Player> reached Level <Y>!`).
+  - Full network replication of unlocked perks and player attributes across all peers in multiplayer sessions.
+  - Remote player perk tracking (`RemoteUnlockedPerks`, `HasPlayerPerk`), allowing correct speed multipliers, maximum health pools, and animation blend states to be evaluated accurately on every client without desync.
+  - Multiplayer level-up announcement: In multiplayer matches, when any player levels up, a server broadcast chat message is sent to all peers notifying everyone of their milestone (`[SERVER] <Player> reached Level <Y>!`).
 - **Network Weapon & Tactic Pickup Replication**:
   - Added multi-peer pickup spawning RPCs (`RpcSpawnPickupEverywhere`) for dropped weapons and tactical equipment.
   - Dropping weapons or tactic items now guarantees physical instantiation and synchronization on all connected clients with preserved ammo counts and launch velocities.
