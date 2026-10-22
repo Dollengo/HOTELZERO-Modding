@@ -150,6 +150,17 @@ namespace UIAndElevatorExpansionKit
             {
                 context.Logger.Info("[UIAndElevatorExpansionKit] Equipment menu opened. Applying custom styling.");
                 // Customize tab background or add custom stat tooltips
+                var skills = equipmentControl.GetNodeOrNull<Control>("SkillsTab")
+                    ?? equipmentControl.GetParent()?.GetNodeOrNull<Control>("SkillsTab");
+                if (skills == null) return;
+                foreach (Node node in skills.FindChildren("ProgressStep", "TextureProgressBar", true, false))
+                {
+                    var bar = (TextureProgressBar)node;
+                    bar.TintProgress = new Color(0.25f, 0.85f, 1f);
+                    bar.TintUnder = new Color(0.35f, 0.4f, 0.5f);
+                    // TextureUnder, TextureProgress, Material and FillMode can also be customized.
+                    // The game owns Value (0..2) and hides the bar while Value == 0.
+                }
             });
 
             // 8c. Pause Menu Customizer

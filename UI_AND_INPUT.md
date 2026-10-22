@@ -130,6 +130,41 @@ context.UI.RegisterEquipmentMenuCustomizer(equipmentMenuControl =>
 });
 ```
 
+### Skill rank indicators: `ProgressStep`
+
+Every base-game skill frame contains a `TextureProgressBar` named `ProgressStep`, for example:
+`EquipmentMenu/SkillsTab/LevelFrame_Mobility/Control/SkillFrame3/ProgressStep`.
+The same structure exists under `LevelFrame_Combat` and `LevelFrame_Survival`.
+
+These bars are customizable through the existing equipment menu hook, without private game scripts:
+
+```csharp
+context.UI.RegisterEquipmentMenuCustomizer(anchor =>
+{
+    // The callback receives a Control inside the CanvasLayer, or a custom menu root.
+    var skills = anchor.GetNodeOrNull<Control>("SkillsTab")
+        ?? anchor.GetParent()?.GetNodeOrNull<Control>("SkillsTab");
+    if (skills == null) return;
+    foreach (Node node in skills.FindChildren("ProgressStep", "TextureProgressBar", true, false))
+    {
+        var bar = (TextureProgressBar)node;
+        bar.TintProgress = new Color(0.25f, 0.85f, 1f);
+        // Optional replacement textures loaded from your mod folder:
+        // bar.TextureUnder = context.AssetLoader.LoadTexture("textures/steps_empty.png");
+        // bar.TextureProgress = context.AssetLoader.LoadTexture("textures/steps_full.png");
+        // Material, FillMode, tints, anchors and offsets can also be customized.
+    }
+});
+```
+
+The game updates `Value` to the owned rank, sets the range to `0..2`, and makes the bar visible only when its value is greater than zero. Styling survives UI refreshes. Keep `SkillProgress` (hold-to-unlock feedback) separate from `ProgressStep` (owned rank).
+
+All three reachable paths must be completed before phase 2 opens. Mutually exclusive alternatives count as resolved for the current phase. The tree then reopens from its roots, preserving the chosen skill IDs, owned bonuses and `1/2` indicators. Repurchasing a skill upgrades its magnitude to twice its base value and displays `2/2`; ranks stop at 2. A different fork choice in phase 2 starts that alternative at rank 1. Explicit respecs and new runs clear both ranks.
+
+Mods can read `context.Skills.GetSkillRank(id)`, `GetSkillPhase()` and `GetSkillValue(id)`. `IsSkillUnlocked(id)` remains true for owned skills after phase rollover. Unlock hooks run on each purchase; use the rank query to apply the intended total or incremental effect. `UnlockSkill(id)` grants a rank without consuming points, limited to one grant per phase and a maximum rank of 2.
+
+The compiled example in `examples/UIAndElevatorExpansionKit` demonstrates bar tint customization.
+
 ### 6.1. Protected Node: `Menu/DollengoLogo` (Main Menu)
 > [!IMPORTANT]
 > The node `Menu/DollengoLogo` opens the official Credits screen.

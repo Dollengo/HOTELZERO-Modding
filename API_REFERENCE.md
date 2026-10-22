@@ -647,6 +647,9 @@ public interface IModSkillsService
     IReadOnlyList<ModSkillCategoryDefinition> GetCategories();
     ModSkillCategoryDefinition GetCategory(string categoryId);
     bool IsSkillUnlocked(string skillId);
+    int GetSkillRank(string skillId); // 0, 1 or 2; retained across purchase phases
+    int GetSkillPhase(); // 1 or 2
+    float GetSkillValue(string skillId); // base value * owned rank
     bool UnlockSkill(string skillId);
     int GetSkillPoints();
     void AddSkillPoints(int points);

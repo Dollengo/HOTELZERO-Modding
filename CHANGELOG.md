@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [v1.3.0] - 2026-10-22
 
+### Updated package (same version)
+- Skill frames now expose the live `ProgressStep` rank indicator (0..2, hidden at zero), with documented texture, tint, material and layout customization through equipment menu hooks.
+- Added `IModSkillsService.GetSkillRank`, `GetSkillPhase` and `GetSkillValue` for two-phase progression. Owned bonuses survive phase rollover; second purchases double the base magnitude.
+- Updated ModAPI binaries and the UIAndElevatorExpansionKit example, and rebuilt the standalone SDK archive without changing the 1.3.0 version.
+
 ### Added
 - **Equipment Menu & Skills Tab Architecture (`EquipmentMenu` & `SkillsTabUI`)**:
   - **Unified Dual-Tab Interface**: The equipment overlay features a clean two-tab structure separating Weapon & Item Management (`EquipmentTab`) from the Roguelike Perk Progression Tree (`SkillsTab`).
