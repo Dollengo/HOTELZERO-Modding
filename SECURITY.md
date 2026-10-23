@@ -34,3 +34,9 @@ Before any archive is opened or unpacked, the security subsystem performs strict
 1. **Non-Self-Reported Classification**: The mod loader dynamically analyzes requested permissions, modified systems, and assemblies. Declaring a mod as `"Cosmetic"` in `mod.json` will not bypass checks if the mod implements gameplay or stamina hooks.
 2. **Session Freezing**: Once a session begins with a cheat mod enabled, that run is permanently disqualified from achievements. Disabling the mod mid-run does not retroactively restore eligibility.
 3. **Internal Auth Tokens**: The `AchievementManager` requires an internal engine authentication GUID token to register progress, preventing external assemblies from calling achievement unlocks directly.
+
+## Protected runs (SDK 1.3.1)
+
+Core runs use authenticated device-bound encryption and host-enforced Steam identity admission. The SDK reserves `save.core*`, `save.import*`, `save.export*`, `save.decrypt*`, `save.device*`, `save.*`, `multiplayer.admission*`, `multiplayer.roster*` and `achievements.override*` permissions. Validators reject these declarations. Read-only `context.Runs` remains available.
+
+These APIs and validators are not a native-code sandbox. In-process C# mods or an attacker controlling the executable can bypass local application checks. Encryption cannot guarantee protection against a compromised OS/process or rollback. See [Run Sessions](RUN_SESSIONS.md) for the actual boundaries.

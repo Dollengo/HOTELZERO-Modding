@@ -107,3 +107,7 @@ Mods/
 ## Official Remote Repository
 This documentation and sample code is maintained independently at:
 `https://github.com/Dollengo/HOTELZERO-Modding.git`
+
+## v1.3.1: protected runs
+
+[Run Sessions](RUN_SESSIONS.md) covers checkpoint saves, six local slots, permanent multiplayer squads and the read-only mod API. Download `downloads/HOTELZERO_Modding_SDK_v1.3.1.zip` for the rebuilt toolkit and contracts.

@@ -222,3 +222,7 @@ context.UI.RegisterHudElement(hudElement);
 ```
 
 
+
+## Session UI (SDK 1.3.1)
+
+The main menu uses Play, Continue, Offline, Host and Join controls. Card and save-row interactions use Godot focusable button surfaces. Back hints follow `InputIconMapper` and `ui_cancel`; deletion is modal and defaults to No. Lobby codes are uppercase alphanumeric, with a maximum of six characters. Core save deletion, roster replacement and achievement flags are unavailable to UI mods. Use [run observation](RUN_SESSIONS.md) to react to checkpoints.

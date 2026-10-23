@@ -685,3 +685,7 @@ PackedScene scene = context.AssetLoader.LoadScene("scenes/exported_package.pck")
 
 
 
+
+## Run observation (SDK 1.3.1)
+
+`IModContext.Runs` provides immutable `ModRunStatus Status` and `event Action<ModRunStatus> CheckpointSaved`. No save keys, player identities or save mutation methods are exposed. See [Run Sessions](RUN_SESSIONS.md).

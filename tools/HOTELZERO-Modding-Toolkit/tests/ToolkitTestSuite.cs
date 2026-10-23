@@ -112,6 +112,9 @@ namespace HotelZero.Modding.Toolkit
                 var sneakyReport = ModValidatorService.Validate(fakeCosmeticDir);
                 Assert("Anti-Tamper Detects Infinite Stamina Despite Declared Cosmetic", sneakyReport.InferredAchievementCategory == "CheatOrTamper");
                 Assert("Anti-Tamper Emits Disqualification Reason", sneakyReport.DisablesAchievements);
+                Assert("Core save mutation permission is reserved", HotelZero.Modding.ModManifest.IsReservedRunPermission("save.core.write"));
+                Assert("Roster override permission is reserved", HotelZero.Modding.ModManifest.IsReservedRunPermission("MULTIPLAYER.ROSTER"));
+                Assert("Read-only run status permission is allowed", !HotelZero.Modding.ModManifest.IsReservedRunPermission("run.status"));
             }
             finally
             {

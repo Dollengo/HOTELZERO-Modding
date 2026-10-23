@@ -53,3 +53,7 @@ The engine provides transparent, human-readable explanations displayed in the `D
 1. **Calculated on Session Start**: Eligibility is determined at the moment a run begins (`ModManager.StartGameplaySession()`).
 2. **Immutable During Run**: Once a session is disqualified due to active cheat or gameplay mods, disabling the mod in the Pause Menu **will not** restore achievement eligibility for that run.
 3. **Clean Session Recovery**: Starting a brand new run with all cheat/gameplay mods disabled immediately restores full achievement eligibility.
+
+## Saved run eligibility (SDK 1.3.1)
+
+Run disqualification is sticky, survives reloads, and applies to all multiplayer participants. Disabling the responsible mod does not restore achievements. The Continue danger indicator reads the saved flag. `context.Runs.Status.AchievementsDisabled` is read-only.

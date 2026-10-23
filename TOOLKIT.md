@@ -388,3 +388,7 @@ To attach a debugger to your mod while running inside Godot:
 3. Launch the game from **Godot Engine 4.7+ (.NET Edition)** (press `F5`).
 4. In your IDE, select **Attach to Process** and choose `HOTELZERO` (or `Godot_v4.7...`).
 5. Set breakpoints inside your `ModEntry.cs` or hook methods. When triggered in-game, execution will pause at your breakpoint.
+
+## v1.3.1 run compatibility
+
+The validator rejects reserved save mutation and admission permissions. Build against the included `lib/HotelZero.ModAPI.dll`; use `context.Runs` for read-only status. The source project at `sdk/HotelZero.ModAPI/` also builds outside the game checkout. See [Run Sessions](RUN_SESSIONS.md).

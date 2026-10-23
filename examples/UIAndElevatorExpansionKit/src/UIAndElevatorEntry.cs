@@ -21,6 +21,7 @@ namespace UIAndElevatorExpansionKit
         public void OnLoad(IModContext context)
         {
             _context = context;
+            if (context.Runs != null) context.Runs.CheckpointSaved += OnCheckpointSaved;
             _context.Logger.Info("Initializing UIAndElevatorExpansionKit...");
 
             // =========================================================================
@@ -69,6 +70,7 @@ namespace UIAndElevatorExpansionKit
 
         public void OnUnload()
         {
+            if (_context?.Runs != null) _context.Runs.CheckpointSaved -= OnCheckpointSaved;
             _context?.Logger.Info("Unloading UIAndElevatorExpansionKit...");
             _context?.Credits.UnregisterModCredit(_context.Manifest.Id);
             _context?.UI.UnregisterAllForMod(_context.Manifest.Id);
@@ -76,6 +78,11 @@ namespace UIAndElevatorExpansionKit
         }
 
         // --- Example 6: Main Menu Customization Implementation ---
+        private void OnCheckpointSaved(ModRunStatus state)
+        {
+            _context.Logger.Info($"Run checkpoint: floor {state.Floor}; squad {state.SquadCount}; achievements disabled: {state.AchievementsDisabled}");
+        }
+
         private void OnMainMenuCustomized(Control menuRoot)
         {
             _context.Logger.Info("[UIAndElevatorExpansionKit] Applying Main Menu customization...");

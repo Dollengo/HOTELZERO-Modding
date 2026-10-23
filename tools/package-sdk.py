@@ -138,10 +138,10 @@ def build_package():
         shutil.copy2(temp_zip_path, os.path.join(d, versioned_filename))
         shutil.copy2(temp_zip_path, os.path.join(d, generic_filename))
 
-    # Workspace root copy if applicable
-    workspace_root = os.path.abspath(os.path.join(repo_dir, '..'))
-    if os.path.isdir(workspace_root) and os.path.exists(os.path.join(workspace_root, 'project.godot')):
-        shutil.copy2(temp_zip_path, os.path.join(workspace_root, versioned_filename))
+    # Keep archives inside download directories; do not duplicate them in the game checkout.
+    for d in destinations:
+        with open(os.path.join(d, versioned_filename + '.sha256'), 'w', encoding='ascii') as checksum:
+            checksum.write(f'{digest}  {versioned_filename}\n')
 
     # Clean up temp build zip
     os.remove(temp_zip_path)

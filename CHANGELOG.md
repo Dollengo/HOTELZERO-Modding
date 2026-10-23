@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v1.3.1] - 2026-10-22
+
+### Added
+- Offline, Host and Join sessions with checkpoint admission, six device-bound encrypted run slots, permanent three-player squads and per-player inventory/progression snapshots.
+- Read-only `IModContext.Runs` / `IModRunService` / immutable `ModRunStatus`, with checkpoint notifications. Core save and network admission mutation are not mod APIs.
+- Reserved-permission validation in both runtime manifests and the toolkit.
+- `RUN_SESSIONS.md` documents checkpoints, achievement permanence, the mod observer API and the limits of local tamper resistance.
+- Standalone ModAPI source included in the SDK, with a portable build project.
+
+### Updated
+- Main menu save browser and pause lobby-code interaction support mouse, keyboard and controller focus, feedback and localized captions.
+- Steam Rich Presence uses the real state, session grouping/count and checkpoint joinability. Custom enhanced descriptions require a production App ID and published Steamworks tokens; App ID 480 cannot publish HOTELZERO tokens.
+- Rebuilt ModAPI, toolkit, examples and standalone SDK package v1.3.1.
+
 ## [v1.3.0] - 2026-10-22
 
 ### Updated package (same version)
