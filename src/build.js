@@ -318,6 +318,12 @@ function getSdkVersion() {
 function getDownloadPageContent() {
   const version = getSdkVersion();
   const versionedZip = `HOTELZERO_Modding_SDK_v${version}.zip`;
+  const archivePath = [ROOT_DIR, WEBSITE_DIR]
+    .map(directory => path.join(directory, 'downloads', versionedZip))
+    .find(candidate => fs.existsSync(candidate));
+  const archiveSize = archivePath
+    ? `${(fs.statSync(archivePath).size / (1024 * 1024)).toFixed(2)} MiB`
+    : 'See download';
 
   return `Welcome to the official developer distribution portal for HOTELZERO. The developer kit contains the C# SDK contracts, the \`hzmod\` CLI toolkit, reference sample mods, and offline specifications.
 
@@ -339,7 +345,7 @@ v${version} STABLE
 </div>
 </div>
 <div class="download-hero-actions">
-<a href="https://github.com/Dollengo/HOTELZERO-Modding/releases/download/v${version}/${versionedZip}" class="download-btn-primary" target="_blank" rel="noopener">
+<a href="${BASE_PATH}/downloads/${versionedZip}" class="download-btn-primary" download="${versionedZip}">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
 Download Developer SDK (.ZIP)
 </a>
@@ -355,11 +361,11 @@ View GitHub Releases
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Archive Size</span>
-<span class="download-meta-val">~8.7 MB</span>
+<span class="download-meta-val">${archiveSize}</span>
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Target Engine</span>
-<span class="download-meta-val">.NET 8.0 &bull; Godot 4.7+</span>
+<span class="download-meta-val">.NET 8.0 &bull; Godot 4.8 (.NET / C#)</span>
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Software License</span>
