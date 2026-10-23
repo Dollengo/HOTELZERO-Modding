@@ -39,12 +39,13 @@ const NAVIGATION = [
       { id: "structure", title: "Mod Structure & Manifest", source: "MOD_STRUCTURE.md", path: "mod-structure" },
       { id: "assets", title: "Assets & Resources", source: "ASSETS_AND_RESOURCES.md", path: "assets" },
       { id: "dependencies", title: "Dependencies & Load Order", source: "LOAD_ORDER_AND_DEPENDENCIES.md", path: "dependencies" },
-      { id: "security", title: "Package Security & Sandboxing", source: "SECURITY.md", path: "security" }
+      { id: "security", title: "Package Security & Integrity", source: "SECURITY.md", path: "security" }
     ]
   },
   {
     category: "C# Modding API",
     items: [
+      { id: "run-sessions", title: "Run Sessions & Checkpoints", source: "RUN_SESSIONS.md", path: "run-sessions" },
       { id: "api-ref", title: "API Reference", source: "API_REFERENCE.md", path: "api" },
       { id: "gameplay", title: "Gameplay Systems", source: "GAMEPLAY_MODDING.md", path: "gameplay" },
       { id: "hooks", title: "Hooks & Overrides", source: "HOOKS_AND_OVERRIDES.md", path: "hooks" },
@@ -62,6 +63,7 @@ const NAVIGATION = [
       { id: "commands", title: "Chat Commands", source: "CHAT_COMMANDS.md", path: "commands" },
       { id: "settings", title: "Mod Settings & UI", source: "MOD_SETTINGS.md", path: "settings" },
       { id: "graphics", title: "Graphics & Visual Profiles", source: "GRAPHICS_MODDING.md", path: "graphics" },
+      { id: "steam-presence", title: "Steam Rich Presence", source: "STEAM_RICH_PRESENCE.md", path: "steam-presence" },
       { id: "workshop", title: "Steam Workshop UGC", source: "STEAM_WORKSHOP.md", path: "workshop" }
     ]
   },
@@ -392,7 +394,7 @@ Extract \`${versionedZip}\` to a permanent folder on your computer, for example:
 **Windows (PowerShell):**
 \`\`\`powershell
 # Point to your extracted tools folder:
-$ToolsDir = "C:\\HOTELZERO_Modding\\tools"
+$ToolsDir = "C:\\HOTELZERO_Modding\tools"
 [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", [EnvironmentVariableTarget]::User) + ";$ToolsDir", [EnvironmentVariableTarget]::User)
 \`\`\`
 
@@ -661,7 +663,7 @@ ${markdownContent}
         targetFile = path.join(pageDir, 'index.html');
       }
 
-      fs.writeFileSync(targetFile, finalHtml, 'utf-8');
+      fs.writeFileSync(targetFile, finalHtml.replace(/ +$/gm, String()), 'utf-8');
       pageCount++;
     }
   }
@@ -684,7 +686,7 @@ ${markdownContent}
     .replace(/{{PAGINATION_HTML}}/g, '')
     .replace(/{{#IF_PAGE_DESCRIPTION}}[\s\S]*?{{\/IF_PAGE_DESCRIPTION}}/, '');
 
-  fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf-8');
+  fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml.replace(/ +$/gm, String()), 'utf-8');
 
   // Write Search Index JSON
   fs.writeFileSync(path.join(DIST_DIR, 'search-index.json'), JSON.stringify(searchIndex, null, 2), 'utf-8');

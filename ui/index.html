@@ -62,21 +62,21 @@
       <div class="sidebar-group">
         <div class="sidebar-title">Architecture & Packaging</div>
         <ul class="sidebar-links">
-          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Integrity</a></li>
         </ul>
       </div>
 
       <div class="sidebar-group">
         <div class="sidebar-title">C# Modding API</div>
         <ul class="sidebar-links">
-          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/ui/" class="sidebar-link active">UI, HUD & Skill Indicators</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+          <li><a href="/HOTELZERO-Modding/run-sessions/" class="sidebar-link ">Run Sessions & Checkpoints</a></li><li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/ui/" class="sidebar-link active">UI, HUD & Skill Indicators</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
         </ul>
       </div>
 
       <div class="sidebar-group">
         <div class="sidebar-title">Systems & Configuration</div>
         <ul class="sidebar-links">
-          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/steam-presence/" class="sidebar-link ">Steam Rich Presence</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
         </ul>
       </div>
 
@@ -398,6 +398,12 @@ context.Credits.RegisterModCredit(credit);</code></pre>
 
 context.UI.RegisterHudElement(hudElement);</code></pre>
     </div>
+
+    <h2 id="session-ui-sdk-1-3-1">
+      Session UI (SDK 1.3.1)
+      <a href="#session-ui-sdk-1-3-1" class="header-anchor" aria-label="Link to Session UI (SDK 1.3.1)">#</a>
+    </h2>
+  <p>The main menu uses Play, Continue, Offline, Host and Join controls. Card and save-row interactions use Godot focusable button surfaces. Back hints follow <code>InputIconMapper</code> and <code>ui_cancel</code>; deletion is modal and defaults to No. Lobby codes are uppercase alphanumeric, with a maximum of six characters. Core save deletion, roster replacement and achievement flags are unavailable to UI mods. Use <a href="RUN_SESSIONS.md">run observation</a> to react to checkpoints.</p>
 
         </div>
 

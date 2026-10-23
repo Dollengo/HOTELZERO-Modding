@@ -8,6 +8,8 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <AssemblyName>HotelZero.ModAPI</AssemblyName>
     <RootNamespace>HotelZero.Modding</RootNamespace>
+    <Version>1.3.1</Version>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,10 +19,14 @@
     </Reference>
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="Exists('..\..\..\Scripts\Modding\API')">
     <Compile Include="..\..\..\Scripts\Modding\API\**\*.cs" />
     <Compile Include="..\..\..\Scripts\Modding\Core\ModManifest.cs" />
     <Compile Include="..\..\..\Scripts\Modding\Core\AchievementImpactCategory.cs" />
     <Compile Include="..\..\..\Scripts\Modding\Core\ModInfo.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('..\..\..\Scripts\Modding\API')">
+    <Compile Include="API\**\*.cs" />
+    <Compile Include="Core\**\*.cs" />
   </ItemGroup>
 </Project>

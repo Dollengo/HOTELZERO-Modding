@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Save Data & Mod Persistence Guide — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="1. Transient / Visual Only: UI, audio, language, or shader replacements that do not alter the saved world state.">
+  <title>Save Data and Mod Persistence — HOTELZERO Modding Documentation</title>
+  <meta name="description" content="See Run SessionsRUNSESSIONS.md for v1.3.1 protected run slots, checkpoint rules, squads, device binding and the read-only observation API.">
   <meta name="author" content="Dollengo">
-  <meta property="og:title" content="Save Data & Mod Persistence Guide — HOTELZERO Modding">
-  <meta property="og:description" content="1. Transient / Visual Only: UI, audio, language, or shader replacements that do not alter the saved world state.">
+  <meta property="og:title" content="Save Data and Mod Persistence — HOTELZERO Modding">
+  <meta property="og:description" content="See Run SessionsRUNSESSIONS.md for v1.3.1 protected run slots, checkpoint rules, squads, device binding and the read-only observation API.">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -51,49 +51,49 @@
   <div class="page-container">
     <!-- Left Sidebar -->
     <aside class="docs-sidebar">
-      
+
       <div class="sidebar-group">
         <div class="sidebar-title">Getting Started</div>
         <ul class="sidebar-links">
           <li><a href="/HOTELZERO-Modding/" class="sidebar-link ">Introduction & Overview</a></li><li><a href="/HOTELZERO-Modding/getting-started/" class="sidebar-link ">Getting Started</a></li><li><a href="/HOTELZERO-Modding/toolkit/" class="sidebar-link ">Modding Toolkit CLI</a></li><li><a href="/HOTELZERO-Modding/download/" class="sidebar-link ">Developer Kit Download</a></li>
         </ul>
       </div>
-    
+
       <div class="sidebar-group">
         <div class="sidebar-title">Architecture & Packaging</div>
         <ul class="sidebar-links">
-          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Sandboxing</a></li>
+          <li><a href="/HOTELZERO-Modding/mod-structure/" class="sidebar-link ">Mod Structure & Manifest</a></li><li><a href="/HOTELZERO-Modding/assets/" class="sidebar-link ">Assets & Resources</a></li><li><a href="/HOTELZERO-Modding/dependencies/" class="sidebar-link ">Dependencies & Load Order</a></li><li><a href="/HOTELZERO-Modding/security/" class="sidebar-link ">Package Security & Integrity</a></li>
         </ul>
       </div>
-    
+
       <div class="sidebar-group">
         <div class="sidebar-title">C# Modding API</div>
         <ul class="sidebar-links">
-          <li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/ui/" class="sidebar-link ">UI, HUD & Skill Indicators</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
+          <li><a href="/HOTELZERO-Modding/run-sessions/" class="sidebar-link ">Run Sessions & Checkpoints</a></li><li><a href="/HOTELZERO-Modding/api/" class="sidebar-link ">API Reference</a></li><li><a href="/HOTELZERO-Modding/gameplay/" class="sidebar-link ">Gameplay Systems</a></li><li><a href="/HOTELZERO-Modding/hooks/" class="sidebar-link ">Hooks & Overrides</a></li><li><a href="/HOTELZERO-Modding/items/" class="sidebar-link ">Items & Abilities</a></li><li><a href="/HOTELZERO-Modding/scenarios/" class="sidebar-link ">Rooms & Procedural Gen</a></li><li><a href="/HOTELZERO-Modding/narrative/" class="sidebar-link ">Story & Quests</a></li><li><a href="/HOTELZERO-Modding/enemies/" class="sidebar-link ">Enemies & AI</a></li><li><a href="/HOTELZERO-Modding/ui/" class="sidebar-link ">UI, HUD & Skill Indicators</a></li><li><a href="/HOTELZERO-Modding/input/" class="sidebar-link ">Custom Input Actions</a></li>
         </ul>
       </div>
-    
+
       <div class="sidebar-group">
         <div class="sidebar-title">Systems & Configuration</div>
         <ul class="sidebar-links">
-          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
+          <li><a href="/HOTELZERO-Modding/commands/" class="sidebar-link ">Chat Commands</a></li><li><a href="/HOTELZERO-Modding/settings/" class="sidebar-link ">Mod Settings & UI</a></li><li><a href="/HOTELZERO-Modding/graphics/" class="sidebar-link ">Graphics & Visual Profiles</a></li><li><a href="/HOTELZERO-Modding/steam-presence/" class="sidebar-link ">Steam Rich Presence</a></li><li><a href="/HOTELZERO-Modding/workshop/" class="sidebar-link ">Steam Workshop UGC</a></li>
         </ul>
       </div>
-    
+
       <div class="sidebar-group">
         <div class="sidebar-title">Integrity, Saves & Legal</div>
         <ul class="sidebar-links">
           <li><a href="/HOTELZERO-Modding/achievements/" class="sidebar-link ">Achievements & Anti-Tamper</a></li><li><a href="/HOTELZERO-Modding/save-data/" class="sidebar-link active">Save Data & Persistence</a></li><li><a href="/HOTELZERO-Modding/license/" class="sidebar-link ">Official License (HZML)</a></li>
         </ul>
       </div>
-    
+
       <div class="sidebar-group">
         <div class="sidebar-title">Examples & Maintenance</div>
         <ul class="sidebar-links">
           <li><a href="/HOTELZERO-Modding/examples/" class="sidebar-link ">Examples Walkthrough</a></li><li><a href="/HOTELZERO-Modding/compatibility/" class="sidebar-link ">Compatibility Matrix</a></li><li><a href="/HOTELZERO-Modding/troubleshooting/" class="sidebar-link ">Troubleshooting Guide</a></li><li><a href="/HOTELZERO-Modding/changelog/" class="sidebar-link ">Changelog</a></li>
         </ul>
       </div>
-    
+
     </aside>
 
     <!-- Main Content -->
@@ -105,135 +105,35 @@
             <span class="separator">/</span>
             <span>Integrity, Saves & Legal</span>
             <span class="separator">/</span>
-            <span class="current">Save Data & Mod Persistence Guide</span>
+            <span class="current">Save Data and Mod Persistence</span>
           </nav>
-          <h1 class="article-title">Save Data & Mod Persistence Guide</h1>
-          
-          <p class="article-lead">1. Transient / Visual Only: UI, audio, language, or shader replacements that do not alter the saved world state.</p>
-          
+          <h1 class="article-title">Save Data and Mod Persistence</h1>
+
+          <p class="article-lead">See Run SessionsRUNSESSIONS.md for v1.3.1 protected run slots, checkpoint rules, squads, device binding and the read-only observation API.</p>
+
         </header>
 
         <div class="content-body">
-          <p>HOTELZERO features a world and run snapshot system that tracks which mods were active when a game session started, specifically identifying mods that introduce 3D objects, modify room layouts, or alter procedural generation.</p>
-<hr>
-
-    <h2 id="1-why-save-snapshots-matter">
-      1. Why Save Snapshots Matter
-      <a href="#1-why-save-snapshots-matter" class="header-anchor" aria-label="Link to 1. Why Save Snapshots Matter">#</a>
-    </h2>
-  <p>Mods fall into distinct categories regarding persistence:</p>
-<ol>
-<li><strong>Transient / Visual Only</strong>: UI, audio, language, or shader replacements that do not alter the saved world state.</li>
-<li><strong>Persistent World Modifiers</strong>: Mods that inject custom 3D props into rooms, add custom floor themes, alter procedural generation seeds, or register narrative story entities.</li>
-</ol>
-<p>If a player begins a run with a mod that alters the world, future save reloading must know which mods are required to reconstruct that world state correctly.</p>
-<hr>
-
-    <h2 id="2-session-world-snapshot-structure">
-      2. Session World Snapshot Structure
-      <a href="#2-session-world-snapshot-structure" class="header-anchor" aria-label="Link to 2. Session World Snapshot Structure">#</a>
-    </h2>
-  <p>Whenever a new game session begins (via <code>ModManager.StartGameplaySession()</code>), the engine captures a snapshot of all active mods and saves it to:</p>
-<p><code>user://Mods/metadata/session_world_snapshot.json</code></p>
-<p>Example snapshot content:</p>
-
-    <div class="code-block-wrapper">
-      <div class="code-header">
-        <span class="code-lang">json</span>
-        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
-      </div>
-      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
-  <span class="hljs-attr">&quot;session_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a91b4cf2-8321-4f1a-b32b-e1c8e1a12001&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;created_utc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2026-10-16T22:00:00.0000000Z&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;engine_api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;has_world_modifications&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;is_achievement_eligible&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;disqualification_reasons&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
-    <span class="hljs-string">&quot;mod &#x27;Modding Showcase&#x27; alters gameplay balance and survival mechanics.&quot;</span>
-  <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
-  <span class="hljs-attr">&quot;active_mods&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
-    <span class="hljs-punctuation">{</span>
-      <span class="hljs-attr">&quot;mod_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;modding_showcase&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;alters_world&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;alters_procedural_gen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;disables_achievements&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
-    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-punctuation">{</span>
-      <span class="hljs-attr">&quot;mod_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;modding_devtools_demo&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;api_version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;alters_world&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;alters_procedural_gen&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
-      <span class="hljs-attr">&quot;disables_achievements&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span>
-    <span class="hljs-punctuation">}</span>
-  <span class="hljs-punctuation">]</span>
-<span class="hljs-punctuation">}</span></code></pre>
-    </div>
-  <hr>
-
-    <h2 id="3-registering-world-alterations-in-c">
-      3. Registering World Alterations in C#
-      <a href="#3-registering-world-alterations-in-c" class="header-anchor" aria-label="Link to 3. Registering World Alterations in C#">#</a>
-    </h2>
-  <p>If your mod injects 3D props or custom rooms, register them via <code>context.Scenario</code>:</p>
-
-    <div class="code-block-wrapper">
-      <div class="code-header">
-        <span class="code-lang">csharp</span>
-        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
-      </div>
-      <pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
-{
-    <span class="hljs-comment">// Register custom 3D prop injection</span>
-    context.Scenario.RegisterPropInjection(<span class="hljs-keyword">new</span> ModScenarioPropDefinition
-    {
-        Id = <span class="hljs-string">&quot;showcase_kinetic_pedestal&quot;</span>,
-        TargetRoomType = <span class="hljs-string">&quot;StandardRoom&quot;</span>,
-        TargetFloor = <span class="hljs-number">1</span>,
-        Weight = <span class="hljs-number">1.0f</span>,
-        SpawnChance = <span class="hljs-number">0.5f</span>,
-        SceneFactory = () =&gt;
-        {
-            <span class="hljs-keyword">var</span> node = <span class="hljs-keyword">new</span> Node3D();
-            node.Name = <span class="hljs-string">&quot;ModProp_ShowcaseKineticPedestal&quot;</span>;
-            <span class="hljs-keyword">return</span> node;
-        }
-    });
-
-    <span class="hljs-comment">// Mark the run save snapshot as having persistent world content</span>
-    context.Save.RecordCustomSaveData(<span class="hljs-string">&quot;has_kinetic_pedestal&quot;</span>, <span class="hljs-string">&quot;true&quot;</span>);
-}</code></pre>
-    </div>
-  <p>The engine automatically inspects registered scenario props, narrative definitions, and manifest permissions (<code>scenario.room</code>, <code>scenario.inject</code>, <code>level.gen</code>) to flag the session as <code>has_world_modifications = true</code>.</p>
-<hr>
-
-    <h2 id="4-save-compatibility-amp-permadeath-rules">
-      4. Save Compatibility &amp; Permadeath Rules
-      <a href="#4-save-compatibility-amp-permadeath-rules" class="header-anchor" aria-label="Link to 4. Save Compatibility &amp; Permadeath Rules">#</a>
-    </h2>
-  <ul>
-<li><strong>Permadeath</strong>: When the player dies in HOTELZERO, the active run save is deleted in accordance with the game&#39;s core rogue-lite mechanics. The snapshot metadata lifecycle matches the run lifecycle.</li>
-<li><strong>Future Checkpoint &amp; Floor Restore</strong>: The snapshot format separates session identity (<code>session_id</code>) from floor-specific progress, ensuring seamless future compatibility when multi-floor checkpoint returns are introduced.</li>
-<li><strong>Missing Mod Detection</strong>: When loading a future checkpoint that requires world-modifying mods, the engine compares the snapshot <code>active_mods</code> against currently installed mods, alerting the player if required content is missing.</li>
-</ul>
+          <p>See <a href="RUN_SESSIONS.md">Run Sessions</a> for v1.3.1 protected run slots, checkpoint rules, squads, device binding and the read-only observation API.</p>
+<p><code>context.Save</code> describes the mods active in a world session. Its <code>ModSaveSnapshot</code> metadata is separate from core run saves. The existing interface supports <code>CurrentSessionSnapshot</code>, <code>CaptureSessionSnapshot</code>, <code>PersistCurrentSnapshot</code> and <code>LoadSessionSnapshot</code>. It does not expose <code>RecordCustomSaveData</code>, core run mutation or a general object serializer.</p>
+<p>World-mod metadata is stored under <code>user://Mods/metadata/</code>; protected run slots are authenticated independently. Changing metadata cannot change the squad, floor, inventory or achievement eligibility in a core run file. The Continue screen records the mods used during the last session and never changes enabled mods automatically.</p>
+<p>Use <code>context.Runs.Status</code> or subscribe to <code>context.Runs.CheckpointSaved</code> for observation. Remove event subscriptions in <code>OnUnload</code>. Do not request core save access or an admission override: these capabilities are reserved.</p>
 
         </div>
 
         <!-- Next / Previous Page Navigation -->
         <nav class="page-pagination" aria-label="Article Pagination">
-          
+
       <a href="/HOTELZERO-Modding/achievements/" class="prev">
         <span class="pagination-label">← Previous</span>
         <span class="pagination-title">Achievements & Anti-Tamper</span>
       </a>
-    
+
       <a href="/HOTELZERO-Modding/license/" class="next">
         <span class="pagination-label">Next →</span>
         <span class="pagination-title">Official License (HZML)</span>
       </a>
-    
+
         </nav>
       </article>
     </main>

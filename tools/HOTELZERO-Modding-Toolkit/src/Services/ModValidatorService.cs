@@ -75,6 +75,9 @@ namespace HotelZero.Modding.Toolkit.Services
             }
 
             // 3. Entrypoint and DLL validation
+            foreach (string permission in manifest.Permissions ?? new())
+                if (ModManifest.IsReservedRunPermission(permission)) report.Errors.Add($"Reserved core capability is unavailable to mods: '{permission}'.");
+
             if (!string.IsNullOrWhiteSpace(manifest.EntryDll))
             {
                 string dllPath = Path.Combine(projectDirectory, manifest.EntryDll);
