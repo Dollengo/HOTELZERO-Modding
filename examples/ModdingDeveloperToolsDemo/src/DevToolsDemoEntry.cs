@@ -14,7 +14,7 @@ namespace ModdingDeveloperToolsDemo
     /// 2. Chat command with multi-parameter contextual autocomplete (/devtools <action> [target] [format]).
     /// 3. Dynamic parameter suggestions dependent on prior arguments.
     /// 4. Quote-aware argument parsing and validation.
-    /// 5. Custom input action (dev_inspect_trigger on Key.F8 / JoyButton.Back) registered in Godot's InputMap.
+    /// 5. Custom input action (dev_inspect_trigger on Key.F9 / JoyButton.Back) registered in Godot's InputMap.
     /// 6. Real-time floating CanvasLayer Developer Overlay with FPS, frametime, memory, and node metrics.
     /// 7. CompatibleContent classification preserving achievement eligibility.
     /// </summary>
@@ -27,6 +27,7 @@ namespace ModdingDeveloperToolsDemo
         private PanelContainer _hudPanel;
         private Label _titleLabel;
         private Label _statsLabel;
+        private Label _hintLabel;
         private Godot.Timer _updateTimer;
         private ModBoolSetting _overlaySetting;
 
@@ -111,6 +112,7 @@ namespace ModdingDeveloperToolsDemo
                 _hudLayer = new CanvasLayer
                 {
                     Name = "DevToolsDebugHudLayer",
+                    ProcessMode = Node.ProcessModeEnum.Always,
                     Layer = 95 // Above standard game UI, below pause menu
                 };
 
@@ -159,16 +161,16 @@ namespace ModdingDeveloperToolsDemo
                 };
                 _statsLabel.AddThemeColorOverride("font_color", new Color(0.92f, 0.94f, 0.98f));
 
-                var hintLabel = new Label
+                _hintLabel = new Label
                 {
                     Text = "[F9] Toggle Overlay",
                     MouseFilter = Control.MouseFilterEnum.Ignore
                 };
-                hintLabel.AddThemeColorOverride("font_color", new Color(0.55f, 0.60f, 0.68f));
+                _hintLabel.AddThemeColorOverride("font_color", new Color(0.55f, 0.60f, 0.68f));
 
                 vbox.AddChild(_titleLabel);
                 vbox.AddChild(_statsLabel);
-                vbox.AddChild(hintLabel);
+                vbox.AddChild(_hintLabel);
 
                 _hudPanel.AddChild(vbox);
                 _hudLayer.AddChild(_hudPanel);
@@ -203,6 +205,11 @@ namespace ModdingDeveloperToolsDemo
             int nodeCount = tree?.Root != null ? CountNodes(tree.Root) : 0;
 
             _statsLabel.Text = $"FPS: {fps} ({frameTime:0.0} ms)\nRAM: {memMb:0.0} MB | Nodes: {nodeCount}";
+            if (_hintLabel != null && GodotObject.IsInstanceValid(_hintLabel) && _context != null && _inspectAction != null)
+            {
+                var key = _context.Input.GetBoundKey(_inspectAction.ActionName);
+                _hintLabel.Text = $"[{(key == Key.None ? "Unbound" : OS.GetKeycodeString(key))}] Toggle Overlay";
+            }
         }
 
         private static int CountNodes(Node node)

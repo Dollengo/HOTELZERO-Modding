@@ -8,6 +8,8 @@ This is the official demonstration mod for HOTELZERO illustrating:
 5. **Save State & World Persistence**: Contributes persistent flags to the run save snapshot (`session_world_snapshot.json`).
 6. **Achievement Policy**: Correctly classifies under `GameplayImpact` because of double-jump mobility.
 
+This gameplay example does not register a graphics profile or change the game's brightness, contrast, exposure, tonemapping or bloom. Graphics customization is demonstrated separately by `RetroHotel_Cosmetic`.
+
 ---
 
 ## Building the Mod

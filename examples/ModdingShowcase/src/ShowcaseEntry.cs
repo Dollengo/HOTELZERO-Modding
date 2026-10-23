@@ -47,9 +47,6 @@ namespace ModdingShowcase
             // 5. Register Extensible Mod Settings
             RegisterModSettings(context);
 
-            // 6. Register Graphics Profile
-            RegisterGraphicsProfile(context);
-
             _context.Logger.Info("ModdingShowcase fully loaded and active.");
         }
 
@@ -72,7 +69,6 @@ namespace ModdingShowcase
                 _context.Items.UnregisterAllForMod(_context.Manifest.Id);
                 _context.Scenario.UnregisterAllForMod(_context.Manifest.Id);
                 _context.Stories.UnregisterAllForMod(_context.Manifest.Id);
-                _context.Graphics.UnregisterAllForMod(_context.Manifest.Id);
             }
 
             _jumpHook = null;
@@ -104,21 +100,6 @@ namespace ModdingShowcase
             context.Settings.RegisterSetting(context.Manifest.Id, shieldCap);
 
             context.Logger.Info("Mod settings (Boolean, Text, Numeric) registered successfully.");
-        }
-
-        private void RegisterGraphicsProfile(IModContext context)
-        {
-            var profile = new ModGraphicsProfile(context.Manifest.Id, "Cinematic Atmosphere")
-            {
-                Description = "Atmospheric bloom and ACES tonemapping adjustment.",
-                GlowEnabled = true,
-                GlowBloom = 0.15f,
-                GlowIntensity = 0.8f,
-                TonemapMode = Godot.Environment.ToneMapper.Aces,
-                TonemapExposure = 1.05f
-            };
-            context.Graphics.RegisterProfile(profile);
-            context.Logger.Info("Graphics profile 'showcase_cinematic' registered successfully.");
         }
 
         private void RegisterKineticItem(IModContext context)

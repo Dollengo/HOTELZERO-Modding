@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [v1.3.1] - 2026-10-22
 
+### Updated package (same version)
+- Fixed runtime delivery of registered mod input callbacks, including the Developer Tools F9 overlay toggle. Base-control resets restore registered mod bindings; text entry and scene transitions suppress mod shortcuts.
+- Developer Tools keeps its diagnostics active while paused and displays the current keyboard binding in its overlay hint.
+- Removed the Showcase cinematic post-processing profile. Its gameplay features no longer change exposure, tonemapping, bloom, brightness or contrast.
+- Unloading mods without a graphics profile no longer refreshes or resets the game's environment.
+- Rebuilt both sample mod ZIPs and the SDK archive without changing version 1.3.1.
+
 ### Added
 - Offline, Host and Join sessions with checkpoint admission, six device-bound encrypted run slots, permanent three-player squads and per-player inventory/progression snapshots.
 - Read-only `IModContext.Runs` / `IModRunService` / immutable `ModRunStatus`, with checkpoint notifications. Core save and network admission mutation are not mod APIs.

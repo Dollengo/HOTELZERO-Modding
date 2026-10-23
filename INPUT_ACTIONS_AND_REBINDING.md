@@ -1,12 +1,8 @@
 # Custom Input Actions & Rebinding API Guide
 
-HOTELZERO allows C# mods to register custom input actions into Godot's native `InputMap`, associate them with keyboard keys and controller buttons, support player remapping, and persist user bindings across game sessions.
+Register custom actions through `context.Input`. The runtime dispatches their press and release callbacks through `ModManager`'s native Godot input stage. You do not need a polling node for callbacks.
 
----
-
-## 1. Registering a Custom Input Action
-
-In your `IMod.OnLoad(IModContext context)` method, use `context.Input.RegisterAction(...)`:
+## Registering an action
 
 ```csharp
 using Godot;
@@ -19,105 +15,72 @@ public class MyMod : IMod
     public void OnLoad(IModContext context)
     {
         _context = context;
-
-        var inspectAction = new ModInputAction
+        context.Input.RegisterAction(new ModInputAction
         {
-            ActionName = "dev_inspect_trigger",
-            DisplayName = "Developer Inspection Overlay",
+            ActionName = "my_mod_overlay",
+            DisplayName = "Toggle Overlay",
             Category = "Diagnostics",
-            Description = "Toggles entity inspect overlay and dumps room state.",
-            DefaultKey = Key.F8,
+            DefaultKey = Key.F9,
             DefaultJoyButton = JoyButton.Back,
-            IsRebindable = true,
+            AllowRebinding = true,
             ModId = context.Manifest.Id,
-            DisablesAchievements = false // Non-altering inspection tool
-        };
-
-        inspectAction.OnTriggered += HandleDevInspect;
-        context.Input.RegisterAction(inspectAction);
-    }
-
-    private void HandleDevInspect()
-    {
-        _context.Logger.Info("Developer inspect triggered via custom input action!");
-        // Execute diagnostic inspect...
+            DisablesAchievementsOnUse = false,
+            OnPressed = input => context.Logger.Info("Overlay shortcut pressed"),
+            OnReleased = input => context.Logger.Info("Overlay shortcut released")
+        });
     }
 
     public void OnUnload()
     {
-        _context?.Input.UnregisterActionsForMod(_context.Manifest.Id);
+        _context?.Input.UnregisterAllForMod(_context.Manifest.Id);
+        _context = null;
     }
 }
 ```
 
----
+Use a unique action name. Keyboard echo events do not repeatedly trigger `OnPressed`. Callback failures are logged without stopping other actions. A callback may unregister its action safely.
 
-## 2. Protected Action Safeguards
+F8 stops the project in the Godot editor. The runtime maps default and legacy saved F8 bindings to F9. Existing player rebindings to other keys remain respected.
 
-To prevent mods from breaking core gameplay or locking players out of menus, the engine enforces strict protection on critical actions:
+## Input scope
 
-The following actions cannot be hijacked, replaced, or overridden by mod actions:
-- `ui_cancel`, `escape_menu`, `pause`
-- `ui_accept`, `ui_select`
-- `move_forward`, `move_backward`, `move_left`, `move_right`
-- `look_up`, `look_down`, `look_left`, `look_right`
+Callbacks can run during gameplay, in menus and while paused. They are suppressed while a `LineEdit` or `TextEdit` has focus, during scene transitions, or when an earlier handler has consumed the event. Remapping screens consume input before mod shortcuts.
 
-If a mod attempts to register an action using one of these protected names, registration will be rejected with an error logged to `logs/modding.log`.
+Use `ProcessModeEnum.Always` on a diagnostics overlay if its timer should keep updating while paused.
 
----
+The runtime rejects these protected action names:
 
-## 3. Querying & Remapping in Gameplay
+`ui_cancel`, `ui_accept`, `ui_select`, `ui_up`, `ui_down`, `ui_left`, `ui_right`, `back`, `escape`, `pause`, `open_chat`, `send_message`.
 
-Mods or UI screens can inspect and modify keybindings dynamically using `IModInputService`:
+## Querying and remapping
 
 ```csharp
-// 1. Query current key or controller button
-Key boundKey = context.Input.GetBoundKey("dev_inspect_trigger");
-JoyButton boundJoy = context.Input.GetBoundJoyButton("dev_inspect_trigger");
+Key key = context.Input.GetBoundKey("my_mod_overlay");
+JoyButton button = context.Input.GetBoundJoyButton("my_mod_overlay");
 
-// 2. Rebind key to another button (e.g., from player settings menu)
-bool success = context.Input.RebindKey("dev_inspect_trigger", Key.F9);
-
-// 3. Rebind controller button
-context.Input.RebindJoyButton("dev_inspect_trigger", JoyButton.Start);
-
-// 4. Reset to mod default
-context.Input.ResetToDefault("dev_inspect_trigger");
+context.Input.RebindKey("my_mod_overlay", Key.F10);
+context.Input.RebindJoypadButton("my_mod_overlay", JoyButton.RightStick);
+context.Input.ResetActionToDefault("my_mod_overlay");
 ```
 
----
+Remapping methods return `void`. `AllowRebinding = false` prevents rebinding through the service. Base-game control resets restore registered mod actions and retain their separate saved bindings.
 
-## 4. Input Persistence
+## Persistence
 
-When a player rebinds a mod's custom input action, the configuration is saved to:
+Bindings are stored in `user://Mods/metadata/input_bindings.json`:
 
-`user://Mods/metadata/input_bindings.json`
-
-Format:
 ```json
-{
-  "dev_inspect_trigger": {
-    "key": 4194340,
-    "joy_button": 5,
-    "mod_id": "modding_devtools_demo"
+[
+  {
+    "ActionName": "my_mod_overlay",
+    "KeyCode": 4194341,
+    "JoyButtonIndex": 4
   }
-}
+]
 ```
 
-When the game launches, `ModInputService` automatically restores saved bindings. If a mod is uninstalled or deactivated, its bindings are safely detached from `InputMap` without deleting other player settings.
+Numbers are Godot enum values; let the service write this file. Unloading a mod removes runtime actions without deleting its saved rebinding preferences.
 
----
+## Optional polling
 
-## 5. Polling in Custom Scripts
-
-Because custom actions are registered into Godot's `InputMap`, you can also poll them using standard Godot `Input` methods anywhere in C#:
-
-```csharp
-public override void _Process(double delta)
-{
-    if (Input.IsActionJustPressed("dev_inspect_trigger"))
-    {
-        // Custom input event triggered
-    }
-}
-```
+Use `context.Input.IsActionPressed`, `IsActionJustPressed`, `IsActionJustReleased` or `GetActionStrength` when polling is more suitable. Standard Godot `Input` queries also work for registered actions. Do not combine polling and `OnPressed` to toggle the same overlay, or one press may toggle it twice.
