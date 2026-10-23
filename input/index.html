@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Custom Input Actions & Rebinding API Guide — HOTELZERO Modding Documentation</title>
-  <meta name="description" content="// Execute diagnostic inspect...">
+  <meta name="description" content="Register custom actions through context.Input. The runtime dispatches their press and release callbacks through ModManager's native Godot input stage. You do not need a polling node for callbacks.">
   <meta name="author" content="Dollengo">
   <meta property="og:title" content="Custom Input Actions & Rebinding API Guide — HOTELZERO Modding">
-  <meta property="og:description" content="// Execute diagnostic inspect...">
+  <meta property="og:description" content="Register custom actions through context.Input. The runtime dispatches their press and release callbacks through ModManager's native Godot input stage. You do not need a polling node for callbacks.">
   <link rel="icon" type="image/jpeg" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
   <link rel="shortcut icon" href="/HOTELZERO-Modding/favicon.ico">
   <link rel="apple-touch-icon" href="/HOTELZERO-Modding/assets/HOTELZERO_ICON_3.jpg">
@@ -109,19 +109,17 @@
           </nav>
           <h1 class="article-title">Custom Input Actions & Rebinding API Guide</h1>
 
-          <p class="article-lead">// Execute diagnostic inspect...</p>
+          <p class="article-lead">Register custom actions through context.Input. The runtime dispatches their press and release callbacks through ModManager's native Godot input stage. You do not need a polling node for callbacks.</p>
 
         </header>
 
         <div class="content-body">
-          <p>HOTELZERO allows C# mods to register custom input actions into Godot&#39;s native <code>InputMap</code>, associate them with keyboard keys and controller buttons, support player remapping, and persist user bindings across game sessions.</p>
-<hr>
+          <p>Register custom actions through <code>context.Input</code>. The runtime dispatches their press and release callbacks through <code>ModManager</code>&#39;s native Godot input stage. You do not need a polling node for callbacks.</p>
 
-    <h2 id="1-registering-a-custom-input-action">
-      1. Registering a Custom Input Action
-      <a href="#1-registering-a-custom-input-action" class="header-anchor" aria-label="Link to 1. Registering a Custom Input Action">#</a>
+    <h2 id="registering-an-action">
+      Registering an action
+      <a href="#registering-an-action" class="header-anchor" aria-label="Link to Registering an action">#</a>
     </h2>
-  <p>In your <code>IMod.OnLoad(IModContext context)</code> method, use <code>context.Input.RegisterAction(...)</code>:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
@@ -138,122 +136,85 @@
     <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnLoad</span>(<span class="hljs-params">IModContext context</span>)</span>
     {
         _context = context;
-
-        <span class="hljs-keyword">var</span> inspectAction = <span class="hljs-keyword">new</span> ModInputAction
+        context.Input.RegisterAction(<span class="hljs-keyword">new</span> ModInputAction
         {
-            ActionName = <span class="hljs-string">&quot;dev_inspect_trigger&quot;</span>,
-            DisplayName = <span class="hljs-string">&quot;Developer Inspection Overlay&quot;</span>,
+            ActionName = <span class="hljs-string">&quot;my_mod_overlay&quot;</span>,
+            DisplayName = <span class="hljs-string">&quot;Toggle Overlay&quot;</span>,
             Category = <span class="hljs-string">&quot;Diagnostics&quot;</span>,
-            Description = <span class="hljs-string">&quot;Toggles entity inspect overlay and dumps room state.&quot;</span>,
-            DefaultKey = Key.F8,
+            DefaultKey = Key.F9,
             DefaultJoyButton = JoyButton.Back,
-            IsRebindable = <span class="hljs-literal">true</span>,
+            AllowRebinding = <span class="hljs-literal">true</span>,
             ModId = context.Manifest.Id,
-            DisablesAchievements = <span class="hljs-literal">false</span> <span class="hljs-comment">// Non-altering inspection tool</span>
-        };
-
-        inspectAction.OnTriggered += HandleDevInspect;
-        context.Input.RegisterAction(inspectAction);
-    }
-
-    <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">HandleDevInspect</span>()</span>
-    {
-        _context.Logger.Info(<span class="hljs-string">&quot;Developer inspect triggered via custom input action!&quot;</span>);
-        <span class="hljs-comment">// Execute diagnostic inspect...</span>
+            DisablesAchievementsOnUse = <span class="hljs-literal">false</span>,
+            OnPressed = input =&gt; context.Logger.Info(<span class="hljs-string">&quot;Overlay shortcut pressed&quot;</span>),
+            OnReleased = input =&gt; context.Logger.Info(<span class="hljs-string">&quot;Overlay shortcut released&quot;</span>)
+        });
     }
 
     <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">OnUnload</span>()</span>
     {
-        _context?.Input.UnregisterActionsForMod(_context.Manifest.Id);
+        _context?.Input.UnregisterAllForMod(_context.Manifest.Id);
+        _context = <span class="hljs-literal">null</span>;
     }
 }</code></pre>
     </div>
-  <hr>
+  <p>Use a unique action name. Keyboard echo events do not repeatedly trigger <code>OnPressed</code>. Callback failures are logged without stopping other actions. A callback may unregister its action safely.</p>
+<p>F8 stops the project in the Godot editor. The runtime maps default and legacy saved F8 bindings to F9. Existing player rebindings to other keys remain respected.</p>
 
-    <h2 id="2-protected-action-safeguards">
-      2. Protected Action Safeguards
-      <a href="#2-protected-action-safeguards" class="header-anchor" aria-label="Link to 2. Protected Action Safeguards">#</a>
+    <h2 id="input-scope">
+      Input scope
+      <a href="#input-scope" class="header-anchor" aria-label="Link to Input scope">#</a>
     </h2>
-  <p>To prevent mods from breaking core gameplay or locking players out of menus, the engine enforces strict protection on critical actions:</p>
-<p>The following actions cannot be hijacked, replaced, or overridden by mod actions:</p>
-<ul>
-<li><code>ui_cancel</code>, <code>escape_menu</code>, <code>pause</code></li>
-<li><code>ui_accept</code>, <code>ui_select</code></li>
-<li><code>move_forward</code>, <code>move_backward</code>, <code>move_left</code>, <code>move_right</code></li>
-<li><code>look_up</code>, <code>look_down</code>, <code>look_left</code>, <code>look_right</code></li>
-</ul>
-<p>If a mod attempts to register an action using one of these protected names, registration will be rejected with an error logged to <code>logs/modding.log</code>.</p>
-<hr>
+  <p>Callbacks can run during gameplay, in menus and while paused. They are suppressed while a <code>LineEdit</code> or <code>TextEdit</code> has focus, during scene transitions, or when an earlier handler has consumed the event. Remapping screens consume input before mod shortcuts.</p>
+<p>Use <code>ProcessModeEnum.Always</code> on a diagnostics overlay if its timer should keep updating while paused.</p>
+<p>The runtime rejects these protected action names:</p>
+<p><code>ui_cancel</code>, <code>ui_accept</code>, <code>ui_select</code>, <code>ui_up</code>, <code>ui_down</code>, <code>ui_left</code>, <code>ui_right</code>, <code>back</code>, <code>escape</code>, <code>pause</code>, <code>open_chat</code>, <code>send_message</code>.</p>
 
-    <h2 id="3-querying-amp-remapping-in-gameplay">
-      3. Querying &amp; Remapping in Gameplay
-      <a href="#3-querying-amp-remapping-in-gameplay" class="header-anchor" aria-label="Link to 3. Querying &amp; Remapping in Gameplay">#</a>
+    <h2 id="querying-and-remapping">
+      Querying and remapping
+      <a href="#querying-and-remapping" class="header-anchor" aria-label="Link to Querying and remapping">#</a>
     </h2>
-  <p>Mods or UI screens can inspect and modify keybindings dynamically using <code>IModInputService</code>:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">csharp</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-csharp"><span class="hljs-comment">// 1. Query current key or controller button</span>
-Key boundKey = context.Input.GetBoundKey(<span class="hljs-string">&quot;dev_inspect_trigger&quot;</span>);
-JoyButton boundJoy = context.Input.GetBoundJoyButton(<span class="hljs-string">&quot;dev_inspect_trigger&quot;</span>);
+      <pre><code class="hljs language-csharp">Key key = context.Input.GetBoundKey(<span class="hljs-string">&quot;my_mod_overlay&quot;</span>);
+JoyButton button = context.Input.GetBoundJoyButton(<span class="hljs-string">&quot;my_mod_overlay&quot;</span>);
 
-<span class="hljs-comment">// 2. Rebind key to another button (e.g., from player settings menu)</span>
-<span class="hljs-built_in">bool</span> success = context.Input.RebindKey(<span class="hljs-string">&quot;dev_inspect_trigger&quot;</span>, Key.F9);
-
-<span class="hljs-comment">// 3. Rebind controller button</span>
-context.Input.RebindJoyButton(<span class="hljs-string">&quot;dev_inspect_trigger&quot;</span>, JoyButton.Start);
-
-<span class="hljs-comment">// 4. Reset to mod default</span>
-context.Input.ResetToDefault(<span class="hljs-string">&quot;dev_inspect_trigger&quot;</span>);</code></pre>
+context.Input.RebindKey(<span class="hljs-string">&quot;my_mod_overlay&quot;</span>, Key.F10);
+context.Input.RebindJoypadButton(<span class="hljs-string">&quot;my_mod_overlay&quot;</span>, JoyButton.RightStick);
+context.Input.ResetActionToDefault(<span class="hljs-string">&quot;my_mod_overlay&quot;</span>);</code></pre>
     </div>
-  <hr>
+  <p>Remapping methods return <code>void</code>. <code>AllowRebinding = false</code> prevents rebinding through the service. Base-game control resets restore registered mod actions and retain their separate saved bindings.</p>
 
-    <h2 id="4-input-persistence">
-      4. Input Persistence
-      <a href="#4-input-persistence" class="header-anchor" aria-label="Link to 4. Input Persistence">#</a>
+    <h2 id="persistence">
+      Persistence
+      <a href="#persistence" class="header-anchor" aria-label="Link to Persistence">#</a>
     </h2>
-  <p>When a player rebinds a mod&#39;s custom input action, the configuration is saved to:</p>
-<p><code>user://Mods/metadata/input_bindings.json</code></p>
-<p>Format:</p>
+  <p>Bindings are stored in <code>user://Mods/metadata/input_bindings.json</code>:</p>
 
     <div class="code-block-wrapper">
       <div class="code-header">
         <span class="code-lang">json</span>
         <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
       </div>
-      <pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
-  <span class="hljs-attr">&quot;dev_inspect_trigger&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-    <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4194340</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;joy_button&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;mod_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;modding_devtools_demo&quot;</span>
+      <pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ActionName&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;my_mod_overlay&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;KeyCode&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4194341</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;JoyButtonIndex&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span>
   <span class="hljs-punctuation">}</span>
-<span class="hljs-punctuation">}</span></code></pre>
+<span class="hljs-punctuation">]</span></code></pre>
     </div>
-  <p>When the game launches, <code>ModInputService</code> automatically restores saved bindings. If a mod is uninstalled or deactivated, its bindings are safely detached from <code>InputMap</code> without deleting other player settings.</p>
-<hr>
+  <p>Numbers are Godot enum values; let the service write this file. Unloading a mod removes runtime actions without deleting its saved rebinding preferences.</p>
 
-    <h2 id="5-polling-in-custom-scripts">
-      5. Polling in Custom Scripts
-      <a href="#5-polling-in-custom-scripts" class="header-anchor" aria-label="Link to 5. Polling in Custom Scripts">#</a>
+    <h2 id="optional-polling">
+      Optional polling
+      <a href="#optional-polling" class="header-anchor" aria-label="Link to Optional polling">#</a>
     </h2>
-  <p>Because custom actions are registered into Godot&#39;s <code>InputMap</code>, you can also poll them using standard Godot <code>Input</code> methods anywhere in C#:</p>
-
-    <div class="code-block-wrapper">
-      <div class="code-header">
-        <span class="code-lang">csharp</span>
-        <button class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
-      </div>
-      <pre><code class="hljs language-csharp"><span class="hljs-keyword">public</span> <span class="hljs-keyword">override</span> <span class="hljs-keyword">void</span> _Process(<span class="hljs-built_in">double</span> delta)
-{
-    <span class="hljs-keyword">if</span> (Input.IsActionJustPressed(<span class="hljs-string">&quot;dev_inspect_trigger&quot;</span>))
-    {
-        <span class="hljs-comment">// Custom input event triggered</span>
-    }
-}</code></pre>
-    </div>
+  <p>Use <code>context.Input.IsActionPressed</code>, <code>IsActionJustPressed</code>, <code>IsActionJustReleased</code> or <code>GetActionStrength</code> when polling is more suitable. Standard Godot <code>Input</code> queries also work for registered actions. Do not combine polling and <code>OnPressed</code> to toggle the same overlay, or one press may toggle it twice.</p>
 
         </div>
 
@@ -278,7 +239,7 @@ context.Input.ResetToDefault(<span class="hljs-string">&quot;dev_inspect_trigger
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><span class="toc-link" style="opacity: 0.5;">No sections</span></li>
+        <li><a href="#registering-an-action" class="toc-link ">Registering an action</a></li><li><a href="#input-scope" class="toc-link ">Input scope</a></li><li><a href="#querying-and-remapping" class="toc-link ">Querying and remapping</a></li><li><a href="#persistence" class="toc-link ">Persistence</a></li><li><a href="#optional-polling" class="toc-link ">Optional polling</a></li>
       </ul>
     </aside>
   </div>
