@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Shaders/shader_blinking_aura.tres" id="5_obvcl"]
+[ext_resource type="Texture2D" path="res://Textures/T_Aura7.png" id="6_d0lc1"]
+[ext_resource type="Texture2D" path="res://Textures/T_VFX_Spot.png" id="7_rjxpf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_km8ir"]
+render_priority = -6
+shader = ExtResource("5_obvcl")
+shader_parameter/MainColor = Color(1.893, 1.893, 1.893, 1)
+shader_parameter/TransparencyTexture = ExtResource("6_d0lc1")
+shader_parameter/BlinkingSpeed = 8.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_mnm58"]
+size = Vector2(3, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fwvpd"]
+render_priority = -5
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(4.415934, 4.415934, 4.415934, 0.007)
+albedo_texture = ExtResource("7_rjxpf")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_dhy7a"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.309627, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_je5bs"]
+curve = SubResource("Curve_dhy7a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_livqy"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 0.3
+emission_ring_inner_radius = 0.2
+emission_ring_cone_angle = 90.0
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 5.0
+initial_velocity_min = 0.39999998
+initial_velocity_max = 0.79999995
+gravity = Vector3(0, 0, 0)
+scale_min = 0.049999997
+scale_max = 0.099999994
+scale_curve = SubResource("CurveTexture_je5bs")
+color = Color(1.893, 1.893, 1.893, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_vlhme"]
+
+[node name="ItemAuraEffect" type="Node3D" unique_id=838591243]
+
+[node name="BlinkingAura" type="MeshInstance3D" parent="." unique_id=683627405]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.37900645, 0)
+material_override = SubResource("ShaderMaterial_km8ir")
+cast_shadow = 0
+visibility_range_end = 12.0
+visibility_range_end_margin = 2.0
+mesh = SubResource("QuadMesh_mnm58")
+
+[node name="SmallParticles" type="GPUParticles3D" parent="." unique_id=340303320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.065519914, 0)
+material_override = SubResource("StandardMaterial3D_fwvpd")
+amount = 8
+lifetime = 3.0
+process_material = SubResource("ParticleProcessMaterial_livqy")
+draw_pass_1 = SubResource("QuadMesh_vlhme")

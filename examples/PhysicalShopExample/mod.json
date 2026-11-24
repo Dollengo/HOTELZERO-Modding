@@ -1,0 +1,17 @@
+{
+  "id": "official.physical_shop_example",
+  "name": "Physical Shop Example",
+  "version": "1.4.0",
+  "author": "Dollengo",
+  "description": "Finite physical shop offers and custom inventory example.",
+  "entry_point": "PhysicalShopExample.Entry",
+  "assembly": "assemblies/PhysicalShopExample.dll",
+  "achievement_category": "GameplayImpact",
+  "gameplay_systems": [
+    "shop",
+    "items",
+    "economy"
+  ],
+  "license_id": "HZML",
+  "license_version": "1.0"
+}

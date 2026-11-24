@@ -100,45 +100,45 @@ namespace HotelZero.Modding
 
             if (string.IsNullOrWhiteSpace(Id))
             {
-                errors.Add("O identificador do mod ('id') é obrigatório.");
+                errors.Add("The mod identifier ('id') is required.");
             }
             else if (!ModIdRegex.IsMatch(Id))
             {
-                errors.Add($"O identificador '{Id}' contém caracteres inválidos. Use apenas letras, números, hífen, underline ou ponto.");
+                errors.Add($"Identifier '{Id}' contains invalid characters. Use letters, numbers, hyphens, underscores, or periods.");
             }
 
             if (string.IsNullOrWhiteSpace(Name))
             {
-                errors.Add("O nome de exibição do mod ('name') é obrigatório.");
+                errors.Add("The mod display name ('name') is required.");
             }
 
             if (string.IsNullOrWhiteSpace(Version) || !SemVerRegex.IsMatch(Version))
             {
-                errors.Add($"A versão '{Version}' não segue o padrão SemVer (ex: v1.0.0 ou 1.0.0).");
+                errors.Add($"Version '{Version}' does not follow SemVer (for example, v1.0.0 or 1.0.0).");
             }
 
             if (!string.IsNullOrWhiteSpace(MinApiVersion) && !SemVerRegex.IsMatch(MinApiVersion))
             {
-                errors.Add($"A versão mínima da API '{MinApiVersion}' não segue o padrão SemVer.");
+                errors.Add($"Minimum API version '{MinApiVersion}' does not follow SemVer.");
             }
 
             if (!string.IsNullOrWhiteSpace(MaxApiVersion) && !SemVerRegex.IsMatch(MaxApiVersion))
             {
-                errors.Add($"A versão máxima da API '{MaxApiVersion}' não segue o padrão SemVer.");
+                errors.Add($"Maximum API version '{MaxApiVersion}' does not follow SemVer.");
             }
 
             if (string.IsNullOrWhiteSpace(LicenseId))
             {
-                errors.Add("O identificador de licença ('license_id') é obrigatório. Mods para HOTELZERO devem adotar a 'HZML'.");
+                errors.Add("The license identifier ('license_id') is required. HOTELZERO mods must use 'HZML'.");
             }
             else if (!string.Equals(LicenseId, "HZML", StringComparison.OrdinalIgnoreCase))
             {
-                errors.Add($"Licença '{LicenseId}' não suportada. A licença oficial do HOTELZERO é a 'HZML'.");
+                errors.Add($"License '{LicenseId}' is unsupported. The official HOTELZERO license is 'HZML'.");
             }
 
             if (string.IsNullOrWhiteSpace(LicenseVersion))
             {
-                errors.Add("A versão da licença ('license_version') é obrigatória (ex: 1.0).");
+                errors.Add("The license version ('license_version') is required (for example, 1.0).");
             }
 
             return errors;

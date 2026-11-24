@@ -10,6 +10,8 @@ namespace HotelZero.Modding
     {
         /// <summary>Read-only run status and checkpoint notifications (SDK 1.3.1).</summary>
         IModRunService Runs => null;
+        /// <summary>Physical finite-stock shops and item presentation (SDK 1.4).</summary>
+        IModShopService Shops => null;
         /// <summary>
         /// Validated manifest of the mod.
         /// </summary>

@@ -1,0 +1,3 @@
+[application]
+config/name="HOTELZERO public item templates"
+config/features=PackedStringArray("4.6")

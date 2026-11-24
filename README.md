@@ -1,3 +1,7 @@
+# SDK 1.4.0: Physical Shops
+
+See [Shop API](SHOP_API.md) and [Release notes](RELEASE_NOTES_1.4.0.md). The compiled PhysicalShopExample is included.
+
 # HOTELZERO Modding Documentation & API Reference
 
 Welcome to the official **HOTELZERO Modding Guide and API Documentation**.

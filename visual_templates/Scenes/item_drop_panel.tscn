@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Textures/EquipItem3DPanel.png" id="1_fpvgm"]
+[ext_resource type="Texture2D" path="res://Textures/WhiteSeparatorSprite3D.png" id="2_nmju8"]
+[ext_resource type="FontFile" path="res://Fonts/Elms_Sans/static/ElmsSans-Bold.ttf" id="3_1w8sf"]
+[ext_resource type="Texture2D" path="res://Images/InputIcons/SGamepad/Light/T_S_X_Light.png" id="4_0js2c"]
+[ext_resource type="Texture2D" path="res://Textures/DamageIcon.png" id="5_xss6h"]
+[ext_resource type="Texture2D" path="res://Textures/AmmoUziIcon.png" id="6_14h43"]
+
+[node name="ItemDropPanel" type="Node3D" unique_id=7009406]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="BGPanel" type="Sprite3D" parent="." unique_id=1465144346]
+transform = Transform3D(0.785, 0, 0, 0, 0.565, 0, 0, 0, 0.001, 0.008168936, 0, -1.3193455e-08)
+modulate = Color(1, 1, 1, 0.8)
+pixel_size = 0.001
+texture = ExtResource("1_fpvgm")
+
+[node name="Separator" type="Sprite3D" parent="." unique_id=124442178]
+transform = Transform3D(0.38, 0, 0, 0, 0.4, 0, 0, 0, 0.001, -0.14395873, 0.045905292, -1.3193455e-08)
+modulate = Color(1, 1, 1, 0.6)
+pixel_size = 0.001
+render_priority = 1
+texture = ExtResource("2_nmju8")
+
+[node name="WeaponName" type="Label3D" parent="." unique_id=2062584431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50310886, 0.19973841, 0.0009999874)
+texture_filter = 1
+render_priority = 1
+modulate = Color(1, 1, 1, 0.8)
+text = "SHOTGUN"
+font = ExtResource("3_1w8sf")
+font_size = 22
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="WeaponType" type="Label3D" parent="." unique_id=910706736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5002347, 0.11069277, 0.0009999872)
+texture_filter = 1
+render_priority = 1
+modulate = Color(0.95468724, 0.95468724, 0.95468724, 0.8)
+text = "PRIMARY WEAPON"
+font = ExtResource("3_1w8sf")
+font_size = 12
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="WeaponGrade" type="Label3D" parent="." unique_id=413523902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53140366, 0.21491012, 0.0009999877)
+texture_filter = 1
+render_priority = 1
+modulate = Color(1, 1, 1, 0.8)
+text = "STANDARD"
+font = ExtResource("3_1w8sf")
+font_size = 12
+outline_size = 0
+horizontal_alignment = 2
+
+[node name="PickUp" type="Label3D" parent="." unique_id=1535464588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37214738, -0.18831077, 0.0009999883)
+texture_filter = 1
+render_priority = 1
+modulate = Color(1, 1, 1, 0.8)
+text = "PICK UP"
+font = ExtResource("3_1w8sf")
+font_size = 12
+outline_size = 0
+horizontal_alignment = 2
+
+[node name="InteractButton" type="Sprite3D" parent="." unique_id=1120491744]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.46364164, -0.18732247, 0.0009999803)
+modulate = Color(1, 1, 1, 0.8)
+pixel_size = 0.001
+render_priority = 1
+texture = ExtResource("4_0js2c")
+
+[node name="DamageIcon" type="Sprite3D" parent="." unique_id=1121022492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44551268, -0.04407552, 0.0009999806)
+modulate = Color(0.8257628, 0.8257627, 0.82576275, 0.8)
+pixel_size = 0.0001
+render_priority = 1
+texture = ExtResource("5_xss6h")
+
+[node name="DamageLabel" type="Label3D" parent="." unique_id=1934831840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36408997, -0.058397204, 0.0009999882)
+alpha_scissor_threshold = 0.0
+texture_filter = 1
+render_priority = 1
+modulate = Color(0.8257628, 0.8257627, 0.82576275, 0.8)
+text = "100"
+font = ExtResource("3_1w8sf")
+font_size = 12
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="AmmoIcon" type="Sprite3D" parent="." unique_id=1453080851]
+transform = Transform3D(-3.4531997e-08, -0.79, 0, 0.79, -3.4531997e-08, 0, 0, 0, 0.79, -0.03488475, -0.054289844, 0.0009999806)
+modulate = Color(0.8257628, 0.8257627, 0.82576275, 0.8)
+pixel_size = 0.001
+render_priority = 1
+texture = ExtResource("6_14h43")
+
+[node name="AmmoLabel" type="Label3D" parent="." unique_id=1957153011]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.033084095, -0.058397233, 0.0009999882)
+alpha_scissor_threshold = 0.0
+texture_filter = 1
+render_priority = 1
+modulate = Color(0.8257628, 0.8257627, 0.82576275, 0.8)
+text = "6/8"
+font = ExtResource("3_1w8sf")
+font_size = 12
+outline_size = 0
+horizontal_alignment = 0

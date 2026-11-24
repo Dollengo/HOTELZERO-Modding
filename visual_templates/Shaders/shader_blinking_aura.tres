@@ -1,0 +1,88 @@
+[gd_resource type="VisualShader" format=3]
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_livqy"]
+parameter_name = "TransparencyTexture"
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeProximityFade" id="VisualShaderNodeProximityFade_vlhme"]
+default_input_values = [0, 0.5]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_je5bs"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_fwvpd"]
+linked_parent_graph_frame = 9
+parameter_name = "BlinkingSpeed"
+default_value_enabled = true
+default_value = 8.0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_wwyo6"]
+expanded_output_ports = [0]
+source = 5
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_8rs7l"]
+parameter_name = "MainColor"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_g462m"]
+linked_parent_graph_frame = 9
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_v8yys"]
+linked_parent_graph_frame = 9
+function = 1
+
+[sub_resource type="VisualShaderNodeRemap" id="VisualShaderNodeRemap_g3byg"]
+output_port_for_preview = 0
+default_input_values = [1, -1.0, 2, 1.0, 3, 0.3, 4, 1.0]
+linked_parent_graph_frame = 9
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_pxb5r"]
+default_input_values = [0, 0.0, 1, 8.0]
+linked_parent_graph_frame = 9
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_rpq7f"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_5hsoc"]
+size = Vector2(1019.60004, 369.99997)
+title = "BlinkingPart"
+tint_color_enabled = true
+tint_color = Color(0.18884687, 0.30787212, 0.32173914, 0.75)
+attached_nodes = PackedInt32Array(4, 7, 5, 6, 12)
+
+[sub_resource type="VisualShaderNodeBillboard" id="VisualShaderNodeBillboard_jepr6"]
+billboard_type = 2
+keep_scale = true
+
+[resource]
+flags/unshaded = true
+flags/shadows_disabled = true
+nodes/vertex/1/node = SubResource("VisualShaderNodeBillboard_jepr6")
+nodes/vertex/1/position = Vector2(-60, 460)
+nodes/vertex/connections = PackedInt32Array(1, 0, 0, 10)
+nodes/fragment/1/node = SubResource("VisualShaderNodeTexture2DParameter_livqy")
+nodes/fragment/1/position = Vector2(-1140, 320)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_wwyo6")
+nodes/fragment/2/position = Vector2(-800, 340)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_8rs7l")
+nodes/fragment/3/position = Vector2(-340, 160)
+nodes/fragment/4/node = SubResource("VisualShaderNodeInput_g462m")
+nodes/fragment/4/position = Vector2(-1400, 760)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatFunc_v8yys")
+nodes/fragment/5/position = Vector2(-780, 860)
+nodes/fragment/6/node = SubResource("VisualShaderNodeRemap_g3byg")
+nodes/fragment/6/position = Vector2(-520, 820)
+nodes/fragment/7/node = SubResource("VisualShaderNodeFloatOp_pxb5r")
+nodes/fragment/7/position = Vector2(-1020, 820)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatOp_rpq7f")
+nodes/fragment/8/position = Vector2(-200, 540)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFrame_5hsoc")
+nodes/fragment/9/position = Vector2(-1240, 880)
+nodes/fragment/10/node = SubResource("VisualShaderNodeProximityFade_vlhme")
+nodes/fragment/10/position = Vector2(-220, 720)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatOp_je5bs")
+nodes/fragment/11/position = Vector2(100, 520)
+nodes/fragment/12/node = SubResource("VisualShaderNodeFloatParameter_fwvpd")
+nodes/fragment/12/position = Vector2(-1320, 1040)
+nodes/fragment/connections = PackedInt32Array(1, 0, 2, 2, 3, 0, 0, 0, 5, 0, 6, 0, 4, 0, 7, 0, 7, 0, 5, 0, 2, 1, 8, 0, 6, 0, 8, 1, 8, 0, 11, 0, 10, 0, 11, 1, 11, 0, 0, 1, 12, 0, 7, 1)

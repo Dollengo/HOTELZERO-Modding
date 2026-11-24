@@ -1,3 +1,9 @@
+# Changelog
+
+## [1.4.0]
+
+Physical shop registration, finite shared orders, custom item pickups and public visual templates. See SHOP_API.md and RELEASE_NOTES_1.4.0.md.
+
 # Modding API Changelog
 
 All notable changes to the HOTELZERO Modding API, architecture, and documentation are documented here.
