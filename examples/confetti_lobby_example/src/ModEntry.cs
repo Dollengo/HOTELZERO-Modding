@@ -24,7 +24,8 @@ public sealed class ModEntry : IMod
         if (!context.Shops.RegisterItem(new ModShopItem
             {
                 Definition = new CustomModItem(ItemId, "Confetti Grenade", "A party popper that scatters colorful paper.") {
-                    MaxStack = 3, IsConsumable = true, OnUse = _ => true
+                    Category = ModItemCategory.TacticalEquipment, IsEquippable = true,
+                    MaxStack = 3, IsConsumable = true, DisablesAchievements = false, OnUse = _ => true
                 },
                 WorldModel = scene,
                 UseEffect = PresentConfetti
@@ -57,13 +58,15 @@ public sealed class ModEntry : IMod
         var decor = new Node3D
         {
             Name = "ConfettiLobbyDecor",
-            Position = new Vector3(-14.5f, 2.83f, 0),
+            // This is the inside face of Entrance/Wall3. Keep the sign flush with
+            // it instead of leaving the original sample's one-metre gap.
+            Position = new Vector3(-15.43f, 2.83f, 0),
             RotationDegrees = new Vector3(0, 90, 0)
         };
         entrance.AddChild(decor);
         var sign = new Label3D
         {
-            Text = "CONFETTI NIGHT", FontSize = 48, PixelSize = .004f,
+            Text = "CONFETTI NIGHT", FontSize = 38, PixelSize = .0035f,
             Modulate = Palette[2], OutlineSize = 5
         };
         decor.AddChild(sign);
