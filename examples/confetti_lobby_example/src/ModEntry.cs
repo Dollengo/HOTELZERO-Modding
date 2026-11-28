@@ -58,9 +58,10 @@ public sealed class ModEntry : IMod
         var decor = new Node3D
         {
             Name = "ConfettiLobbyDecor",
-            // This is the inside face of Entrance/Wall3. Keep the sign flush with
-            // it instead of leaving the original sample's one-metre gap.
-            Position = new Vector3(-15.43f, 2.83f, 0),
+            // Entrance/Wall3 spans X -16..-15. Its playable-side face is X -15;
+            // keep the decoration just in front of that face instead of embedding
+            // it inside the wall (which made the sign disappear).
+            Position = new Vector3(-14.985f, 2.83f, 0),
             RotationDegrees = new Vector3(0, 90, 0)
         };
         entrance.AddChild(decor);
