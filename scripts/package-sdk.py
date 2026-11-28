@@ -36,7 +36,21 @@ def detect_version(source_dir, repo_dir):
     if env_ver:
         return env_ver.lstrip('v')
 
-    # 2. Local CHANGELOG.md in source_dir or repo_dir
+    # 2. The current SDK README is the release source of truth. This keeps
+    # same-version rebuilt packages correct even when historic release notes
+    # are intentionally removed from the repository.
+    for search_dir in [source_dir, repo_dir]:
+        readme_path = os.path.join(search_dir, 'README.md')
+        if os.path.exists(readme_path):
+            try:
+                with open(readme_path, 'r', encoding='utf-8') as f:
+                    match = re.search(r'SDK version:\*\*\s*([0-9]+\.[0-9]+\.[0-9]+)', f.read(), re.I)
+                if match:
+                    return match.group(1)
+            except Exception:
+                pass
+
+    # 3. Local CHANGELOG.md in source_dir or repo_dir
     for search_dir in [source_dir, repo_dir]:
         cl_path = os.path.join(search_dir, 'CHANGELOG.md')
         if os.path.exists(cl_path):
@@ -49,7 +63,7 @@ def detect_version(source_dir, repo_dir):
             except Exception:
                 pass
 
-    # 3. Git CHANGELOG.md
+    # 4. Git CHANGELOG.md
     for target in ['HEAD:CHANGELOG.md', 'main:CHANGELOG.md']:
         try:
             out = subprocess.check_output(
@@ -129,9 +143,6 @@ def build_package():
         os.path.join(repo_dir, 'downloads'),
         os.path.join(repo_dir, 'dist', 'downloads')
     ]
-    if source_dir != repo_dir:
-        destinations.append(os.path.join(source_dir, 'downloads'))
-        destinations.append(os.path.join(source_dir, 'dist', 'downloads'))
 
     for d in destinations:
         os.makedirs(d, exist_ok=True)

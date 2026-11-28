@@ -165,6 +165,15 @@
 <p>Saves use AES-256-GCM authentication, a device identifier and a locally generated key. Windows protects that key with user-scoped DPAPI. Other platforms keep the key in a user-only file and reject a different device identifier. Foreign, malformed, oversized or unauthenticated files are ignored. Writes are atomic; deletion does not renumber stable save IDs.</p>
 <p>This is tamper resistance, not an absolute sandbox. Native C# mods run inside the game process, and an attacker controlling the executable, process, OS or keys can defeat local protections. No entirely offline local save format can guarantee secrecy, prevent rollback, or prevent all copying from a compromised device. Network admission is host-enforced; the existing game still contains client-authoritative gameplay systems. Do not present these protections as a server-authoritative anti-cheat service.</p>
 
+    <h2 id="multiplayer-join-compatibility">
+      Multiplayer join compatibility
+      <a href="#multiplayer-join-compatibility" class="header-anchor" aria-label="Link to Multiplayer join compatibility">#</a>
+    </h2>
+  <p>Before a client loads the host scene, HOTELZERO checks the host&#39;s enabled packages by mod ID, normalized version and content SHA-256. Missing packages appear in the required-mods menu. Workshop downloads open the selected item&#39;s subscription page; returning to the game refreshes installation status. Matching installed host packages can be activated when joining. This does not change the existing behavior when loading your own local save.</p>
+<p>The client may explicitly skip missing downloads after a warning. Extra guest mods that change gameplay, world mechanics, collision, difficulty, enemies, weapons, abilities or progression must be disabled unless their exact package is active on the host. Cosmetic assets, diagnostic HUDs and graphics-only optimization are permitted. Declare capabilities accurately: the game also records actual gameplay hook/content/rule registrations, so <code>achievement_category: Cosmetic</code> cannot hide a gameplay API registration. General-purpose replacements/customizers of gameplay scenes require the host to have the same package; use visual/UI/graphics facilities for purely cosmetic changes.</p>
+<p>Workshop synchronization preserves disabled preferences. Enabling/disabling packages remains a main-menu operation; Workshop callbacks defer changes to the active gameplay mod set until returning to the menu.</p>
+<p>The compatibility check is not a sandbox or cryptographic remote attestation of arbitrary C#/native mod code. Gameplay-affecting settings should also be designed to agree across peers. Core multiplayer authentication, squad/save ownership and scene admission remain unavailable as mod capabilities.</p>
+
         </div>
 
         <!-- Next / Previous Page Navigation -->
@@ -188,7 +197,7 @@
     <aside class="docs-toc">
       <div class="toc-title">On This Page</div>
       <ul class="toc-links">
-        <li><a href="#checkpoints-and-admission" class="toc-link ">Checkpoints and admission</a></li><li><a href="#read-only-integration" class="toc-link ">Read-only integration</a></li><li><a href="#achievements-and-security" class="toc-link ">Achievements and security</a></li>
+        <li><a href="#checkpoints-and-admission" class="toc-link ">Checkpoints and admission</a></li><li><a href="#read-only-integration" class="toc-link ">Read-only integration</a></li><li><a href="#achievements-and-security" class="toc-link ">Achievements and security</a></li><li><a href="#multiplayer-join-compatibility" class="toc-link ">Multiplayer join compatibility</a></li>
       </ul>
     </aside>
   </div>

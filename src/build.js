@@ -81,7 +81,7 @@ const NAVIGATION = [
       { id: "examples", title: "Examples Walkthrough", isCustom: true, customType: "examples", path: "examples" },
       { id: "compatibility", title: "Compatibility Matrix", source: "COMPATIBILITY.md", path: "compatibility" },
       { id: "troubleshooting", title: "Troubleshooting Guide", source: "TROUBLESHOOTING.md", path: "troubleshooting" },
-      { id: "changelog", title: "Changelog", source: "CHANGELOG.md", path: "changelog" }
+      { id: "changelog", title: "Changelog", isCustom: true, customType: "release-notes", path: "changelog" }
     ]
   }
 ];
@@ -300,19 +300,17 @@ function generatePaginationHtml(activeId) {
 // Custom Content Generators
 function getSdkVersion() {
   if (process.env.SDK_VERSION) return process.env.SDK_VERSION.replace(/^v/, '');
-  try {
-    const changelogPath = path.join(ROOT_DIR, 'CHANGELOG.md');
-    let content = '';
-    if (fs.existsSync(changelogPath)) {
-      content = fs.readFileSync(changelogPath, 'utf8');
-    } else {
-      const { execSync } = require('child_process');
-      content = execSync('git show main:CHANGELOG.md', { encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
-    }
-    const match = content.match(/##\s*\[v?([0-9]+\.[0-9]+\.[0-9]+)\]/);
+  const candidates = [
+    [path.join(ROOT_DIR, 'README.md'), /SDK version:\*\*\s*([0-9]+\.[0-9]+\.[0-9]+)/i],
+    [path.join(ROOT_DIR, 'tools', 'HOTELZERO-Modding-Toolkit', 'HotelZero.Modding.Toolkit.csproj'), /<Version>\s*([0-9]+\.[0-9]+\.[0-9]+)\s*<\/Version>/i],
+    [path.join(ROOT_DIR, 'CHANGELOG.md'), /##\s*\[v?([0-9]+\.[0-9]+\.[0-9]+)\]/]
+  ];
+  for (const [file, expression] of candidates) {
+    if (!fs.existsSync(file)) continue;
+    const match = fs.readFileSync(file, 'utf8').match(expression);
     if (match) return match[1];
-  } catch (e) {}
-  return '1.2.2';
+  }
+  return '1.5.0';
 }
 
 function getDownloadPageContent() {
@@ -384,7 +382,7 @@ The downloaded package is clean of any website source or git tracking files, and
 | **CLI Toolkit** | \`tools/\` | Pre-compiled \`hzmod.exe\` (Win) & \`hzmod\` (Linux) ready to use. |
 | **Reference Assemblies** | \`lib/\` | \`HotelZero.ModAPI.dll\`, \`GodotSharp.dll\` for building C# mods. |
 | **ModAPI Source & Scenes** | \`sdk/\` | \`HotelZero.ModAPI.csproj\`, interface definitions, and base scenes (\`elevator.tscn\`, \`interactable_icon.tscn\`). |
-| **Sample Mods** | \`examples/\` | 5 complete working mod kits (Showcase, DevTools Demo, RetroHotel Cosmetic, Hotel Expansion Kit, UI & Elevator Expansion Kit). |
+| **Sample Mods** | \`examples/\` | 6 complete working mod kits, including the Confetti Lobby Example with a custom tactical item and shop offer. |
 | **Offline Guides** | \`*.md\` | Full technical documentation and API reference for offline use. |
 | **License** | \`LICENSE_HZML.txt\` | Official HOTELZERO Modding License agreements and guidelines. |
 
@@ -421,9 +419,21 @@ Navigate to the [Getting Started Guide](${BASE_PATH}/getting-started/) to build 
 }
 
 function getExamplesPageContent() {
-  return `HOTELZERO includes five complete, officially maintained example mod kits in the \`examples/\` directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, procedural generation, UI extensions, and scene customization.
+  return `HOTELZERO includes six complete, officially maintained example mod kits in the \`examples/\` directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, procedural generation, UI extensions, and scene customization.
 
-## 1. HOTELZERO Modding Showcase (\`modding_showcase\`)
+## 1. Confetti Lobby Example (\`confetti_lobby_example\`) — v1.5.0
+
+An achievement-compatible item and shop reference for the physical-item API.
+
+- **Directory:** \`examples/confetti_lobby_example/\`
+- **Achievement Classification:** \`CompatibleContent\` (achievements stay enabled).
+- **Key Features:**
+  - A custom equippable tactical Confetti Grenade with a synchronized cosmetic use effect.
+  - A purchasable shop offer and physical world pickup.
+  - Host-authoritative \`/give\` and \`/spawn\` integration with autocomplete.
+  - A safe lobby scene customizer that mounts decorative content to an authorized wall.
+
+## 2. HOTELZERO Modding Showcase (\`modding_showcase\`)
 
 A full-featured C# gameplay mod demonstrating how to alter movement mechanics, register new usable inventory items, inject custom 3D props into procedural levels, and attach story quests.
 
@@ -437,7 +447,7 @@ A full-featured C# gameplay mod demonstrating how to alter movement mechanics, r
   - Custom narrative quest: *Operation Kinetic Overdrive*.
   - Configurable mod settings: Boolean, Text (callsign), and Numeric (shield capacity).
 
-## 2. Developer Tools Demo (\`modding_devtools_demo\`)
+## 3. Developer Tools Demo (\`modding_devtools_demo\`)
 
 Demonstrates chat commands with multi-parameter contextual autocomplete, custom Godot InputMap actions with player rebinding, and developer diagnostics without disabling achievements.
 
@@ -449,7 +459,7 @@ Demonstrates chat commands with multi-parameter contextual autocomplete, custom 
   - Diagnostic benchmarks and metrics overlay.
   - Configurable mod settings: Debug overlay toggle, Log verbosity choice, and Benchmark interval.
 
-## 3. Retro Hotel Visuals (\`retro_hotel_cosmetic\`)
+## 4. Retro Hotel Visuals (\`retro_hotel_cosmetic\`)
 
 A purely cosmetic visual enhancement mod showcasing camera post-processing, film grain shaders, and color grading profiles.
 
@@ -461,7 +471,7 @@ A purely cosmetic visual enhancement mod showcasing camera post-processing, film
   - Multiple color grading palettes (Classic Hotel, Sepia 1984, Cold Corridor).
   - Strict \`cosmetic_only\` permission certification.
 
-## 4. Hotel Expansion Kit (\`hotel_expansion_kit\`) — v1.2.2
+## 5. Hotel Expansion Kit (\`hotel_expansion_kit\`) — v1.2.2
 
 Demonstrates scene overrides and procedural generation extensions introduced in SDK v1.2.2:
 
@@ -474,7 +484,7 @@ Demonstrates scene overrides and procedural generation extensions introduced in 
   4. **Outside Environment Override:** Replacing and customizing \`outside_enviroment.tscn\` with custom sky tint, terrain meshes, and vegetation.
   5. **Main Menu Background Customization:** Overriding \`main_menu_bg.tscn\` with procedural 3D scenery without affecting the core UI.
 
-## 5. UI and Elevator Expansion Kit (\`ui_and_elevator_expansion_kit\`) — v1.2.2
+## 6. UI and Elevator Expansion Kit (\`ui_and_elevator_expansion_kit\`) — v1.2.2
 
 Demonstrates anti-tamper UI extensions, credits roll integration, and elevator reuse introduced in SDK v1.2.2:
 
@@ -492,6 +502,18 @@ Demonstrates anti-tamper UI extensions, credits roll integration, and elevator r
 
 When running HOTELZERO from the Godot Editor or in debug builds, the engine automatically copies and extracts example mods into your user data directory (\`user://Mods/\`). Open the Main Menu or Pause Menu, click **MODS**, and inspect or tweak real-time settings for each mod!
 `;
+}
+
+function getReleaseNotesContent() {
+  return `## SDK v1.5.0
+
+- Added host-authoritative custom item support for \`/give\` and \`/spawn\`, including contextual autocomplete and qualified \`mod_id:item_id\` names.
+- Added physical custom item pickups, shop stock, drop panels, and synchronized cosmetic item-use effects.
+- Added the bundled **Confetti Lobby Example**, including source and a ready-to-install ZIP package.
+- Updated the Windows \`hzmod\` toolkit to resolve public API libraries from an extracted SDK.
+- Gameplay-affecting mods continue to require matching multiplayer content and disable achievements; compatible cosmetic item content can preserve achievement eligibility.
+
+The current download is built from the latest SDK source and is available from the Developer Kit Download page.`;
 }
 
 // Main Build Function
@@ -517,10 +539,9 @@ async function buildDocumentation() {
   const downloadsDst = path.join(DIST_DIR, 'downloads');
   fs.mkdirSync(downloadsDst, { recursive: true });
 
-  const candidateDownloads = [
-    path.resolve(WEBSITE_DIR, 'downloads'),
-    path.resolve(ROOT_DIR, 'downloads')
-  ];
+  // package-sdk.js has just refreshed this branch's download directory. Do not
+  // copy an ignored, stale local game checkout over the current SDK artifact.
+  const candidateDownloads = [path.resolve(WEBSITE_DIR, 'downloads')];
 
   for (const cand of candidateDownloads) {
     if (fs.existsSync(cand)) {
@@ -577,6 +598,9 @@ async function buildDocumentation() {
         } else if (item.customType === 'examples') {
           markdownContent = getExamplesPageContent();
           pageDescription = 'Deep-dive into the official reference mods: ModdingShowcase, DevToolsDemo, and RetroHotel.';
+          } else if (item.customType === 'release-notes') {
+            markdownContent = getReleaseNotesContent();
+            pageDescription = 'What is new in the current HOTELZERO Modding SDK release.';
         }
       } else {
         const sourcePath = path.resolve(ROOT_DIR, item.source);
