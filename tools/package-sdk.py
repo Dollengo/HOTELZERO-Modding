@@ -25,6 +25,8 @@ def get_source_dir(repo_dir):
     docs_dir = os.environ.get("DOCS_DIR")
     if docs_dir and os.path.isdir(docs_dir):
         return os.path.abspath(docs_dir)
+    if os.path.isdir(os.path.join(repo_dir, 'sdk', 'HotelZero.ModAPI')):
+        return repo_dir
     parent_docs = os.path.abspath(os.path.join(repo_dir, '..'))
     if os.path.exists(os.path.join(parent_docs, 'CHANGELOG.md')):
         return parent_docs
@@ -79,15 +81,23 @@ def package_from_directory(source_dir, target_zip_path):
                     included_count += 1
 
         # Specific directories to bundle
-        for folder_name in ['lib', 'sdk', 'tools', 'examples']:
+        for folder_name in ['lib', 'sdk', 'tools', 'examples', 'visual_templates']:
             folder_path = os.path.join(source_dir, folder_name)
             if os.path.isdir(folder_path):
                 for root, dirs, files in os.walk(folder_path):
                     # Filter out build cache and version control
-                    dirs[:] = [d for d in dirs if d not in ('bin', 'obj', '.vs', '.git', 'node_modules')]
+                    dirs[:] = [d for d in dirs if d not in ('bin', 'obj', '.vs', '.git', '.godot', 'node_modules')]
                     for file in sorted(files):
                         file_path = os.path.join(root, file)
                         arcname = os.path.relpath(file_path, source_dir)
+                        if file.lower().endswith(('.pdb', '.uid', '.log', '.import')):
+                            continue
+                        if file.lower().endswith('.zip') and arcname.replace(os.sep, '/') != 'examples/confetti_lobby_example.zip':
+                            continue
+                        if folder_name == 'lib' and file not in ('GodotSharp.dll', 'HotelZero.ModAPI.dll', 'HotelZero.ModAPI.deps.json'):
+                            continue
+                        if file.lower() == 'hotelzero.dll':
+                            raise ValueError(f"Private game assembly in SDK: {arcname}")
                         zf.write(file_path, arcname)
                         included_count += 1
 

@@ -145,7 +145,10 @@ namespace HotelZero.Modding.Toolkit.Services
                                                   s.Equals("movement", StringComparison.OrdinalIgnoreCase) ||
                                                   s.Equals("jump", StringComparison.OrdinalIgnoreCase) ||
                                                   s.Equals("combat", StringComparison.OrdinalIgnoreCase) ||
-                                                  s.Equals("health", StringComparison.OrdinalIgnoreCase));
+                                                  s.Equals("health", StringComparison.OrdinalIgnoreCase) ||
+                                                  s.Equals("shop", StringComparison.OrdinalIgnoreCase) ||
+                                                  s.Equals("items", StringComparison.OrdinalIgnoreCase) ||
+                                                  s.Equals("economy", StringComparison.OrdinalIgnoreCase));
 
             if (isCheat)
             {

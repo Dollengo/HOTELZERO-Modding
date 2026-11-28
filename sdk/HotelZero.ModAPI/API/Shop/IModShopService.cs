@@ -1,5 +1,5 @@
 using Godot;
-using System.Collections.Generic;
+using System;
 namespace HotelZero.Modding;
 
 /// <summary>A finite physical shelf offer. Configure before entering a shop (SDK 1.4).</summary>
@@ -18,6 +18,8 @@ public sealed class ModShopItem
     public CustomModItem Definition {get;set;}
     /// <summary>Visual-only scene; runtime scripts/colliders are not used for pickup authority.</summary>
     public PackedScene WorldModel {get;set;}
+    /// <summary>Optional presentation after a successful host-validated use, called on the host and matched peers with the scene, origin and direction.</summary>
+    public Action<Node3D, Vector3, Vector3> UseEffect { get; set; }
     public Vector3 ModelScale {get;set;}=Vector3.One;
 }
 public interface IModShopService

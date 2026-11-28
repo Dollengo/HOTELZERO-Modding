@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.5.0]
+
+Registered shop items now support host-only item commands and synchronized cosmetic use effects. Includes the Confetti Lobby Example.
+
 ## [1.4.0]
 
 Physical shop registration, finite shared orders, custom item pickups and public visual templates. See SHOP_API.md and RELEASE_NOTES_1.4.0.md.

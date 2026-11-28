@@ -30,3 +30,15 @@ Every shop/item registration is gameplay-affecting and disables achievements for
 Supported API validation protects transactions from unauthorized remote clients. Native C# mods run as trusted local code: install only trusted packages. The SDK is not a sandbox against a malicious host or arbitrary process modifications. Protected game assemblies, save signing code and credentials are not included.
 
 Build the included `PhysicalShopExample` with .NET 8. Copy that example folder into the game's user mod directory and enable it through the normal mod manager. After collecting a purchased ration, `/use_ration` demonstrates a host-validated consumption request from either player. Its compiled assembly is included; it does not require the game executable or implementation DLL to compile.
+
+## Commands and cosmetic presentation
+
+The host can use `/give [player] <item> [count]` and `/spawn <item> [count]` with
+registered items. Built-in item names are reserved. Use `mod_id:item_id` if local
+IDs collide. The host validates grants, stack sizes and physics spawns.
+
+Set `ModShopItem.UseEffect` to a callback accepting the active scene, a world-space
+origin and a normalized facing direction. The host invokes the effect after a
+successful `OnUse` and replicates the presentation to matched peers. Keep gameplay
+changes in `OnUse` and reserve `UseEffect` for visuals and audio. The bundled
+[Confetti Lobby Example](examples/confetti_lobby_example/README.md) demonstrates both.

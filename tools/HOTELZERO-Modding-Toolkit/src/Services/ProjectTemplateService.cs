@@ -30,12 +30,15 @@ namespace HotelZero.Modding.Toolkit.Services
                 return (false, $"Target directory already exists and is not empty: '{projectDir}'");
             }
 
+            string sdkLibDir = ResolveSdkLibDir();
+            if (sdkLibDir == null)
+                return (false, "SDK libraries were not found. Extract the SDK or set HOTELZERO_MOD_SDK to its root or lib directory.");
+
             Directory.CreateDirectory(projectDir);
             Directory.CreateDirectory(Path.Combine(projectDir, "src"));
             Directory.CreateDirectory(Path.Combine(projectDir, "assemblies"));
 
             // Resolve SDK library folder dynamically
-            string sdkLibDir = ResolveSdkLibDir();
             string godotDll = Path.Combine(sdkLibDir, "GodotSharp.dll");
             string apiDll = Path.Combine(sdkLibDir, "HotelZero.ModAPI.dll");
 
@@ -168,26 +171,27 @@ hzmod install
 
         private static string ResolveSdkLibDir()
         {
+            static bool HasLibraries(string path) =>
+                File.Exists(Path.Combine(path, "GodotSharp.dll")) && File.Exists(Path.Combine(path, "HotelZero.ModAPI.dll"));
+
             // Check explicit environment variable first
             string envSdk = Environment.GetEnvironmentVariable("HOTELZERO_MOD_SDK");
-            if (!string.IsNullOrWhiteSpace(envSdk) && Directory.Exists(envSdk))
+            if (!string.IsNullOrWhiteSpace(envSdk))
             {
-                return envSdk;
+                string path = Path.GetFullPath(envSdk);
+                if (HasLibraries(path)) return path;
+                if (HasLibraries(Path.Combine(path, "lib"))) return Path.Combine(path, "lib");
             }
 
-            // Check relative to current assembly base directory
-            string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-            string cand1 = Path.GetFullPath(Path.Combine(baseDir, @"..\..\..\..\lib"));
-            if (Directory.Exists(cand1)) return cand1;
-
-            string cand2 = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), @"HOTELZERO_Modding\lib"));
-            if (Directory.Exists(cand2)) return cand2;
-
-            string cand3 = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), @"lib"));
-            if (Directory.Exists(cand3)) return cand3;
-
-            // Fallback: standard repository path
-            return Path.GetFullPath(Path.Combine(baseDir, @"..\..\..\..\lib"));
+            foreach (string start in new[] { AppContext.BaseDirectory, Directory.GetCurrentDirectory() })
+            {
+                for (var dir = new DirectoryInfo(start); dir != null; dir = dir.Parent)
+                {
+                    string candidate = Path.Combine(dir.FullName, "lib");
+                    if (HasLibraries(candidate)) return candidate;
+                }
+            }
+            return null;
         }
     }
 }

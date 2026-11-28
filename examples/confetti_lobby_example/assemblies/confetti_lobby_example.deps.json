@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "confetti_lobby_example/1.0.0": {
+        "runtime": {
+          "confetti_lobby_example.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "confetti_lobby_example/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

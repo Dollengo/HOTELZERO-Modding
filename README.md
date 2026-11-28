@@ -1,3 +1,7 @@
+# SDK 1.5.0
+
+See the [release notes](RELEASE_NOTES_1.5.0.md) and the [Confetti Lobby Example](examples/confetti_lobby_example/README.md).
+
 # SDK 1.4.0: Physical Shops
 
 See [Shop API](SHOP_API.md) and [Release notes](RELEASE_NOTES_1.4.0.md). The compiled PhysicalShopExample is included.

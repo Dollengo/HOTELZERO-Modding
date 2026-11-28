@@ -102,6 +102,9 @@ namespace HotelZero.Modding.Toolkit.Services
                     zip.CreateEntryFromFile(readme, "README.md");
                 }
 
+                string license = Path.Combine(projectDirectory, "LICENSE.txt");
+                if (File.Exists(license)) zip.CreateEntryFromFile(license, "LICENSE.txt");
+
                 // Add entry DLL
                 string relDll = val.Manifest.EntryDll.Replace('\\', '/');
                 zip.CreateEntryFromFile(dllPath, relDll);
