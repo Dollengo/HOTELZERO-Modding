@@ -6,6 +6,7 @@ HOTELZERO allows modders to create custom enemies, mini-bosses, full milestone b
 
 ## 1. Custom Enemies & Boss Encounters
 
+
 ### 1.1. 10-Floor Alternative Bosses
 
 Milestone floors (Floors 10, 20, 30, etc.) can be given custom alternative boss encounters:
