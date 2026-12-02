@@ -423,12 +423,12 @@ function getExamplesPageContent() {
 
 ## 1. Confetti Lobby Example (\`confetti_lobby_example\`) — v1.5.0
 
-An achievement-compatible item and shop reference for the physical-item API.
+A custom tactical item and shop reference for the physical-item API.
 
-- **Directory:** \`examples/confetti_lobby_example/\`
-- **Achievement Classification:** \`CompatibleContent\` (achievements stay enabled).
+- **SDK package:** \`examples/confetti_lobby_example.zip\`
+- **Achievement Classification:** \`GameplayImpact\` (achievements are disabled for the run).
 - **Key Features:**
-  - A custom equippable tactical Confetti Grenade with a synchronized cosmetic use effect.
+  - An independent tactical Confetti Grenade with a throw animation and synchronized confetti effect.
   - A purchasable shop offer and physical world pickup.
   - Host-authoritative \`/give\` and \`/spawn\` integration with autocomplete.
   - A safe lobby scene customizer that mounts decorative content to an authorized wall.
