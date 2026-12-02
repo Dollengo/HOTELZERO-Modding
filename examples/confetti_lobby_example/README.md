@@ -10,4 +10,4 @@ Copy the packaged [confetti_lobby_example.zip](../confetti_lobby_example.zip) in
 - `/spawn confetti_grenade` creates a physical pickup in front of the host.
 - `confetti_lobby_example:confetti_grenade` is the fully qualified item ID.
 
-The sample registers its scenery through the public lobby customizer and its inventory, shop offer and effect through the shop API. It is classified as compatible content: the confetti effect is cosmetic and does not restrict achievements.
+The sample registers its scenery through the public lobby customizer and its independent tactical item, shop offer and effect through the shop API. Runs using this custom item mod have achievements disabled.

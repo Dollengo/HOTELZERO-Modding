@@ -95,7 +95,30 @@ def package_from_directory(source_dir, target_zip_path):
                     included_count += 1
 
         # Specific directories to bundle
-        for folder_name in ['lib', 'sdk', 'tools', 'examples', 'visual_templates']:
+        examples_dir = os.path.join(source_dir, 'examples')
+        if os.path.isdir(examples_dir):
+            for filename in sorted(os.listdir(examples_dir)):
+                source = os.path.join(examples_dir, filename)
+                if filename.lower().endswith('.zip') and os.path.isfile(source):
+                    zf.write(source, 'examples/' + filename)
+                    included_count += 1
+            for name in sorted(os.listdir(examples_dir)):
+                folder = os.path.join(examples_dir, name)
+                archive_name = 'examples/' + name + '.zip'
+                if not os.path.isfile(os.path.join(folder, 'mod.json')) or archive_name in zf.namelist():
+                    continue
+                buffer = io.BytesIO()
+                with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as example:
+                    for root, dirs, files in os.walk(folder):
+                        dirs[:] = [d for d in dirs if d not in ('bin', 'obj', '.git', '.godot', '.vs', 'node_modules')]
+                        for filename in sorted(files):
+                            if not filename.lower().endswith(('.zip', '.pdb', '.log')) and filename.lower() != 'hotelzero.dll':
+                                path = os.path.join(root, filename)
+                                example.write(path, os.path.relpath(path, folder))
+                zf.writestr(archive_name, buffer.getvalue())
+                included_count += 1
+
+        for folder_name in ['lib', 'sdk', 'tools', 'visual_templates']:
             folder_path = os.path.join(source_dir, folder_name)
             if os.path.isdir(folder_path):
                 for root, dirs, files in os.walk(folder_path):
@@ -106,7 +129,7 @@ def package_from_directory(source_dir, target_zip_path):
                         arcname = os.path.relpath(file_path, source_dir)
                         if file.lower().endswith(('.pdb', '.uid', '.log', '.import')):
                             continue
-                        if file.lower().endswith('.zip') and arcname.replace(os.sep, '/') != 'examples/confetti_lobby_example.zip':
+                        if file.lower().endswith('.zip'):
                             continue
                         if folder_name == 'lib' and file not in ('GodotSharp.dll', 'HotelZero.ModAPI.dll', 'HotelZero.ModAPI.deps.json'):
                             continue

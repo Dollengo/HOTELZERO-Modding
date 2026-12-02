@@ -10,7 +10,7 @@
   "entry_class": "confetti_lobby_example.ModEntry",
   "license_id": "HZML",
   "license_version": "1.0",
-  "achievement_category": "CompatibleContent",
-  "permissions": ["cosmetic_only"],
-  "gameplay_systems": ["cosmetic"]
+  "achievement_category": "GameplayImpact",
+  "permissions": [],
+  "gameplay_systems": ["items"]
 }

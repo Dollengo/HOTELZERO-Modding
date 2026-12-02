@@ -25,7 +25,7 @@ public sealed class ModEntry : IMod
             {
                 Definition = new CustomModItem(ItemId, "Confetti Grenade", "A party popper that scatters colorful paper.") {
                     Category = ModItemCategory.TacticalEquipment, IsEquippable = true,
-                    MaxStack = 3, IsConsumable = true, DisablesAchievements = false, OnUse = _ => true
+                    MaxStack = 3, IsConsumable = true, DisablesAchievements = true, OnUse = _ => true
                 },
                 WorldModel = scene,
                 UseEffect = PresentConfetti
