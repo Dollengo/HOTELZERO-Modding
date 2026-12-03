@@ -1,7 +1,7 @@
 {
   "id": "confetti_lobby_example",
   "name": "Confetti Lobby Example",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_api_version": "1.5.0",
   "game_version": "0.1.*",
   "description": "A lobby party makeover and a cosmetic confetti grenade for testing physical shops.",

@@ -13,10 +13,7 @@ public sealed class ModEntry : IMod
 
     public void OnLoad(IModContext context)
     {
-        var model = new Node3D();
-        AddMesh(model, new CylinderMesh { TopRadius = .055f, BottomRadius = .066f, Height = .17f, RadialSegments = 16 }, Vector3.Zero, Palette[3]);
-        AddMesh(model, new CylinderMesh { TopRadius = .057f, BottomRadius = .06f, Height = .045f, RadialSegments = 16 }, new Vector3(0, .025f, 0), Palette[0]);
-        AddMesh(model, new SphereMesh { Radius = .035f, Height = .04f, RadialSegments = 12, Rings = 6 }, new Vector3(0, .095f, 0), Palette[2]);
+        var model = CreatePopper();
         var scene = new PackedScene();
         scene.Pack(model);
         model.Free();
@@ -50,6 +47,15 @@ public sealed class ModEntry : IMod
     }
 
     public void OnUnload() { }
+
+    private static Node3D CreatePopper()
+    {
+        var model = new Node3D();
+        AddMesh(model, new CylinderMesh { TopRadius = .055f, BottomRadius = .066f, Height = .17f, RadialSegments = 16 }, Vector3.Zero, Palette[3]);
+        AddMesh(model, new CylinderMesh { TopRadius = .057f, BottomRadius = .06f, Height = .045f, RadialSegments = 16 }, new Vector3(0, .025f, 0), Palette[0]);
+        AddMesh(model, new SphereMesh { Radius = .035f, Height = .04f, RadialSegments = 12, Rings = 6 }, new Vector3(0, .095f, 0), Palette[2]);
+        return model;
+    }
 
     private static void DecorateLobby(Node root)
     {
@@ -94,7 +100,8 @@ public sealed class ModEntry : IMod
         var effect = new Node3D { Name = "ConfettiBurst" };
         scene.AddChild(effect, true);
         effect.GlobalPosition = origin;
-        var popper = AddMesh(effect, new SphereMesh { Radius = .055f, Height = .14f, RadialSegments = 12, Rings = 6 }, Vector3.Zero, Palette[3]);
+        var popper = CreatePopper();
+        effect.AddChild(popper);
         var toss = effect.CreateTween();
         toss.TweenProperty(popper, "position", direction * .85f + Vector3.Up * .2f, .15);
         toss.TweenProperty(popper, "position", direction * 1.65f - Vector3.Up * .28f, .22);
