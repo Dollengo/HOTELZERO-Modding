@@ -1926,10 +1926,10 @@
   },
   {
     "title": "Examples Walkthrough",
-    "section": "1. Confetti Lobby Example (confettilobbyexample) — v1.5.0",
+    "section": "1. Confetti Lobby Example (confettilobbyexample) — v1.0.1",
     "category": "Examples & Maintenance",
-    "url": "/examples/#1-confetti-lobby-example-confettilobbyexample-v1-5-0",
-    "content": "A custom tactical item and shop reference for the physical-item API. - SDK package: examples/confetti lobby example.zip - Achievement Classification: GameplayImpact achievements are disabled for the run . - Key Features: - An independent tactical Confetti Grenade with a throw animation and synchronized confetti effect. - A purchasable shop offer and physical world pickup. - Host-authoritative /give and /spawn integration with autocomplete. - A safe lobby scene customizer that mounts decorative content to an authorized wall."
+    "url": "/examples/#1-confetti-lobby-example-confettilobbyexample-v1-0-1",
+    "content": "A custom tactical item and shop reference for the physical-item API. Download Confetti Lobby Example v1.0.1 ../downloads/confetti lobby example.zip . Correct held sizing requires a HOTELZERO build with the tactical model import-scale fix. - SDK package: examples/confetti lobby example.zip - Achievement Classification: GameplayImpact achievements are disabled for the run . - Key Features: - An independent tactical Confetti Grenade with a throw animation and synchronized confetti effect. - A purchasable shop offer and physical world pickup. - Host-authoritative /give and /spawn integration with autocomplete. - A safe lobby scene customizer that mounts decorative content to an authorized wall."
   },
   {
     "title": "Examples Walkthrough",

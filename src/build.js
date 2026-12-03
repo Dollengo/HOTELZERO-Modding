@@ -421,9 +421,11 @@ Navigate to the [Getting Started Guide](${BASE_PATH}/getting-started/) to build 
 function getExamplesPageContent() {
   return `HOTELZERO includes six complete, officially maintained example mod kits in the \`examples/\` directory of the repository. Each mod showcases distinct architectures, lifecycle hooks, settings, procedural generation, UI extensions, and scene customization.
 
-## 1. Confetti Lobby Example (\`confetti_lobby_example\`) — v1.5.0
+## 1. Confetti Lobby Example (\`confetti_lobby_example\`) — v1.0.1
 
 A custom tactical item and shop reference for the physical-item API.
+
+[Download Confetti Lobby Example v1.0.1](../downloads/confetti_lobby_example.zip). Correct held sizing requires a HOTELZERO build with the tactical model import-scale fix.
 
 - **SDK package:** \`examples/confetti_lobby_example.zip\`
 - **Achievement Classification:** \`GameplayImpact\` (achievements are disabled for the run).
