@@ -10,8 +10,8 @@ This tutorial walks you through everything you need to know to scaffold a simple
 
 Before you start, make sure you have the following installed on your system:
 
-1. **.NET 8.0 SDK** or higher:
-   - [Download .NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+1. **.NET 10 SDK** or higher:
+   - [Download .NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
    - Verify installation in your terminal: `dotnet --version` (should be `8.0.xxx` or newer).
 2. **Godot Engine 4.7+** (.NET / C# Edition):
    - [Download Godot Engine](https://godotengine.org/download)

@@ -363,7 +363,7 @@ View GitHub Releases
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Target Engine</span>
-<span class="download-meta-val">.NET 8.0 &bull; Godot 4.8 (.NET / C#)</span>
+<span class="download-meta-val">.NET 10 SDK or later &bull; Godot 4.8 (.NET / C#)</span>
 </div>
 <div class="download-meta-item">
 <span class="download-meta-label">Software License</span>
@@ -410,7 +410,7 @@ source ~/.bashrc
 \`\`\`
 
 ### 3. Prerequisites
-- **.NET 8.0 SDK:** [Download .NET SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- **.NET 10 SDK or later:** [Download .NET SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - **Godot Engine 4.7+ (.NET / C# Edition):** [Download Godot Engine](https://godotengine.org/download)
 
 ### 4. Start Modding
