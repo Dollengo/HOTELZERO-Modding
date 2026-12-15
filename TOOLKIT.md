@@ -6,7 +6,7 @@ The **HOTELZERO Modding Toolkit** (`hzmod`) is the official standalone command-l
 
 ## 1. System Requirements
 
-- **Runtime**: [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) or higher.
+- **Runtime**: [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher.
 - **Operating System**: Windows 10/11 (x64) or Linux (x64).
 - **Game Engine**: [Godot Engine 4.7+](https://godotengine.org/download) (.NET / C# Edition).
 

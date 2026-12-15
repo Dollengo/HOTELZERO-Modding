@@ -29,7 +29,7 @@ Every shop/item registration is gameplay-affecting and disables achievements for
 
 Supported API validation protects transactions from unauthorized remote clients. Native C# mods run as trusted local code: install only trusted packages. The SDK is not a sandbox against a malicious host or arbitrary process modifications. Protected game assemblies, save signing code and credentials are not included.
 
-Build the included `PhysicalShopExample` with .NET 8. Copy that example folder into the game's user mod directory and enable it through the normal mod manager. After collecting a purchased ration, `/use_ration` demonstrates a host-validated consumption request from either player. Its compiled assembly is included; it does not require the game executable or implementation DLL to compile.
+Build the included `PhysicalShopExample` with the .NET 10 SDK or later. Copy that example folder into the game's user mod directory and enable it through the normal mod manager. After collecting a purchased ration, `/use_ration` demonstrates a host-validated consumption request from either player. Its compiled assembly is included; it does not require the game executable or implementation DLL to compile.
 
 ## Commands and cosmetic presentation
 

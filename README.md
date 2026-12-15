@@ -19,6 +19,8 @@ The current package includes:
 
 ## Quick start
 
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or a later SDK before building mods or using the developer toolkit.
+
 ```powershell
 # Create a project from an official template.
 hzmod new MyMod --id my_mod --author "YourName" --template gameplay

@@ -50,10 +50,10 @@ This file logs:
 ## 3. Engine & Godot 4.7+ Setup Issues
 
 ### Issue: Godot opens but fails to load C# scripts or throws "Mono / .NET not installed"
-- **Cause**: You are running the standard GDScript build of Godot instead of the **.NET (C#) build**, or .NET 8.0 SDK is missing.
+- **Cause**: You are running the standard GDScript build of Godot instead of the **.NET (C#) build**, or .NET 10 SDK is missing.
 - **Solution**:
   1. Download the **.NET Edition** of [Godot Engine 4.7+](https://godotengine.org/download).
-  2. Install the [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+  2. Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
   3. Verify with `dotnet --version` in your terminal.
 
 ---
