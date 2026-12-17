@@ -12,7 +12,7 @@ Before you start, make sure you have the following installed on your system:
 
 1. **.NET 10 SDK** or higher:
    - [Download .NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-   - Verify installation in your terminal: `dotnet --version` (should be `8.0.xxx` or newer).
+   - Run `dotnet --version` in your terminal. The installed SDK should report `10.0.xxx` or a later version.
 2. **Godot Engine 4.7+** (.NET / C# Edition):
    - [Download Godot Engine](https://godotengine.org/download)
    - *Important*: Be sure to download the **.NET (C#) build** of Godot Engine (not the standard GDScript-only build).
@@ -140,7 +140,7 @@ Output:
 ```text
 HOTELZERO installation detected:
   API Version: 1.0.0
-  Engine Target: Godot 4.7+ (.NET 8)
+  Engine Target: Godot 4.7+
   Mods Folder: %APPDATA%\Godot\app_userdata\HOTELZERO\Mods
 ```
 
@@ -160,7 +160,7 @@ This creates a new folder named `my_first_mod/` with the official layout:
 my_first_mod/
 ├── mod.json               # Manifest metadata pre-configured with HZML v1.0
 ├── LICENSE.txt            # Official HOTELZERO Modding License (HZML)
-├── my_first_mod.csproj    # .NET 8 C# project referencing HotelZero.ModAPI.dll
+├── my_first_mod.csproj    # C# project referencing HotelZero.ModAPI.dll
 ├── README.md              # Project documentation
 ├── icon.png               # Default 256x256 mod icon
 └── src/
