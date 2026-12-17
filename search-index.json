@@ -4,56 +4,21 @@
     "section": "HOTELZERO Modding SDK",
     "category": "Getting Started",
     "url": "/",
-    "content": "Official tools, public API assemblies, documentation, and examples for creating HOTELZERO mods with Godot 4 and .NET."
+    "content": "The official SDK for building HOTELZERO mods. It includes the public C API, the hzmod command-line toolkit, Godot scene templates, and examples for adding content such as items, UI, and gameplay systems."
   },
   {
     "title": "HOTELZERO Modding SDK",
-    "section": "Current release",
+    "section": "Requirements",
     "category": "Getting Started",
-    "url": "/#current-release",
-    "content": "SDK version: 1.5.0 Minimum game support: HOTELZERO builds with the 1.5.0 item API Download the current SDK from the latest GitHub release https://github.com/Dollengo/HOTELZERO-Modding/releases/latest . The current package includes: - The public HotelZero.ModAPI assembly and its dependencies. - The hzmod Windows toolkit for creating, validating, building, and packaging mods. - Public API source and documentation. - Visual templates for physical item pickups, shop shelves, and drop panels. - The Confetti Lobby Example , including source and a compiled distributable mod."
+    "url": "/#requirements",
+    "content": "- The .NET 10 SDK https://dotnet.microsoft.com/download/dotnet/10.0 or later for building C mods and using the developer toolkit. - A compatible version of HOTELZERO for testing your mod in-game. - The Godot .NET editor when creating or editing Godot scenes and assets. Use the version recommended in the documentation."
   },
   {
     "title": "HOTELZERO Modding SDK",
-    "section": "Quick start",
+    "section": "How mods work",
     "category": "Getting Started",
-    "url": "/#quick-start",
-    "content": "powershell"
-  },
-  {
-    "title": "HOTELZERO Modding SDK",
-    "section": "Create a project from an official template.",
-    "category": "Getting Started",
-    "url": "/#create-a-project-from-an-official-template",
-    "content": "hzmod new MyMod --id my mod --author \"YourName\" --template gameplay"
-  },
-  {
-    "title": "HOTELZERO Modding SDK",
-    "section": "Validate, build, and package it.",
-    "category": "Getting Started",
-    "url": "/#validate-build-and-package-it",
-    "content": "hzmod validate ./MyMod hzmod build ./MyMod --release hzmod pack ./MyMod --output ./dist/MyMod v1.0.0.zip Place the resulting .zip in the game's Mods directory. The development directory on Windows is: text %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods\\"
-  },
-  {
-    "title": "HOTELZERO Modding SDK",
-    "section": "Custom items and shops",
-    "category": "Getting Started",
-    "url": "/#custom-items-and-shops",
-    "content": "Registered custom items support the host's /give and /spawn commands, including autocomplete. Use the fully qualified name mod id:item id if multiple mods register the same item ID. Shop items can also use synchronized cosmetic effects after a host-authorized purchase or use. Gameplay-affecting mods disable achievements for the run and require matching gameplay mods in multiplayer."
-  },
-  {
-    "title": "HOTELZERO Modding SDK",
-    "section": "Documentation",
-    "category": "Getting Started",
-    "url": "/#documentation",
-    "content": "- Getting started GETTING STARTED.md - Toolkit reference TOOLKIT.md - Public API reference API REFERENCE.md - Shop API SHOP API.md - Items and abilities ITEMS AND ABILITIES.md - Mod structure MOD STRUCTURE.md - Security model SECURITY.md - Confetti Lobby Example examples/confetti lobby example/README.md"
-  },
-  {
-    "title": "HOTELZERO Modding SDK",
-    "section": "License",
-    "category": "Getting Started",
-    "url": "/#license",
-    "content": "Mods distributed for HOTELZERO must comply with the HOTELZERO Modding License LICENSE HZML.txt ."
+    "url": "/#how-mods-work",
+    "content": "A mod packages a manifest, its compiled assemblies when needed, and any assets the mod uses. HOTELZERO reads the manifest to identify the mod and its dependencies, then loads compatible content through the public modding API. The toolkit can scaffold a project, validate it, build it, and package it for distribution. Start with the latest SDK release https://github.com/Dollengo/HOTELZERO-Modding/releases/latest . The official documentation site https://dollengo.github.io/HOTELZERO-Modding/ has the complete setup, development, testing, and packaging instructions, along with examples and the API reference. Mods distributed for HOTELZERO are subject to the HOTELZERO Modding License LICENSE HZML.txt ."
   },
   {
     "title": "Getting Started: Creating Your First HOTELZERO Mod",
@@ -67,7 +32,7 @@
     "section": "1. Prerequisites",
     "category": "Getting Started",
     "url": "/getting-started/#1-prerequisites",
-    "content": "Before you start, make sure you have the following installed on your system: 1. .NET 10 SDK or higher: - Download .NET 10 SDK https://dotnet.microsoft.com/download/dotnet/10.0 - Verify installation in your terminal: dotnet --version should be 8.0.xxx or newer . 2. Godot Engine 4.7+ .NET / C Edition : - Download Godot Engine https://godotengine.org/download - Important : Be sure to download the .NET C build of Godot Engine not the standard GDScript-only build . 3. The HOTELZERO Modding SDK or project repository extracted on your computer. ---"
+    "content": "Before you start, make sure you have the following installed on your system: 1. .NET 10 SDK or higher: - Download .NET 10 SDK https://dotnet.microsoft.com/download/dotnet/10.0 - Run dotnet --version in your terminal. The installed SDK should report 10.0.xxx or a later version. 2. Godot Engine 4.7+ .NET / C Edition : - Download Godot Engine https://godotengine.org/download - Important : Be sure to download the .NET C build of Godot Engine not the standard GDScript-only build . 3. The HOTELZERO Modding SDK or project repository extracted on your computer. ---"
   },
   {
     "title": "Getting Started: Creating Your First HOTELZERO Mod",
@@ -144,14 +109,14 @@
     "section": "Step 1: Detect Your Installation",
     "category": "Getting Started",
     "url": "/getting-started/#step-1-detect-your-installation",
-    "content": "Run the detect command to verify that the toolkit recognizes your HOTELZERO setup: bash hzmod detect Output: text HOTELZERO installation detected: API Version: 1.0.0 Engine Target: Godot 4.7+ .NET 8 Mods Folder: %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods ---"
+    "content": "Run the detect command to verify that the toolkit recognizes your HOTELZERO setup: bash hzmod detect Output: text HOTELZERO installation detected: API Version: 1.0.0 Engine Target: Godot 4.7+ Mods Folder: %APPDATA%\\Godot\\app userdata\\HOTELZERO\\Mods ---"
   },
   {
     "title": "Getting Started: Creating Your First HOTELZERO Mod",
     "section": "Step 2: Scaffold a New Mod Template",
     "category": "Getting Started",
     "url": "/getting-started/#step-2-scaffold-a-new-mod-template",
-    "content": "Use the new command to create a brand-new, ready-to-compile project: bash hzmod new MyFirstMod --id my first mod --author \"YourName\" --template gameplay This creates a new folder named my first mod/ with the official layout: text my first mod/ ├── mod.json Manifest metadata pre-configured with HZML v1.0 ├── LICENSE.txt Official HOTELZERO Modding License HZML ├── my first mod.csproj .NET 8 C project referencing HotelZero.ModAPI.dll ├── README.md Project documentation ├── icon.png Default 256x256 mod icon └── src/ └── ModEntry.cs Main C lifecycle logic IMod ---"
+    "content": "Use the new command to create a brand-new, ready-to-compile project: bash hzmod new MyFirstMod --id my first mod --author \"YourName\" --template gameplay This creates a new folder named my first mod/ with the official layout: text my first mod/ ├── mod.json Manifest metadata pre-configured with HZML v1.0 ├── LICENSE.txt Official HOTELZERO Modding License HZML ├── my first mod.csproj C project referencing HotelZero.ModAPI.dll ├── README.md Project documentation ├── icon.png Default 256x256 mod icon └── src/ └── ModEntry.cs Main C lifecycle logic IMod ---"
   },
   {
     "title": "Getting Started: Creating Your First HOTELZERO Mod",
@@ -613,7 +578,7 @@
     "section": "3. Prerequisites",
     "category": "Getting Started",
     "url": "/download/#3-prerequisites",
-    "content": "- .NET 10 SDK: Download .NET SDK https://dotnet.microsoft.com/download/dotnet/10.0 - Godot Engine 4.7+ .NET / C Edition : Download Godot Engine https://godotengine.org/download"
+    "content": "- .NET 10 SDK or later: Download .NET SDK https://dotnet.microsoft.com/download/dotnet/10.0 - Godot Engine 4.7+ .NET / C Edition : Download Godot Engine https://godotengine.org/download"
   },
   {
     "title": "Developer Kit Download",
@@ -1985,7 +1950,7 @@
     "section": "1. Engine & Runtime Requirements",
     "category": "Examples & Maintenance",
     "url": "/compatibility/#1-engine-runtime-requirements",
-    "content": "- Godot Engine : 4.7+ .NET / C Edition — Download Godot Engine https://godotengine.org/download - Target Framework : .NET 8.0 net8.0 — Download .NET 10 SDK https://dotnet.microsoft.com/download/dotnet/10.0 - Language Level : C 12+ ---"
+    "content": "- Godot Engine : 4.7+ .NET / C Edition — Download Godot Engine https://godotengine.org/download - Development SDK : .NET 10 SDK https://dotnet.microsoft.com/download/dotnet/10.0 or later. - Public API target : net8.0 for existing mod compatibility. - Language Level : C 12+ ---"
   },
   {
     "title": "API Compatibility and Migration Guidelines",

@@ -177,7 +177,7 @@ function processAlerts(markdown) {
 // Extract headings for Table of Contents
 function extractHeadings(markdown) {
   const headings = [];
-  const lines = markdown.split('\n');
+  const lines = markdown.split(/\r?\n/);
 
   for (const line of lines) {
     const match = line.match(/^(#{2,3})\s+(.+)$/);
@@ -195,7 +195,7 @@ function extractHeadings(markdown) {
 // Generate Search Index Entry
 function extractSearchableTokens(markdown, title, url, category) {
   const sections = [];
-  const lines = markdown.split('\n');
+  const lines = markdown.split(/\r?\n/);
   let currentSection = title;
   let currentContent = [];
 

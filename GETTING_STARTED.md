@@ -12,7 +12,7 @@ Before you start, make sure you have the following installed on your system:
 
 1. **.NET 10 SDK** or higher:
    - [Download .NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-   - Verify installation in your terminal: `dotnet --version` (should be `8.0.xxx` or newer).
+   - Verify installation in your terminal: `dotnet --version` (should report `10.0.xxx` with the .NET 10 SDK).
 2. **Godot Engine 4.7+** (.NET / C# Edition):
    - [Download Godot Engine](https://godotengine.org/download)
    - *Important*: Be sure to download the **.NET (C#) build** of Godot Engine (not the standard GDScript-only build).
